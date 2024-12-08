@@ -1,49 +1,50 @@
-import React, { useState, useEffect } from 'react';
-import { Document, Page, pdfjs } from 'react-pdf';
-import { Container, Row, Col, Card, Spinner } from 'react-bootstrap';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'react-pdf/dist/esm/Page/AnnotationLayer.css';
-import 'react-pdf/dist/esm/Page/TextLayer.css';
+import { Container, Spinner, Alert, Carousel } from 'react-bootstrap';
+import DOMPurify from 'dompurify';
 import Axios from 'common/Axios';
+import React, { useState, useEffect } from 'react';
 
-pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`;
-
-const AlumniAssociationBylaws = () => {
-  const [pdfFile, setPdfFile] = useState(null);
-  const [numPages, setNumPages] = useState(null);
-  const [pageNumber, setPageNumber] = useState(1);
-  const [loading, setLoading] = useState(true);
+const IntroPage = () => {
+  const [slides, setSlides] = useState({ largeImages: [], smallImages: [] });
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-
+  const [bodyContent,setBodyContent] = useState()
   useEffect(() => {
-    const fetchPdf = async () => {
+    const fetchHTMLContent = async () => {
       try {
-        // 假設後端 API 端點
-        const response = await Axios().get("");
+        setIsLoading(true);
+        // 替換成你的後端 API 端點
+        let response,pic_response
+        await Axios().get('info/associations/latest/')
+        .then((res) => {
+          response = res.data
+        })
+        await Axios().get('info/association-images/query_active_images/')
+        .then((res) => {
+          pic_response = res.data
+        })      
+        // 根據 image_type 分類
+        const largeImages = pic_response.filter((img) => img.image_type === 'large');
+        const smallImages = pic_response.filter((img) => img.image_type === 'small');
 
-        if (!response.ok) {
-          throw new Error('PDF 檔案無法取得');
-        }
 
-        const blob = await response.blob();
-        setPdfFile(URL.createObjectURL(blob));
-        setLoading(false);
+        // 使用 DOMPurify 淨化 HTML 內容以防止 XSS 攻擊
+        const sanitizedHTML = DOMPurify.sanitize(response.description);
+        setBodyContent(sanitizedHTML)
+        setSlides({ largeImages, smallImages });
+        setIsLoading(false);
       } catch (err) {
-        setError(err.message);
-        setLoading(false);
+        setError('載入內容時發生錯誤');
+        setIsLoading(false);
+        console.error('Error fetching HTML content:', err);
       }
     };
 
-    fetchPdf();
+    fetchHTMLContent();
   }, []);
 
-  const onDocumentLoadSuccess = ({ numPages }) => {
-    setNumPages(numPages);
-  };
-
-  if (loading) {
+  if (isLoading) {
     return (
-      <Container className="text-center py-5">
+      <Container className="text-center my-5">
         <Spinner animation="border" role="status">
           <span className="visually-hidden">載入中...</span>
         </Spinner>
@@ -53,66 +54,68 @@ const AlumniAssociationBylaws = () => {
 
   if (error) {
     return (
-      <Container className="text-center py-5">
-        <Card className="text-danger">
-          <Card.Body>
-            無法載入章程 PDF：{error}
-          </Card.Body>
-        </Card>
+      <Container>
+        <Alert variant="danger">{error}</Alert>
       </Container>
     );
   }
 
   return (
-    <Container fluid className="py-4">
-      <Row>
-        <Col md={10} className="mx-auto">
-          <Card className="shadow-lg">
-            <Card.Header as="h2" className="bg-primary text-white text-center">
-              系友會章程
-            </Card.Header>
-            <Card.Body>
-              <div className="d-flex justify-content-center">
-                <Document
-                  file={pdfFile}
-                  onLoadSuccess={onDocumentLoadSuccess}
-                  className="pdf-document"
-                >
-                  <Page
-                    pageNumber={pageNumber}
-                    renderTextLayer={true}
-                    renderAnnotationLayer={true}
-                    width={800}
-                  />
-                </Document>
+    <Container className="my-5">
+      {/* 幻燈片元件 */}
+      {slides.largeImages.length > 0 ? (
+        <Carousel>
+          {slides.largeImages.map((image, index) => (
+            <Carousel.Item key={`large-${index}`}>
+              <img
+                className="d-block w-100"
+                src={image.file}
+                alt={image.alt || `Slide ${index + 1}`}
+                style={{ maxHeight: '300px', objectFit: 'cover' }}
+              />
+              {image.caption && (
+                <Carousel.Caption>
+                  <h3>{image.caption}</h3>
+                </Carousel.Caption>
+              )}
+            </Carousel.Item>
+          ))}
+        </Carousel>
+      ) : (
+        <p className="text-center my-4">無展示圖片</p>
+      )}
+      <br>
+      </br>
+      {/* 使用 dangerouslySetInnerHTML 渲染淨化後的 HTML */}
+      <div dangerouslySetInnerHTML={{ __html: bodyContent }} style={{ lineHeight: '1.8' }} />
+      <br>
+      </br>
+      {/* 小圖展示 */}
+      <div className="mt-4">
+        <h4>相關圖片</h4>
+        {slides.smallImages.length > 0 ? (
+          <div className="d-flex flex-wrap">
+            {slides.smallImages.map((image, index) => (
+              <div
+                key={`small-${index}`}
+                className="m-2"
+                style={{ width: '150px', height: '150px', overflow: 'hidden' }}
+              >
+                <img
+                  className="d-block w-100"
+                  src={image.file}
+                  alt={image.alt || `Small Image ${index + 1}`}
+                  style={{ maxHeight: '100px', objectFit: 'cover' }}
+                />
               </div>
-              <div className="text-center mt-3">
-                <p>
-                  第 {pageNumber} 頁，共 {numPages} 頁
-                </p>
-                <div>
-                  <button
-                    onClick={() => setPageNumber(prev => Math.max(prev - 1, 1))}
-                    disabled={pageNumber <= 1}
-                    className="btn btn-secondary me-2"
-                  >
-                    上一頁
-                  </button>
-                  <button
-                    onClick={() => setPageNumber(prev => Math.min(prev + 1, numPages))}
-                    disabled={pageNumber >= numPages}
-                    className="btn btn-secondary"
-                  >
-                    下一頁
-                  </button>
-                </div>
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
+            ))}
+          </div>
+        ) : (
+          <p className="text-center">無相關圖片</p>
+        )}
+      </div>
     </Container>
   );
 };
 
-export default AlumniAssociationBylaws;
+export default IntroPage;
