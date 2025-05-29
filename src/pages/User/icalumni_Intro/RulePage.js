@@ -17,7 +17,7 @@ const AlumniAssociationBylaws = () => {
         // 從後端取得 PDF 文件與介紹內容
         const response = await Axios().get("info/constitutions/latest/");
         setBodyContent(response.data.description);
-        setPdfFile(`${process.env.REACT_APP_BASE_URL}${response.data.pdf_file}`);
+        setPdfFile(`${process.env.REACT_APP_BASE_URL}static/${response.data.pdf_file}`);
       } catch (err) {
         setError(err.message);
       } finally {
