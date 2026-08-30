@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import DOMPurify from 'dompurify';
 import { Section, Card, Button, Spinner, EmptyState } from "components/common/ui";
 import { ScrollText, FileText, Eye, EyeOff, AlertTriangle } from "lucide-react";
 import Axios from "common/Axios";
@@ -114,7 +115,7 @@ const AlumniAssociationBylaws = () => {
 
           <div
             className="prose prose-slate mt-6 max-w-none leading-loose text-base-content/80 break-words prose-headings:font-serif prose-headings:text-primary prose-a:text-primary"
-            dangerouslySetInnerHTML={{ __html: bodyContent }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyContent) }}
           />
         </Card>
 

@@ -1,4 +1,5 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
+import DOMPurify from 'dompurify';
 import { Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -117,7 +118,7 @@ const IntroPage = () => {
         <div className="rounded-2xl bg-base-100 p-6 sm:p-10 shadow-sm ring-1 ring-primary/5">
           <div
             className="prose prose-slate max-w-none leading-[1.9] text-base-content/80 break-words prose-headings:font-serif prose-headings:text-primary prose-a:text-secondary prose-img:rounded-xl"
-            dangerouslySetInnerHTML={{ __html: bodyContent }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyContent) }}
           />
         </div>
       </Section>

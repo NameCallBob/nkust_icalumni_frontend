@@ -1,4 +1,5 @@
 import Axios from "common/Axios";
+import DOMPurify from 'dompurify';
 import React, { useState, useEffect } from "react";
 import useRWD from 'hooks/useRWD';
 import AppModal from "components/common/AppModal";
@@ -378,7 +379,7 @@ const RuleManaPage = () => {
       >
         <div
           className="mb-3 p-3 bg-base-200 rounded"
-          dangerouslySetInnerHTML={{ __html: viewRule?.intro }}
+          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(viewRule?.intro || '') }}
         />
         {viewRule?.pdf_file && (
           <div>

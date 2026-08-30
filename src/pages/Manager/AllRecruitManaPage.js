@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import DOMPurify from 'dompurify';
 import {
   PlusCircle, Search, Calendar, AlertTriangle,
   FileText, Edit, Trash2, Eye, User, Building, RefreshCw,
@@ -882,7 +883,7 @@ function AllRecruitManaPage() {
               <h5 className="text-lg font-semibold mb-2">職缺說明</h5>
               <div
                 className="border border-base-300 p-3 rounded-xl"
-                dangerouslySetInnerHTML={{ __html: viewingJob.intro }}
+                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(viewingJob.intro || '') }}
               />
             </div>
 

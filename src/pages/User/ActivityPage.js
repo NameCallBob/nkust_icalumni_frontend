@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import DOMPurify from 'dompurify';
 import { useParams } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
@@ -248,7 +249,7 @@ const EventDetail = () => {
         {/* 活動內容區塊 */}
         <Card padding="lg">
           <div
-            dangerouslySetInnerHTML={{ __html: event.content }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(event.content) }}
             className="max-w-none break-words leading-relaxed text-base-content/80
               [&_h1]:font-serif [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-primary [&_h1]:mt-6 [&_h1]:mb-3
               [&_h2]:font-serif [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-primary [&_h2]:mt-6 [&_h2]:mb-3

@@ -1,4 +1,5 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
+import DOMPurify from 'dompurify';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -131,7 +132,7 @@ const JoinUsPage = () => {
       <Section title="加入須知" eyebrow="Membership" center width="narrow" className="!pt-2">
         <article
           className="prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-img:rounded-xl text-base-content/80 leading-[1.9] break-words"
-          dangerouslySetInnerHTML={{ __html: bodyContent }}
+          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyContent) }}
         />
       </Section>
 

@@ -1,4 +1,5 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
+import DOMPurify from 'dompurify';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -132,7 +133,7 @@ const LeaderPage = () => {
         <div className="rounded-2xl bg-white p-6 sm:p-10 shadow-sm ring-1 ring-base-200">
           <div
             className="prose prose-slate max-w-none break-words leading-relaxed text-base-content/90 prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-img:rounded-xl"
-            dangerouslySetInnerHTML={{ __html: bodyContent }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyContent) }}
             style={{ lineHeight: '1.8' }}
           />
         </div>
