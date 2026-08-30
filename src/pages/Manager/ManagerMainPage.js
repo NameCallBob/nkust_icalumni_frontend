@@ -66,7 +66,7 @@ function MemberCenter() {
             const errorMessage = err.response.data?.detail || '';
             setError(errorMessage)
             if (status === 401 && errorMessage.includes('token')) {
-                toast.error("Token 已失效，請重新登入", { position: toast.POSITION.TOP_RIGHT});
+                toast.error("Token 已失效，請重新登入", { position: 'top-right'});
                 navigate('/login');
             } else {
                 // 顯示後端回傳的錯誤訊息

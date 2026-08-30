@@ -40,7 +40,7 @@ function ManagerNav() {
 
             if (currentTime >= expiry) {
                 toast.error("登入時效已過，請重新登入！", {
-                    position: toast.POSITION.TOP_RIGHT,
+                    position: 'top-right',
                     autoClose: 2000
                 });
                 setTimeout(() => {
@@ -73,7 +73,7 @@ function ManagerNav() {
     const handleRecruitAdminClick = (e) => {
         e.preventDefault();
         toast.info("此功能尚未開放，敬請期待！", {
-            position: toast.POSITION.TOP_RIGHT,
+            position: 'top-right',
             autoClose: 2000
         });
         handleNavItemClick();
