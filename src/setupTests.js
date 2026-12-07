@@ -6,8 +6,13 @@
 //      —— 缺了它們，元件在測試中會以 TypeError 崩潰，測到的是「假的失敗」
 //   3. 封鎖對外網路，並在每個測試後清乾淨全域狀態
 import '@testing-library/jest-dom';
+import { TextEncoder, TextDecoder } from 'util';
 
 // ── jsdom 缺少的瀏覽器 API ────────────────────────────────────────────
+// react-router 7 載入時會用到 TextEncoder；CRA 內建的 jsdom 16 沒有提供。
+if (typeof global.TextEncoder === 'undefined') global.TextEncoder = TextEncoder;
+if (typeof global.TextDecoder === 'undefined') global.TextDecoder = TextDecoder;
+
 // 任何用到 CSS media query 的元件（含多數 UI 套件）都會呼叫 matchMedia。
 if (!window.matchMedia) {
   window.matchMedia = (query) => ({
