@@ -23,10 +23,10 @@
 import Axios from '../Axios';
 import PicAxios from '../PicAxios';
 
-jest.mock('react-toastify', () => ({
+vi.mock('react-toastify', () => ({
   toast: {
-    success: jest.fn(), error: jest.fn(), warning: jest.fn(),
-    warn: jest.fn(), info: jest.fn(),
+    success: vi.fn(), error: vi.fn(), warning: vi.fn(),
+    warn: vi.fn(), info: vi.fn(),
   },
 }));
 

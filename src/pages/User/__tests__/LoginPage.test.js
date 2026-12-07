@@ -12,28 +12,28 @@ import { MemoryRouter } from 'react-router-dom';
 import Axios from 'common/Axios';
 import LoginPage from '../LoginPage';
 
-jest.mock('common/Axios');
-jest.mock('react-toastify', () => ({
+vi.mock('common/Axios');
+vi.mock('react-toastify', () => ({
   ToastContainer: () => null,
   toast: {
-    success: jest.fn(), error: jest.fn(), warning: jest.fn(),
-    warn: jest.fn(), info: jest.fn(),
+    success: vi.fn(), error: vi.fn(), warning: vi.fn(),
+    warn: vi.fn(), info: vi.fn(),
   },
 }));
 // eslint-disable-next-line import/first
-const { toast } = require('react-toastify');
+import { toast } from 'react-toastify';
 // react-helmet 在 jsdom 下會對 document.head 做真實操作，與被測邏輯無關。
-jest.mock('SEO', () => () => null);
+vi.mock('SEO', () => ({ default: () => null }));
 
-const mockNavigate = jest.fn();
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
+const mockNavigate = vi.fn();
+vi.mock('react-router-dom', async () => ({
+  ...(await vi.importActual('react-router-dom')),
   useNavigate: () => mockNavigate,
 }));
 
 /** 建一個可控的 axios 替身。 */
-const mockApi = ({ post = jest.fn().mockResolvedValue({ data: {} }) } = {}) => {
-  const instance = { post, get: jest.fn().mockResolvedValue({ data: {} }) };
+const mockApi = ({ post = vi.fn().mockResolvedValue({ data: {} }) } = {}) => {
+  const instance = { post, get: vi.fn().mockResolvedValue({ data: {} }) };
   Axios.mockReturnValue(instance);
   return instance;
 };
@@ -46,13 +46,13 @@ const renderLoginPage = () =>
   );
 
 beforeEach(() => {
-  jest.useFakeTimers({ advanceTimers: true });
+  vi.useFakeTimers({ advanceTimers: true });
   mockApi();
 });
 
 afterEach(() => {
-  jest.runOnlyPendingTimers();
-  jest.useRealTimers();
+  vi.runOnlyPendingTimers();
+  vi.useRealTimers();
 });
 
 describe('初次載入', () => {
@@ -123,7 +123,7 @@ describe('登入流程', () => {
   it('登入失敗會累加本地嘗試次數', async () => {
     // 前端的封鎖是「後端節流之外的額外一層」，它完全依賴這個計數器；
     // 計數沒累加的話，前端封鎖等於不存在。
-    mockApi({ post: jest.fn().mockRejectedValue({ response: { status: 400 } }) });
+    mockApi({ post: vi.fn().mockRejectedValue({ response: { status: 400 } }) });
 
     renderLoginPage();
     await fillAndSubmit({ email: 'someone@example.invalid', password: 'wrong' });
@@ -137,7 +137,7 @@ describe('登入流程', () => {
     // 後端登入節流是 10 次/分；前端要能正確反映那個等待時間，
     // 否則使用者會一直重試、一直被擋，卻不知道要等多久。
     mockApi({
-      post: jest.fn().mockRejectedValue({
+      post: vi.fn().mockRejectedValue({
         response: { status: 429, headers: { 'retry-after': '42' } },
       }),
     });
@@ -154,7 +154,7 @@ describe('登入流程', () => {
 
   it('登入成功會清掉先前的失敗紀錄', async () => {
     window.localStorage.setItem('loginAttempts', '3');
-    mockApi({ post: jest.fn().mockResolvedValue({ data: { message: 'OK', is_super: false } }) });
+    mockApi({ post: vi.fn().mockResolvedValue({ data: { message: 'OK', is_super: false } }) });
 
     renderLoginPage();
     await fillAndSubmit({ email: 'someone@example.invalid', password: 'correct' });
@@ -172,7 +172,7 @@ describe('憑證處理', () => {
     // LoginPage 卻仍執行 localStorage.setItem('jwt', res.data.token)。
     // 這條測試把落差固定在 CI 上；前端完成 cookie 遷移後，
     // 改成斷言 localStorage 完全不含 jwt。
-    mockApi({ post: jest.fn().mockResolvedValue({ data: { message: 'OK', is_super: false } }) });
+    mockApi({ post: vi.fn().mockResolvedValue({ data: { message: 'OK', is_super: false } }) });
 
     renderLoginPage();
 

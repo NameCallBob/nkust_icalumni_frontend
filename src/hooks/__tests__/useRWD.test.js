@@ -58,7 +58,7 @@ describe('斷點判斷', () => {
 
 describe('卸載後不再監聽 resize', () => {
   it('移除事件監聽器（否則每次換頁都會累積一個 listener）', () => {
-    const removeSpy = jest.spyOn(window, 'removeEventListener');
+    const removeSpy = vi.spyOn(window, 'removeEventListener');
     const { unmount } = renderHook(() => useRWD());
 
     unmount();

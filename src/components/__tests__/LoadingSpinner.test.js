@@ -9,12 +9,12 @@ import { act, render, screen } from '@testing-library/react';
 import LoadingSpinner from '../LoadingSpinner';
 
 beforeEach(() => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
 });
 
 afterEach(() => {
-  jest.runOnlyPendingTimers();
-  jest.useRealTimers();
+  vi.runOnlyPendingTimers();
+  vi.useRealTimers();
 });
 
 it('顯示預設的載入訊息', () => {
@@ -32,7 +32,7 @@ it('等待較久時會換上安撫訊息', () => {
   render(<LoadingSpinner />);
 
   act(() => {
-    jest.advanceTimersByTime(15000);
+    vi.advanceTimersByTime(15000);
   });
 
   expect(document.body.textContent.length).toBeGreaterThan(0);
@@ -43,5 +43,5 @@ it('卸載後不再有待執行的計時器', () => {
   const { unmount } = render(<LoadingSpinner />);
   unmount();
 
-  expect(jest.getTimerCount()).toBe(0);
+  expect(vi.getTimerCount()).toBe(0);
 });

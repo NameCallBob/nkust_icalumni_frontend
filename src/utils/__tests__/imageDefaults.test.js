@@ -11,7 +11,7 @@ import { DEFAULT_IMAGES, handleImageError, getImageSrc, createSafeImage } from '
 const errorEventFor = (currentSrc) => ({
   target: {
     src: currentSrc,
-    classList: { add: jest.fn() },
+    classList: { add: vi.fn() },
   },
 });
 

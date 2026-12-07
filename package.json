@@ -38,7 +38,6 @@
     "react-photo-album": "^3.6.2",
     "react-quill": "^2.0.0",
     "react-router-dom": "^7.18.7",
-    "react-scripts": "5.0.1",
     "react-slick": "^0.31.0",
     "react-toastify": "^11.2.0",
     "react-transition-group": "^4.4.5",
@@ -50,22 +49,35 @@
     "yet-another-react-lightbox": "^3.33.1"
   },
   "scripts": {
-    "start": "craco start",
-    "build": "craco build",
+    "start": "vite",
+    "build": "vite build",
     "postbuild": "node scripts/prerender.mjs",
-    "test": "craco test",
-    "eject": "react-scripts eject",
-    "test:ci": "craco test --watchAll=false --ci",
-    "test:coverage": "craco test --watchAll=false --coverage",
+    "test": "vitest",
+    "test:ci": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "lint": "eslint src --ext .js,.jsx --max-warnings=68",
     "e2e": "npm --prefix e2e test",
     "e2e:smoke": "npm --prefix e2e run test:smoke",
-    "lint:strict": "eslint src --ext .js,.jsx --max-warnings=0"
+    "lint:strict": "eslint src --ext .js,.jsx --max-warnings=0",
+    "preview": "vite preview"
   },
   "eslintConfig": {
     "extends": [
       "react-app",
       "react-app/jest"
+    ],
+    "overrides": [
+      {
+        "files": [
+          "src/setupTests.js",
+          "src/**/__tests__/**/*.{js,jsx}",
+          "src/**/*.{test,spec}.{js,jsx}"
+        ],
+        "globals": {
+          "vi": "readonly",
+          "globalThis": "readonly"
+        }
+      }
     ]
   },
   "browserslist": {
@@ -81,52 +93,23 @@
     ]
   },
   "devDependencies": {
-    "@craco/craco": "^7.1.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "autoprefixer": "^10.7.1",
     "daisyui": "^4.12.24",
+    "eslint": "^8.57.1",
+    "eslint-config-react-app": "^7.0.1",
+    "jsdom": "^31.0.1",
     "lighthouse": "^13.7.0",
     "postcss": "^8.5.34",
     "prettier": "3.10.2",
     "puppeteer": "^25.19.0",
-    "tailwindcss": "^3.4.19"
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   },
-  "jest": {
-    "collectCoverageFrom": [
-      "src/**/*.{js,jsx}",
-      "!src/index.js",
-      "!src/reportWebVitals.js",
-      "!src/setupTests.js",
-      "!src/**/*.test.{js,jsx}",
-      "!src/assets/**"
-    ],
-    "coverageReporters": [
-      "text-summary",
-      "lcov",
-      "html"
-    ],
-    "coverageThreshold": {
-      "src/utils/seoHelper.js": {
-        "statements": 80,
-        "branches": 70,
-        "functions": 80,
-        "lines": 80
-      },
-      "src/utils/imageDefaults.js": {
-        "statements": 80,
-        "branches": 70,
-        "functions": 80,
-        "lines": 80
-      },
-      "src/hooks/useRWD.js": {
-        "statements": 70,
-        "branches": 60,
-        "functions": 60,
-        "lines": 70
-      }
-    },
-    "moduleNameMapper": {
-      "^axios$": "axios/dist/node/axios.cjs",
-      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js"
-    }
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   }
 }

@@ -4,7 +4,7 @@
 
 | 層 | 工具 | 回答的問題 | 需要網路 |
 |---|---|---|---|
-| 單元／元件 | Jest + React Testing Library | 這段邏輯本身對不對？ | 否 |
+| 單元／元件 | Vitest + React Testing Library | 這段邏輯本身對不對？ | 否 |
 | 端對端（E2E） | Playwright | 真實瀏覽器裡整條流程走得通嗎？ | 是（打正式站） |
 
 ---
@@ -54,7 +54,7 @@ E2E 需要先安裝瀏覽器：`npm --prefix e2e run install-browsers`。
 
 ### 覆蓋率門檻
 
-門檻定義在 `package.json` 的 `jest.coverageThreshold`，**只針對已補上測試的
+門檻定義在 `vite.config.mjs` 的 `test.coverage.thresholds`，**只針對已補上測試的
 核心模組**（`seoHelper` / `imageDefaults` / `useRWD`），不對整個 `src` 設全域門檻。
 
 理由：現有的大型頁面元件尚未補測試，設全域門檻只會逼人寫「render 一次然後
@@ -153,15 +153,15 @@ BASE_URL=http://localhost:3000 API_URL=http://127.0.0.1:8000 npm test
 記得把 `KNOWN_MISSING_MODULES` 清空——那支測試會提醒你。
 
 順帶一提，`@/` 這個別名本身也還沒設定：`jsconfig.json` 只有 `baseUrl: "src"`，
-`craco.config.js` 也沒有 webpack alias。補檔案的同時要一併加上，例如：
+`vite.config.mjs` 裡也沒有 `@` 的 alias（`baseUrl` 的效果由該檔的 `srcBaseUrl` plugin 提供）。
+補檔案的同時要一併加上，例如：
 
 ```js
-// craco.config.js
-const path = require('path');
-module.exports = {
-  webpack: { alias: { '@': path.resolve(__dirname, 'src') } },
-  // ...既有的 style 設定
-};
+// vite.config.mjs
+export default defineConfig({
+  resolve: { alias: { '@': path.resolve(rootDir, 'src') } },
+  // ...既有設定
+});
 ```
 
 ---

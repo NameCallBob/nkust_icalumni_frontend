@@ -34,7 +34,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies
@@ -56,7 +56,7 @@ jobs:
       - name: Production build (catches syntax / compile errors)
         run: npm run build
 
-      # 覆蓋率門檻定義在 package.json 的 jest.coverageThreshold，
+      # 覆蓋率門檻定義在 vite.config.mjs 的 test.coverage.thresholds，
       # 只針對已補上測試的核心模組（工具函數、hook）設限，
       # 不對整個 src 設全域門檻——那只會逼人寫沒有價值的假測試。
       - name: Unit tests with coverage
@@ -83,7 +83,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
       - name: Audit production dependencies
@@ -107,7 +107,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: e2e/package-lock.json
 
@@ -150,7 +150,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: e2e/package-lock.json
 
