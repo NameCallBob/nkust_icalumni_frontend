@@ -7,7 +7,8 @@ import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const BUILD = path.resolve(__dirname, '..', 'build');
+// 可用 BUILD_DIR 指定要預渲染的目錄（預設 ../build），方便對照不同的建置產物。
+const BUILD = process.env.BUILD_DIR ? path.resolve(process.env.BUILD_DIR) : path.resolve(__dirname, '..', 'build');
 const PORT = 45999;
 
 // 與 package.json reactSnap.include 對齊
@@ -52,7 +53,14 @@ async function run() {
     await page.setViewport({ width: 1440, height: 900 });
     let ok = false, size = 0, rootChildren = 0;
     try {
-      await page.goto(`http://localhost:${PORT}${route}`, { waitUntil: 'networkidle2', timeout: 30000 });
+      // networkidle2 會等 Google Fonts / Analytics 等外部資源；它們慢的時候導覽會逾時，
+      // 但 React 通常早已把內容渲染好。逾時時不要放棄這個路由，交給下面「等 #root 有內容」的檢查判斷成敗，
+      // 否則預渲染的成功率會取決於外部網路的心情（本機負載高時 14 個路由只成功 6~11 個）。
+      await page
+        .goto(`http://localhost:${PORT}${route}`, { waitUntil: 'networkidle2', timeout: 30000 })
+        .catch((e) => {
+          if (!/timeout/i.test(String(e))) throw e;
+        });
       // 等待 React 把內容掛上 #root（API 失敗也至少有殼）
       await page.waitForFunction(
         () => document.querySelector('#root') && document.querySelector('#root').children.length > 0,
