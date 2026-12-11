@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from "react";
 import DOMPurify from 'dompurify';
-import { Section, Card, Button, Spinner, EmptyState } from "components/common/ui";
+import { Section, Card, Button, EmptyState } from "components/common/ui";
+import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
 import { ScrollText, FileText, Eye, EyeOff, AlertTriangle } from "lucide-react";
 import Axios from "common/Axios";
+import { getErrorMessage } from 'utils/errorMessage';
 import SEO from "SEO";
+import PageHero from "components/common/PageHero";
 
 const AlumniAssociationBylaws = () => {
   const [pdfFile, setPdfFile] = useState(null);
@@ -20,7 +23,7 @@ const AlumniAssociationBylaws = () => {
         setBodyContent(response.data.description);
         setPdfFile(`${process.env.REACT_APP_BASE_URL}${response.data.pdf_file}`);
       } catch (err) {
-        setError(err.message);
+        setError(getErrorMessage(err, '載入內容時發生錯誤'));
       } finally {
         setLoading(false);
       }
@@ -30,9 +33,10 @@ const AlumniAssociationBylaws = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center px-4 py-16">
-        <Spinner center label="載入章程中..." />
-      </div>
+      <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-10">
+          <SkeletonImage />
+          <SkeletonText lines={8} />
+        </div>
     );
   }
 
@@ -58,30 +62,15 @@ const AlumniAssociationBylaws = () => {
         keywords={["智慧商務", "章程", "規範"]}
       />
 
-      {/* 頁首橫幅 */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-primary to-neutral text-primary-content">
-        <div className="absolute inset-0 opacity-10 pointer-events-none">
-          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-secondary blur-3xl" />
-          <div className="absolute -left-10 bottom-0 h-48 w-48 rounded-full bg-white blur-3xl" />
-        </div>
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] uppercase ring-1 ring-white/20">
-            <ScrollText className="h-4 w-4" />
-            Bylaws &amp; Regulations
-          </span>
-          <h1 className="mt-5 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold">
-            系友會章程
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-primary-content/80">
-            了解智慧商務系友會的運作規範、組織架構與核心價值。
-          </p>
-          <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-secondary" />
-        </div>
-      </div>
+      <PageHero
+        eyebrow="章程與規範"
+        title="系友會章程"
+        subtitle="了解智慧商務系友會的運作規範、組織架構與核心價值。"
+      />
 
       <Section width="default" className="pt-12 sm:pt-16">
         {/* 介紹文字區塊 */}
-        <Card padding="lg" className="overflow-hidden">
+        <Card padding="lg" className="overflow-hidden card-lift">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-base-200 pb-5">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">

@@ -5,10 +5,14 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import DOMPurify from 'dompurify';
 import Axios from 'common/Axios';
+import { getImageSrc } from 'utils/imageDefaults';
 import React, { useState, useEffect } from 'react';
-import { Spinner, Section, Card, EmptyState } from 'components/common/ui';
-import { Network, Images, AlertCircle } from 'lucide-react';
+import { Section, Card, EmptyState } from 'components/common/ui';
+import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
+import { Images, AlertCircle } from 'lucide-react';
 import SEO from 'SEO';
+import PageHero from 'components/common/PageHero';
+import Reveal from 'components/common/Reveal';
 
 const StructurePage = () => {
   const [slides, setSlides] = useState({ largeImages: [], smallImages: [] });
@@ -51,9 +55,10 @@ const StructurePage = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center px-4">
-        <Spinner center label="載入中..." />
-      </div>
+      <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-10">
+          <SkeletonImage />
+          <SkeletonText lines={8} />
+        </div>
     );
   }
 
@@ -80,23 +85,11 @@ const StructurePage = () => {
         keywords={["智慧商務", "組織", "架構"]}
       />
 
-      {/* 深藍 Hero */}
-      <header className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#0f172a] text-white">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_20%_20%,white,transparent_40%),radial-gradient(circle_at_80%_60%,white,transparent_45%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-20 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] uppercase text-white/80 ring-1 ring-white/15">
-            <Network className="h-4 w-4 text-secondary" />
-            Organization
-          </span>
-          <h1 className="mt-5 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-            組織架構
-          </h1>
-          <div className="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-secondary to-white/60" />
-          <p className="mx-auto mt-5 max-w-2xl text-sm sm:text-base text-white/70 leading-relaxed">
-            智慧商務系友會的組織架構介紹，包括核心成員與運作模式。
-          </p>
-        </div>
-      </header>
+      <PageHero
+        eyebrow="智慧商務系友會"
+        title="組織架構"
+        subtitle="智慧商務系友會的組織架構介紹，包括核心成員與運作模式。"
+      />
 
       {/* 主視覺輪播 */}
       <Section width="wide" className="!pb-4">
@@ -111,10 +104,10 @@ const StructurePage = () => {
             >
               {slides.largeImages.map((image, index) => (
                 <SwiperSlide key={`large-${index}`}>
-                  <div className="relative aspect-[16/7] w-full bg-[#0f172a]">
+                  <div className="relative aspect-[16/7] w-full bg-primary/5">
                     <img
                       className="absolute inset-0 h-full w-full object-cover"
-                      src={image.file}
+                      src={getImageSrc(image.file)}
                       alt={image.alt || `Slide ${index + 1}`}
                     />
                     {image.caption && (
@@ -146,6 +139,7 @@ const StructurePage = () => {
       {/* 內文 */}
       {bodyContent && (
         <Section width="default" className="!py-6">
+          <Reveal>
           <Card padding="lg">
             <div
               className="prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-img:rounded-xl break-words"
@@ -153,6 +147,7 @@ const StructurePage = () => {
               dangerouslySetInnerHTML={{ __html: bodyContent }}
             />
           </Card>
+          </Reveal>
         </Section>
       )}
 
@@ -165,7 +160,7 @@ const StructurePage = () => {
                 <div className="bg-base-200 p-3">
                   <img
                     className="block w-full rounded-lg object-contain"
-                    src={image.file}
+                    src={getImageSrc(image.file)}
                     alt={image.alt || `Small Image ${index + 1}`}
                   />
                 </div>

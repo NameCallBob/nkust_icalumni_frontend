@@ -1,7 +1,8 @@
 import React, { useState , useEffect} from 'react';
 import TabsComponent from 'components/User/Home/CompanyTabs';
 import CompanyListWithPagination from 'components/User/Home/CompanyList';
-import { Section, Spinner } from 'components/common/ui';
+import { Section } from 'components/common/ui';
+import { SkeletonCards } from 'components/common/skeleton';
 
 import Axios from 'common/Axios';
 
@@ -15,6 +16,7 @@ const CompanyTabsSearch = () => {
     const [companies,setCompanies] = useState([])
     // loading
     const [loading,setLoading] = useState(true)
+    const [listLoading,setListLoading] = useState(true)
 
 
     useEffect(() => {
@@ -28,13 +30,19 @@ const CompanyTabsSearch = () => {
 
       // 搜尋公司
       if(prev_category != selectedCategory){
-        Axios().get('company/search/',{params:{
+        // 前台公開查詢：company/search/ 為管理端專用（需登入），訪客須用 search_any/
+        setListLoading(true)
+        Axios().get('company/search_any/',{params:{
           "industry":selectedCategory
         }
         })
         .then((res) => {
-          setCompanies(res.data.results)
+          setCompanies(res.data.results || res.data || [])
         })
+        .catch(() => {
+          setCompanies([])
+        })
+        .finally(() => setListLoading(false))
 
         setPrev_category(selectedCategory)
 
@@ -46,14 +54,14 @@ const CompanyTabsSearch = () => {
     if (loading){
       return (
         <Section width="wide">
-          <Spinner center label="載入系友企業資料中…" />
+          <SkeletonCards count={6} />
         </Section>
       );
     }
 
     return (
       <Section
-        eyebrow="Alumni Enterprises"
+        eyebrow="系友企業"
         title="系友企業探索"
         subtitle="依產業別瀏覽智慧商務系系友所經營與服務的企業，建立彼此交流與合作的橋樑。"
         center
@@ -70,9 +78,13 @@ const CompanyTabsSearch = () => {
           </div>
 
           {/* 企業列表 */}
-          <CompanyListWithPagination
-            companies={companies || []}
-          />
+          {listLoading ? (
+            <SkeletonCards count={6} />
+          ) : (
+            <CompanyListWithPagination
+              companies={companies || []}
+            />
+          )}
         </div>
       </Section>
     );

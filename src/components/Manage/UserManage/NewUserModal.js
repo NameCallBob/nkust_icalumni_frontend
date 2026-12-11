@@ -5,7 +5,9 @@ import "react-toastify/dist/ReactToastify.css";
 import { modes } from "react-transition-group/SwitchTransition";
 import { UserPlus } from "lucide-react";
 import AppModal from "components/common/AppModal";
+import { SkeletonForm } from "components/common/skeleton";
 import { Button, Field, Spinner, ModalSection, ModalGrid } from "components/common/ui";
+import { getErrorMessage } from "../../../utils/errorMessage";
 
 function NewUserModal({
   showModal,
@@ -34,6 +36,7 @@ function NewUserModal({
   const [originalData, setOriginalData] = useState(null); // 用於儲存原始資料
   const [positions, setPositions] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [initLoading, setInitLoading] = useState(false); // 編輯模式載入既有資料
   const [errors, setErrors] = useState({}); // 儲存錯誤訊息
 
   /**
@@ -120,11 +123,17 @@ function NewUserModal({
 
   // 從後端獲取資料
   useEffect(() => {
+    let cancelled = false;
     const fetchData = async () => {
       if (userId) {
         // 編輯
-        setLoading(true);
-        const data = await fetchUserData(userId);
+        setInitLoading(true);
+        let data;
+        try {
+          data = await fetchUserData(userId);
+        } finally {
+          if (!cancelled) setInitLoading(false);
+        }
         if (data) {
           const initializedData = {
             ...data,
@@ -137,7 +146,6 @@ function NewUserModal({
           setOriginalData(initializedData); // 儲存原始資料
           setSimpleEmail(data.email);
         }
-        setLoading(false);
       } else {
         setFormData({
           name: "",
@@ -161,6 +169,9 @@ function NewUserModal({
         setPositions(res.data);
       })
       .catch((error) => console.error("Error fetching positions:", error));
+    return () => {
+      cancelled = true;
+    };
   }, [userId]);
 
   const handleChange = (e) => {
@@ -211,8 +222,8 @@ function NewUserModal({
     } catch (error) {
       if (error.response && error.response.data) {
         console.log(error.response.data)
-        setErrors(error.response.data); // 設置錯誤訊息
-        toast.error("請檢查輸入資料！");
+        setErrors(error.response.data.errors || error.response.data); // 設置錯誤訊息
+        toast.error(getErrorMessage(error, "請檢查輸入資料！"));
       }
     }
     setLoading(false);
@@ -229,12 +240,12 @@ function NewUserModal({
       // 後端（資安修補 MED-5）不再以郵件寄送明文密碼，使用者需自行用「忘記密碼」設定密碼
       toast.success("帳號已建立！請通知該使用者至登入頁點選「忘記密碼」設定自己的密碼（系統不會寄送密碼）。");
     } catch (error) {
-      toast.error("建立失敗，請確認 Email 是否正確或已存在。");
+      toast.error(getErrorMessage(error, "建立失敗，請確認 Email 是否正確或已存在。"));
     }
     setLoading(false);
   };
 
-  const footer = loading ? null : (
+  const footer = loading || initLoading ? null : (
     <>
       <Button variant="ghost" onClick={handleClose}>
         取消
@@ -267,7 +278,9 @@ function NewUserModal({
         </div>
       )}
       {/* 表單內容 */}
-      {loading ? (
+      {initLoading ? (
+        <SkeletonForm fields={6} columns={2} />
+      ) : loading ? (
         <Spinner center />
       ) : isComplex ? (
         <form id="newuser-complex-form" onSubmit={handleComplexSubmit}>

@@ -3,8 +3,9 @@ import Axios from 'common/Axios';
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import CompanyCard from 'components/User/search/Companycard';
-import LoadingSpinner from 'components/LoadingSpinner';
+import { SkeletonCards } from 'components/common/skeleton';
 import SEO from 'SEO';
+import PageHero from 'components/common/PageHero';
 import {
   BsSearch, BsFilter, BsArrowDown, BsArrowUp,
   BsExclamationCircle, BsBuilding, BsList, BsGrid
@@ -184,9 +185,7 @@ const Search = () => {
   const renderSearchResults = () => {
     if (loading) {
       return (
-        <div className="flex justify-center py-20">
-          <LoadingSpinner />
-        </div>
+        <SkeletonCards count={6} lines={3} />
       );
     }
 
@@ -310,22 +309,11 @@ const Search = () => {
       />
 
       {/* Page Header */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-primary to-[#1e3a8a] px-6 py-16 sm:py-20">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-secondary/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 -left-10 h-56 w-56 rounded-full bg-white/5 blur-3xl" />
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-secondary">
-            NKUST Alumni Enterprises
-          </p>
-          <h1 className="font-serif text-3xl font-bold tracking-wide text-white sm:text-4xl">
-            系友企業
-          </h1>
-          <div className="mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-secondary to-white/60" />
-          <p className="mt-5 max-w-xl text-base text-white/70">
-            探索系友企業，了解業界動態
-          </p>
-        </div>
-      </div>
+      <PageHero
+        eyebrow="系友企業"
+        title="探索系友企業"
+        subtitle="了解業界動態，認識系友們的事業版圖"
+      />
 
       {/* Search & Filter Bar */}
       <div className="sticky top-0 z-20 border-b border-base-300/70 bg-base-100/95 py-5 shadow-sm backdrop-blur">

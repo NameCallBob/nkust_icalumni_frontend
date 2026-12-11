@@ -4,11 +4,15 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import { Spinner, Section, EmptyState } from 'components/common/ui';
-import { ImageOff, Sparkles } from 'lucide-react';
+import { Section, EmptyState } from 'components/common/ui';
+import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
+import { ImageOff } from 'lucide-react';
 import Axios from 'common/Axios';
+import { getImageSrc } from 'utils/imageDefaults';
 import React, { useState, useEffect } from 'react';
 import SEO from "SEO";
+import PageHero from "components/common/PageHero";
+import Reveal from "components/common/Reveal";
 
 const JoinUsPage = () => {
   const [slides, setSlides] = useState({ largeImages: [], smallImages: [] });
@@ -50,9 +54,10 @@ const JoinUsPage = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center px-4">
-        <Spinner center label="載入中..." />
-      </div>
+      <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-10">
+          <SkeletonImage />
+          <SkeletonText lines={8} />
+        </div>
     );
   }
 
@@ -75,23 +80,12 @@ const JoinUsPage = () => {
         keywords={["智慧商務", "加入", "交流"]}
       />
 
-      {/* Hero 形象橫幅 */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#0f172a]">
-        <div className="absolute inset-0 opacity-10 [background-image:radial-gradient(circle_at_1px_1px,#fff_1px,transparent_0)] [background-size:28px_28px]" />
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24 text-center">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">
-            <Sparkles className="h-3.5 w-3.5" />
-            Join Us
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
-            加入智慧商務系友會
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base sm:text-lg text-blue-100/80 leading-relaxed">
-            獲取資源、商務合作，並與系友共同成長。立即成為我們的一員。
-          </p>
-          <div className="mx-auto mt-7 h-1 w-20 rounded-full bg-gradient-to-r from-secondary to-secondary/40" />
-        </div>
-      </div>
+      <PageHero
+        eyebrow="歡迎加入"
+        title="加入智慧商務系友會"
+        subtitle="獲取資源、商務合作，並與系友共同成長。立即成為我們的一員。"
+        size="lg"
+      />
 
       {/* 幻燈片元件 */}
       <Section width="wide" className="!py-10 sm:!py-12">
@@ -109,7 +103,7 @@ const JoinUsPage = () => {
                 <div className="relative aspect-[16/7] w-full bg-base-200">
                   <img
                     className="absolute inset-0 h-full w-full object-cover"
-                    src={image.file}
+                    src={getImageSrc(image.file)}
                     alt={image.alt || `Slide ${index + 1}`}
                   />
                   {image.caption && (
@@ -130,10 +124,12 @@ const JoinUsPage = () => {
 
       {/* 內容說明（後端 HTML） */}
       <Section title="加入須知" eyebrow="Membership" center width="narrow" className="!pt-2">
+        <Reveal>
         <article
           className="prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-img:rounded-xl text-base-content/80 leading-[1.9] break-words"
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyContent) }}
         />
+        </Reveal>
       </Section>
 
       {/* 小圖展示 */}
@@ -143,11 +139,11 @@ const JoinUsPage = () => {
             {slides.smallImages.map((image, index) => (
               <div
                 key={`small-${index}`}
-                className="overflow-hidden rounded-2xl bg-base-100 shadow-md ring-1 ring-base-200 transition-shadow hover:shadow-xl"
+                className="overflow-hidden rounded-2xl bg-base-100 shadow-md ring-1 ring-base-200 card-lift"
               >
                 <img
                   className="block w-full h-full object-contain"
-                  src={image.file}
+                  src={getImageSrc(image.file)}
                   alt={image.alt || `Small Image ${index + 1}`}
                 />
               </div>

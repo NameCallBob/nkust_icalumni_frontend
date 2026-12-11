@@ -4,10 +4,14 @@ import { Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import Axios from 'common/Axios';
+import { getImageSrc } from 'utils/imageDefaults';
 import React, { useState, useEffect } from 'react';
-import { Spinner, Section, EmptyState } from 'components/common/ui';
+import { Section, EmptyState } from 'components/common/ui';
+import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
 import { ImageOff, AlertTriangle } from 'lucide-react';
 import SEO from "SEO";
+import PageHero from "components/common/PageHero";
+import Reveal from "components/common/Reveal";
 
 const IntroPage = () => {
   const [slides, setSlides] = useState({ largeImages: [], smallImages: [] });
@@ -49,9 +53,10 @@ const IntroPage = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center px-4">
-        <Spinner center label="載入中..." />
-      </div>
+      <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-10">
+          <SkeletonImage />
+          <SkeletonText lines={8} />
+        </div>
     );
   }
 
@@ -67,12 +72,18 @@ const IntroPage = () => {
   }
 
   return (
-    <div className="bg-base-200/40 min-h-screen">
+    <div className="bg-white min-h-screen">
       <SEO
         main={false}
         title="簡介"
         description="了解國立高雄科技大學智慧商務系友會的成立理念、核心價值與使命，促進系友交流與商務發展。"
         keywords={["智慧商務", "簡介", "介紹", "了解"]}
+      />
+
+      <PageHero
+        eyebrow="關於我們"
+        title="系友會簡介"
+        subtitle="了解智慧商務系友會的成立理念、核心價值與使命。"
       />
 
       {/* Hero 幻燈片 */}
@@ -91,7 +102,7 @@ const IntroPage = () => {
                   <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full bg-primary/5">
                     <img
                       className="absolute inset-0 h-full w-full object-cover"
-                      src={image.file}
+                      src={getImageSrc(image.file)}
                       alt={image.alt || `Slide ${index + 1}`}
                     />
                     {image.caption && (
@@ -114,28 +125,28 @@ const IntroPage = () => {
       </section>
 
       {/* 簡介內文 */}
-      <Section title="系友會簡介" eyebrow="ABOUT US" center width="default">
-        <div className="rounded-2xl bg-base-100 p-6 sm:p-10 shadow-sm ring-1 ring-primary/5">
+      <Section width="default">
+        <Reveal className="rounded-2xl bg-white p-6 sm:p-10 shadow-sm ring-1 ring-primary/10">
           <div
             className="prose prose-slate max-w-none leading-[1.9] text-base-content/80 break-words prose-headings:font-serif prose-headings:text-primary prose-a:text-secondary prose-img:rounded-xl"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyContent) }}
           />
-        </div>
+        </Reveal>
       </Section>
 
       {/* 相關圖片 */}
-      <Section title="相關圖片" eyebrow="GALLERY" center width="wide" className="pt-0">
+      <Section title="相關圖片" eyebrow="活動剪影" center width="wide" className="pt-0">
         {slides.smallImages.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {slides.smallImages.map((image, index) => (
               <div
                 key={`small-${index}`}
-                className="group overflow-hidden rounded-2xl bg-base-100 shadow-sm ring-1 ring-primary/5 transition hover:shadow-lg"
+                className="group overflow-hidden rounded-2xl bg-base-100 shadow-sm ring-1 ring-primary/5 card-lift"
               >
                 <div className="aspect-[4/3] w-full bg-primary/5">
                   <img
                     className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]"
-                    src={image.file}
+                    src={getImageSrc(image.file)}
                     alt={image.alt || `Small Image ${index + 1}`}
                   />
                 </div>

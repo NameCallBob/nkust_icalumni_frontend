@@ -9,8 +9,9 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Axios from 'common/Axios';
 import AppModal from 'components/common/AppModal';
-import LoadingSpinner from 'components/LoadingSpinner';
+import { Skeleton, SkeletonImage, SkeletonText } from 'components/common/skeleton';
 import SEO from 'SEO';
+import PageHero from 'components/common/PageHero';
 import { Section, Card, EmptyState } from 'components/common/ui';
 
 /**
@@ -58,7 +59,7 @@ const ImageSlider = ({ images, title }) => {
       {/* 只有當有標題且有圖片時才顯示標題 */}
       {title && (
         <div className="mt-10 mb-4 flex items-center gap-3">
-          <span className="h-6 w-1.5 rounded-full bg-gradient-to-b from-secondary to-primary" />
+          <span className="h-6 w-1.5 rounded-full bg-primary" />
           <h4 className="font-serif text-xl sm:text-2xl font-bold text-primary">{title}</h4>
         </div>
       )}
@@ -200,7 +201,17 @@ const EventDetail = () => {
     }
   }, [id]);
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) {
+    return (
+      <div className="min-h-[60vh] bg-base-200">
+        <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-10" role="status" aria-label="載入中" aria-busy="true">
+          <Skeleton className="h-9 w-2/3" />
+          <SkeletonImage />
+          <SkeletonText lines={6} />
+        </div>
+      </div>
+    );
+  }
 
   if (error) {
     return (
@@ -223,7 +234,7 @@ const EventDetail = () => {
   }
 
   return (
-    <div className="bg-base-200">
+    <div className="bg-white">
       <SEO
         main={false}
         title={event.title}
@@ -232,17 +243,7 @@ const EventDetail = () => {
       />
 
       {/* 頂部深藍標題橫幅 */}
-      <header className="bg-gradient-to-br from-[#0f172a] via-primary to-[#0f172a] text-white">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 py-14 sm:py-20">
-          <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">
-            系友會活動
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight break-words">
-            {event.title}
-          </h1>
-          <div className="mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-secondary to-white/40" />
-        </div>
-      </header>
+      <PageHero align="left" eyebrow="系友會活動" title={event.title} />
 
       {/* 主內容區 */}
       <Section width="narrow" className="pt-8 sm:pt-12">

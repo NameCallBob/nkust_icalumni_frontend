@@ -3,6 +3,7 @@ import Axios from "common/Axios";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ArrowUpRight, Newspaper } from "lucide-react";
 import { Section, EmptyState } from "components/common/ui";
+import { SkeletonList } from "components/common/skeleton";
 
 /**
  * 單個文章項目組件，顯示完整年月日
@@ -45,6 +46,7 @@ const NewsItem = ({ time, title, onClick, index }) => {
 
 function News() {
   const [article, setArticle] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5; // 每頁顯示5個項目
   const totalPages = Math.ceil(article.length / itemsPerPage);
@@ -58,7 +60,8 @@ function News() {
       })
       .catch(error => {
         console.error("獲取文章列表失敗:", error);
-      });
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   const handlePageChange = (pageNumber) => {
@@ -80,9 +83,11 @@ function News() {
     "inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-base-300 bg-base-100 px-2.5 text-sm font-medium text-primary transition-colors hover:border-primary/40 hover:bg-primary/5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-base-300 disabled:hover:bg-base-100";
 
   return (
-    <Section title="最新消息" eyebrow="LATEST NEWS" width="default">
+    <Section title="最新消息" eyebrow="最新動態" width="default">
       <div className="overflow-hidden rounded-2xl border border-base-300/70 bg-base-100 shadow-sm">
-        {currentData.length > 0 ? (
+        {loading ? (
+          <SkeletonList count={itemsPerPage} avatar={false} className="p-3" />
+        ) : currentData.length > 0 ? (
           currentData.map((item, index) => (
             <NewsItem
               key={index}

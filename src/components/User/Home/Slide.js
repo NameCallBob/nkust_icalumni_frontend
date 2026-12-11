@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import Axios from "common/Axios";
 import AppModal from "components/common/AppModal";
-import LoadingSpinner from "components/LoadingSpinner";
+import { SkeletonImage } from "components/common/skeleton";
 import { handleImageError, getImageSrc } from "../../../utils/imageDefaults";
 
 /**
@@ -250,10 +250,7 @@ function Slide() {
   return (
     <div style={{ width: "100%" }} className="enhanced-slide-container">
       {loading ? (
-        <div className="text-center py-5">
-          <LoadingSpinner />
-          <p className="mt-3">正在加載精彩照片...</p>
-        </div>
+        <SkeletonImage ratio="16 / 9" className="max-h-[70vh]" />
       ) : (
         <>
           <Swiper
@@ -735,7 +732,7 @@ function Slide() {
         :global(.enhanced-carousel-v2 .swiper-pagination-bullet-active) {
           opacity: 1;
           transform: scale(1.2);
-          background-color: #1e3a8a;
+          background-color: #1d4ed8;
         }
 
         .image-viewer-body {

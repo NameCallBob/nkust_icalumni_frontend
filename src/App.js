@@ -1,12 +1,13 @@
 // App.js - 優化版本，使用 React.lazy() 進行代碼分割
 import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { PageLoading } from 'components/common/LoadingComponent';
+import { SkeletonPage } from 'components/common/skeleton';
 import ErrorBoundary from 'components/common/ErrorBoundary';
 import PageLoader from 'components/common/PageLoader';
 import Footer from 'components/User/UserFooter';
 import GoogleAnalyticsWrapper from 'GA';
 import PosterModal from 'components/User/Home/PosterModal';
+import CookieNotice from 'components/common/CookieNotice';
 import "./App.css"
 
 // 核心導航組件 - 立即載入
@@ -66,7 +67,7 @@ function App() {
       <Router>
         <GoogleAnalyticsWrapper>
           <PosterModal />
-          <Suspense fallback={<PageLoading />}>
+          <Suspense fallback={<SkeletonPage />}>
             <Routes>
               {/* 開發展示頁面 */}
               <Route path="/dev/rwd-table-demo" element={
@@ -369,6 +370,7 @@ function App() {
             </Routes>
           </Suspense>
         </GoogleAnalyticsWrapper>
+        <CookieNotice />
       </Router>
 
       <Footer />

@@ -1,10 +1,10 @@
 import Axios from "common/Axios";
+import { SkeletonTable } from "components/common/skeleton";
 import React, { useState, useEffect } from "react";
 import AppModal from "components/common/AppModal";
 import {
   Button,
   Field,
-  Spinner,
   ModalSection,
   ModalGrid,
   InfoItem,
@@ -145,9 +145,7 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
           </div>
 
           {loading ? (
-            <div className="text-center my-4">
-              <Spinner center label="載入中..." />
-            </div>
+            <SkeletonTable rows={5} cols={3} />
           ) : (
             <>
               <div className="overflow-x-auto">

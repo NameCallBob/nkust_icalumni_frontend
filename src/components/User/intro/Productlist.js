@@ -6,6 +6,7 @@ import "swiper/css/pagination";
 import AppModal from "components/common/AppModal";
 import { Button } from "components/common/ui";
 import Axios from "common/Axios";
+import { SkeletonCards } from "components/common/skeleton";
 import searchImage from "assets/searching.png"
 import "css/ProductDisplay.css";
 const ProductDisplay = ({ memberId }) => {
@@ -15,7 +16,7 @@ const ProductDisplay = ({ memberId }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [showModal, setShowModal] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [isLoadingProducts, setIsLoadingProducts] = useState(false);
+  const [isLoadingProducts, setIsLoadingProducts] = useState(true);
   const [fadeIn, setFadeIn] = useState(false);
   const itemsPerPage = 3;
 
@@ -89,6 +90,7 @@ const ProductDisplay = ({ memberId }) => {
     // 先清除產品，確保動畫能重新觸發
     setProducts([]);
     setFadeIn(false);
+    setIsLoadingProducts(true);
     // 短暫延遲後再載入新產品
     setTimeout(() => {
       fetchProducts(tab);
@@ -130,6 +132,9 @@ const ProductDisplay = ({ memberId }) => {
         ))}
       </div>
 
+      {isLoadingProducts ? (
+        <SkeletonCards count={3} lines={1} className="grid gap-4 sm:grid-cols-2 md:grid-cols-3" />
+      ) : (
       <div className="grid grid-cols-12 gap-4" style={{
         opacity: fadeIn ? 1 : 0,
         transform: fadeIn ? 'translateY(0)' : 'translateY(20px)',
@@ -213,6 +218,7 @@ const ProductDisplay = ({ memberId }) => {
     </div>
   )}
       </div>
+      )}
 
       <div className="flex justify-center mt-4">
         <div className="join">

@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Spinner, PageHeader, Card } from 'components/common/ui';
+import { PageHeader, Card } from 'components/common/ui';
 import IndustryCRUD from 'components/Manage/Other/IndustryMana';
 import AlumniPositionCRUD from 'components/Manage/Other/PositionMana';
 import { Settings, Factory, UserCog } from 'lucide-react';
 import useRWD from 'hooks/useRWD';
+import { SkeletonTable } from 'components/common/skeleton';
 
 const OtherManage = () => {
     const [activeKey, setActiveKey] = useState('industry');
@@ -89,10 +90,7 @@ const OtherManage = () => {
           {/* 分頁內容 */}
           <div className="p-4 sm:p-6">
             {loading ? (
-              <div className="flex flex-col items-center justify-center py-16 text-base-content/60">
-                <Spinner size="lg" />
-                <p className="mt-3 text-sm">載入中...</p>
-              </div>
+              <SkeletonTable rows={5} cols={3} />
             ) : (
               tabs.find((tab) => tab.key === activeKey)?.content
             )}

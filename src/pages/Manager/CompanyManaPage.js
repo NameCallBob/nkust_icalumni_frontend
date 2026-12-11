@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Button, PageHeader, Card } from "components/common/ui";
+import { SkeletonForm } from "components/common/skeleton";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import CompanyInfo from "components/Manage/Company/Info";
@@ -7,6 +8,7 @@ import ContactInfo from "components/Manage/Company/Contact";
 import ProductInfo from "components/Manage/Company/Product";
 import IndustryDropdown from "components/Manage/Company/IndustryDropdown";
 import Axios from "common/Axios";
+import { getErrorMessage } from 'utils/errorMessage';
 import useRWD from 'hooks/useRWD';
 import {
   Building2,
@@ -52,6 +54,7 @@ const CompanyForm = () => {
 
   // 新增提示狀態
   const [showTips, setShowTips] = useState(true);
+  const [pageLoading, setPageLoading] = useState(true);
 
   // 原有的資料載入邏輯
   useEffect(() => {
@@ -92,7 +95,8 @@ const CompanyForm = () => {
         } else {
           toast.error("伺服器錯誤，請稍後再試。");
         }
-      });
+      })
+      .finally(() => setPageLoading(false));
   }, []);
 
   // 計算表單填寫進度
@@ -188,28 +192,7 @@ const CompanyForm = () => {
 
   // 原有的錯誤處理
   const handleApiError = (error) => {
-    if (error.response) {
-      switch (error.response.status) {
-        case 401:
-          toast.error("未授權，請登入後再試。");
-          break;
-        case 403:
-          toast.error("您沒有權限執行此操作。");
-          break;
-        default:
-          const messages = Object.values(error.response.data || {}).flat();
-          if (messages.length > 0) {
-            messages.forEach((message) => {
-              toast.error(message);
-            });
-          } else {
-            toast.error("操作失敗，請稍後再試。");
-          }
-          break;
-      }
-    } else {
-      toast.error("伺服器錯誤，請稍後再試。");
-    }
+    toast.error(getErrorMessage(error, "操作失敗，請稍後再試。"));
   };
 
   // 新增：上一頁/下一頁導航
@@ -371,8 +354,14 @@ const CompanyForm = () => {
             })}
           </div>
 
+          {pageLoading && (
+            <Card padding="md">
+              <SkeletonForm fields={6} columns={2} />
+            </Card>
+          )}
+
           {/* 1. 公司資訊 */}
-          {activeKey === "companyInfo" && (
+          {!pageLoading && activeKey === "companyInfo" && (
             <Card padding="none" className="overflow-hidden">
               <div className="flex items-center gap-2 border-b border-base-300 bg-base-200/60 px-5 py-4">
                 <Building2 size={20} className="text-primary" />
@@ -392,7 +381,7 @@ const CompanyForm = () => {
           )}
 
           {/* 2. 產業分類 */}
-          {activeKey === "industry" && (
+          {!pageLoading && activeKey === "industry" && (
             <Card padding="none" className="overflow-hidden">
               <div className="flex items-center gap-2 border-b border-base-300 bg-base-200/60 px-5 py-4">
                 <Layers size={20} className="text-primary" />
@@ -412,7 +401,7 @@ const CompanyForm = () => {
           )}
 
           {/* 3. 產品資訊 */}
-          {activeKey === "productInfo" && (
+          {!pageLoading && activeKey === "productInfo" && (
             <Card padding="none" className="overflow-hidden">
               <div className="flex items-center gap-2 border-b border-base-300 bg-base-200/60 px-5 py-4">
                 <Package size={20} className="text-primary" />
@@ -431,7 +420,7 @@ const CompanyForm = () => {
           )}
 
           {/* 4. 聯絡資訊 */}
-          {activeKey === "contactInfo" && (
+          {!pageLoading && activeKey === "contactInfo" && (
             <Card padding="none" className="overflow-hidden">
               <div className="flex items-center gap-2 border-b border-base-300 bg-base-200/60 px-5 py-4">
                 <Phone size={20} className="text-primary" />

@@ -9,7 +9,7 @@ import useRWD from 'hooks/useRWD';
 import "react-quill/dist/quill.snow.css";
 import "react-toastify/dist/ReactToastify.css";
 import { FileText, ArrowLeft, Save, Upload, Trash2, Image as ImageIcon } from "lucide-react";
-import LoadingSpinner from "components/LoadingSpinner";
+import { SkeletonForm, SkeletonText } from "components/common/skeleton";
 
 const ArticleForm = () => {
   const { id } = useParams();
@@ -192,9 +192,14 @@ const ArticleForm = () => {
         />
 
         {loading ? (
-          <Card padding="lg">
-            <LoadingSpinner />
-          </Card>
+          <div className="space-y-6">
+            <Card padding="lg">
+              <SkeletonForm fields={3} columns={2} />
+            </Card>
+            <Card padding="lg">
+              <SkeletonText lines={8} />
+            </Card>
+          </div>
         ) : (
           <form className="space-y-6">
             {/* 基本資訊 */}

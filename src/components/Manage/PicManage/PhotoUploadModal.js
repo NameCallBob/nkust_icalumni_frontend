@@ -2,10 +2,10 @@ import React, { useState, useRef, useCallback } from 'react';
 import { toast } from 'react-toastify';
 import Axios from 'common/Axios';
 import 'react-toastify/dist/ReactToastify.css';
-import LoadingSpinner from 'components/LoadingSpinner';
 import { FiUpload, FiX, FiImage } from 'react-icons/fi';
 import AppModal from 'components/common/AppModal';
-import { Button, Field, ModalSection } from 'components/common/ui';
+import { Button, Field, ModalSection, Spinner } from 'components/common/ui';
+import { getErrorMessage } from "../../../utils/errorMessage";
 
 const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
   const [selectedFiles, setSelectedFiles] = useState([]);
@@ -152,7 +152,7 @@ const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
       handleClear();
       onHide();
     } catch (error) {
-      toast.error("照片上傳失敗，請稍後再試");
+      toast.error(getErrorMessage(error, "照片上傳失敗，請稍後再試"));
       setError("上傳過程中發生錯誤，請檢查網路連線並重試");
     } finally {
       setLoading(false);
@@ -189,7 +189,7 @@ const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
           <Button variant="primary" onClick={handleUpload} disabled={loading}>
             {loading ? (
               <>
-                <LoadingSpinner />
+                <Spinner size="sm" />
                 <span className="ml-2">上傳中...</span>
               </>
             ) : (

@@ -6,7 +6,7 @@ import { Megaphone } from 'lucide-react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import AppModal from 'components/common/AppModal';
-import LoadingSpinner from 'components/LoadingSpinner';
+import { SkeletonImage } from 'components/common/skeleton';
 
 const PosterModal = () => {
   const [show, setShow] = useState(false); // 控制 Modal 顯示
@@ -68,9 +68,7 @@ const PosterModal = () => {
       closeOnBackdrop={false}
     >
       {loading ? (
-        <div className="flex items-center justify-center py-10">
-          <LoadingSpinner />
-        </div>
+        <SkeletonImage ratio="3 / 4" className="mx-auto max-h-[70vh]" />
       ) : (
         <Swiper
           modules={[Pagination, Autoplay]}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaGlobe, FaLinkedin, FaGithub, FaInstagram, FaShareAlt, FaFacebookF, FaTwitter, FaLink, FaLine } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaInstagram } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import Swiper from 'swiper';
@@ -18,8 +18,8 @@ import 'yet-another-react-lightbox/styles.css';
 import 'yet-another-react-lightbox/plugins/thumbnails.css';
 
 import { RowsPhotoAlbum as PhotoAlbum } from 'react-photo-album';
-import { Building2, Images } from 'lucide-react';
-import { Card, EmptyState, Spinner } from 'components/common/ui';
+import { Card, EmptyState } from 'components/common/ui';
+import { Skeleton, SkeletonImage, SkeletonText, SkeletonForm } from 'components/common/skeleton';
 import Axios from 'common/Axios';
 import { useParams } from 'react-router-dom';
 import SEO from 'SEO';
@@ -129,7 +129,7 @@ const ProfilePage = () => {
   const SectionHeading = ({ children }) => (
     <div className="mb-6">
       <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0f172a]">{children}</h3>
-      <div className="mt-2 h-1 w-14 rounded-full bg-gradient-to-r from-[#a0781c] to-[#1e3a8a]" />
+      <div className="mt-2 h-1 w-14 rounded-full bg-gradient-to-r from-[#2563eb] to-[#1d4ed8]" />
     </div>
   );
 
@@ -155,8 +155,18 @@ const ProfilePage = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-[60vh] bg-base-200/40 px-4 py-20 flex items-center justify-center">
-        <Spinner size="lg" center label="正在載入系友資料，請稍候..." />
+      <div className="min-h-[60vh] bg-base-200/40">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14 grid gap-6 md:grid-cols-3" role="status" aria-label="載入中" aria-busy="true">
+          <div className="space-y-4">
+            <SkeletonImage ratio="3 / 4" />
+            <Skeleton className="h-6 w-1/2" />
+            <SkeletonText lines={2} />
+          </div>
+          <div className="space-y-6 md:col-span-2">
+            <SkeletonText lines={5} />
+            <SkeletonForm fields={4} columns={2} />
+          </div>
+        </div>
       </div>
     );
   }
@@ -196,10 +206,10 @@ const ProfilePage = () => {
           >
             <Card padding="none" className="overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                {/* 深藍品牌面板 + 圓形大頭照 */}
-                <div className="lg:col-span-4 bg-gradient-to-br from-[#1e3a8a] to-[#0f172a] flex items-center justify-center px-6 py-10">
+                {/* 淡藍品牌面板 + 圓形大頭照 */}
+                <div className="lg:col-span-4 bg-primary/5 border-b lg:border-b-0 lg:border-r border-base-300 flex items-center justify-center px-6 py-10">
                   <div className="text-center">
-                    <div className="mx-auto h-44 w-44 sm:h-52 sm:w-52 rounded-full overflow-hidden ring-4 ring-white/90 shadow-[0_8px_24px_rgba(0,0,0,0.3)]">
+                    <div className="mx-auto h-44 w-44 sm:h-52 sm:w-52 rounded-full overflow-hidden ring-4 ring-white shadow-[0_8px_24px_rgba(29,78,216,0.2)]">
                       <img
                         src={profileData.photo ? process.env.REACT_APP_BASE_URL + profileData.photo : 'https://via.placeholder.com/300x300/e9ecef/495057?text=No+Photo'}
                         className="h-full w-full object-cover"
@@ -211,12 +221,12 @@ const ProfilePage = () => {
                     </div>
                     {/* 手機版：姓名/職稱/學歷顯示於頭像下 */}
                     <div className="lg:hidden mt-5">
-                      <h1 className="font-serif text-2xl font-bold text-white">{profileData.name || '姓名未提供'}</h1>
+                      <h1 className="font-serif text-2xl font-bold text-base-content">{profileData.name || '姓名未提供'}</h1>
                       {profileData.position && profileData.position.title && (
-                        <p className="mt-1 text-white/80 text-sm">{profileData.position.title}</p>
+                        <p className="mt-1 text-base-content/70 text-sm">{profileData.position.title}</p>
                       )}
                       {profileData.graduate && (
-                        <span className="mt-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs text-white">
+                        <span className="mt-3 inline-block rounded-full bg-white border border-base-300 px-3 py-1 text-xs text-primary">
                           {profileData.graduate.school || '學校未知'} · {profileData.graduate.grade || '年級未知'} 級
                         </span>
                       )}
@@ -232,12 +242,12 @@ const ProfilePage = () => {
                       <h1 className="font-serif text-3xl font-bold text-[#0f172a] tracking-tight">{profileData.name || '姓名未提供'}</h1>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {profileData.position && profileData.position.title && (
-                          <span className="inline-flex items-center rounded-lg bg-[#1e3a8a] px-3 py-1.5 text-sm font-semibold text-white">
+                          <span className="inline-flex items-center rounded-lg bg-[#1d4ed8] px-3 py-1.5 text-sm font-semibold text-white">
                             {profileData.position.title}
                           </span>
                         )}
                         {profileData.graduate && (
-                          <span className="inline-flex items-center rounded-lg border border-[#bfdbfe] bg-[#eff6ff] px-3 py-1.5 text-sm font-semibold text-[#1e3a8a]">
+                          <span className="inline-flex items-center rounded-lg border border-[#bfdbfe] bg-[#eff6ff] px-3 py-1.5 text-sm font-semibold text-[#1d4ed8]">
                             {profileData.graduate.school || '學校未知'} · {profileData.graduate.grade || '年級未知'} 級
                           </span>
                         )}
@@ -247,22 +257,22 @@ const ProfilePage = () => {
                     {/* 分享下拉選單（DaisyUI dropdown 取代 react-bootstrap DropdownButton） */}
                     <div className="dropdown dropdown-end ml-auto">
                       <label tabIndex={0} className="btn btn-sm btn-outline btn-primary gap-1.5 rounded-lg">
-                        <FaShareAlt /> 分享
+                        分享
                       </label>
                       <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-xl shadow-xl border border-base-300/70 z-10 w-48 p-2 mt-2">
                         <li>
                           <button type="button" onClick={() => handleShare('facebook')}>
-                            <FaFacebookF className="mr-2" /> Facebook
+                            Facebook
                           </button>
                         </li>
                         <li>
                           <button type="button" onClick={() => handleShare('line')}>
-                            <FaLine className="mr-2" /> LINE
+                            LINE
                           </button>
                         </li>
                         <li>
                           <button type="button" onClick={() => handleShare('twitter')}>
-                            <FaTwitter className="mr-2" /> Twitter
+                            Twitter
                           </button>
                         </li>
                         <div className="divider my-1"></div>
@@ -271,7 +281,7 @@ const ProfilePage = () => {
                           data-tip="已複製！"
                         >
                           <button type="button" onClick={() => handleShare('copy')}>
-                            <FaLink className="mr-2" /> 複製連結
+                            複製連結
                           </button>
                         </li>
                       </ul>
@@ -328,11 +338,11 @@ const ProfilePage = () => {
                     onClick={() => setActiveTab('gallery')}
                     className={`flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-[0.95rem] border transition-all duration-200 ${
                       activeTab === 'gallery'
-                        ? 'bg-[#1e3a8a] text-white border-[#1e3a8a] shadow-sm'
-                        : 'bg-[#f8fafc] text-[#475569] border-[#e2e8f0] hover:bg-[#eff6ff] hover:text-[#1e3a8a] hover:border-[#bfdbfe]'
+                        ? 'bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-sm'
+                        : 'bg-[#f8fafc] text-[#475569] border-[#e2e8f0] hover:bg-[#eff6ff] hover:text-[#1d4ed8] hover:border-[#bfdbfe]'
                     }`}
                   >
-                    <Images className="h-4 w-4" /> 照片集錦
+                    照片集錦
                   </button>
                   <button
                     type="button"
@@ -340,11 +350,11 @@ const ProfilePage = () => {
                     onClick={() => setActiveTab('company')}
                     className={`flex items-center justify-center gap-2 py-3 rounded-xl font-semibold text-[0.95rem] border transition-all duration-200 ${
                       activeTab === 'company'
-                        ? 'bg-[#1e3a8a] text-white border-[#1e3a8a] shadow-sm'
-                        : 'bg-[#f8fafc] text-[#475569] border-[#e2e8f0] hover:bg-[#eff6ff] hover:text-[#1e3a8a] hover:border-[#bfdbfe]'
+                        ? 'bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-sm'
+                        : 'bg-[#f8fafc] text-[#475569] border-[#e2e8f0] hover:bg-[#eff6ff] hover:text-[#1d4ed8] hover:border-[#bfdbfe]'
                     }`}
                   >
-                    <Building2 className="h-4 w-4" /> 公司資訊
+                    公司資訊
                   </button>
                 </div>
 
@@ -380,7 +390,6 @@ const ProfilePage = () => {
                   </div>
                   ) : (
                     <EmptyState
-                      icon={<Images className="h-8 w-8" />}
                       title="目前沒有個人照片"
                       description="系友尚未上傳照片集錦，您可以稍後再回來查看"
                     />
@@ -415,21 +424,17 @@ const ProfilePage = () => {
                             <div className="mt-5 rounded-xl border border-base-300/70 bg-base-200/50 p-4">
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
                                 <div className="flex items-start gap-2.5">
-                                  <FaMapMarkerAlt className="text-[#1e3a8a] mt-0.5 flex-shrink-0" />
                                   <span className="text-[#475569] break-words">{profileData.company.address || "未提供地址"}</span>
                                 </div>
                                 <div className="flex items-start gap-2.5">
-                                  <FaPhoneAlt className="text-[#1e3a8a] mt-0.5 flex-shrink-0" />
                                   <span className="text-[#475569] break-words">{profileData.company.phone_number || "未提供聯絡電話"}</span>
                                 </div>
                                 <div className="flex items-start gap-2.5">
-                                  <FaEnvelope className="text-[#1e3a8a] mt-0.5 flex-shrink-0" />
                                   <span className="text-[#475569] break-words">{profileData.company.email || "未提供電子郵件"}</span>
                                 </div>
                                 <div className="flex items-start gap-2.5">
-                                  <FaGlobe className="text-[#1e3a8a] mt-0.5 flex-shrink-0" />
                                   {profileData.company.website ? (
-                                    <a href={profileData.company.website} target="_blank" rel="noopener noreferrer" className="text-[#1e3a8a] font-medium hover:underline break-all">
+                                    <a href={profileData.company.website} target="_blank" rel="noopener noreferrer" className="text-[#1d4ed8] font-medium hover:underline break-all">
                                       {profileData.company.website}
                                     </a>
                                   ) : (
@@ -444,7 +449,7 @@ const ProfilePage = () => {
 
                       <div className="mb-8">
                         <div className="overflow-hidden rounded-xl border border-base-300/70">
-                          <h5 className="bg-[#1e3a8a] text-white font-bold m-0 px-6 py-3.5 text-base">
+                          <h5 className="bg-primary/5 border-b border-base-300 border-l-4 border-l-primary text-primary font-bold m-0 px-6 py-3.5 text-base">
                             我們的產品
                           </h5>
                           <div className="p-5">
@@ -533,7 +538,6 @@ const ProfilePage = () => {
                   </>
                   ) : (
                     <EmptyState
-                      icon={<Building2 className="h-8 w-8" />}
                       title="系友尚未添加公司資訊"
                       description="此系友目前未提供任何公司相關資訊"
                     />

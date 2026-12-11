@@ -92,13 +92,16 @@ const LazyImage = ({
     }
   }, [isInView, src, srcSet, placeholder, imageType]);
 
+  // 圖片尚未載入（仍是佔位圖）時以骨架脈動呈現
+  const showSkeleton = !isLoaded && imageSrc === placeholder;
+
   return (
     <img
       ref={imgRef}
       src={imageSrc}
       alt={alt}
       title={title || alt}
-      className={`${className} ${isLoaded ? 'loaded' : 'loading'} ${hasError ? 'image-error' : ''}`}
+      className={`${className} ${showSkeleton ? 'bg-base-300/70 motion-safe:animate-pulse' : ''} ${isLoaded ? 'loaded' : 'loading'} ${hasError ? 'image-error' : ''}`}
       width={width}
       height={height}
       loading={loading}
@@ -121,4 +124,4 @@ const LazyImage = ({
   );
 };
 
-export default LazyImage;
+export default LazyImage;

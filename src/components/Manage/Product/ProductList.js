@@ -8,7 +8,8 @@ import { FaPen, FaTrash, FaEye, FaCheck, FaTimes, FaCalendarAlt, FaImage } from 
 import { ChevronLeft, ChevronRight, PackageSearch } from 'lucide-react';
 import Tippy from '@tippyjs/react';
 import 'tippy.js/dist/tippy.css';
-import { Button, Spinner, Card, Badge, EmptyState } from 'components/common/ui';
+import { SkeletonCards } from 'components/common/skeleton';
+import { Button, Card, Badge, EmptyState } from 'components/common/ui';
 import { handleImageError, getImageSrc } from '../../../utils/imageDefaults';
 
 const ProductList = ({
@@ -47,10 +48,7 @@ const ProductList = ({
     // 如果正在加載，顯示加載指示器
     if (isLoading) {
         return (
-            <div className="flex flex-col items-center justify-center py-16">
-                <Spinner size="lg" />
-                <p className="mt-4 text-sm text-base-content/50">正在載入產品資料...</p>
-            </div>
+            <SkeletonCards count={6} />
         );
     }
 
@@ -97,7 +95,7 @@ const ProductList = ({
                                                 />
                                             </div>
                                             {index === 0 && (
-                                                <span className="absolute left-3 top-3 z-10 inline-flex items-center rounded-full bg-[#a0781c] px-2.5 py-0.5 text-xs font-medium text-white shadow-sm">
+                                                <span className="absolute left-3 top-3 z-10 inline-flex items-center rounded-full bg-[#2563eb] px-2.5 py-0.5 text-xs font-medium text-white shadow-sm">
                                                     主圖
                                                 </span>
                                             )}
@@ -126,7 +124,7 @@ const ProductList = ({
                         {/* 內容區 */}
                         <div className="flex flex-1 flex-col p-5">
                             <h3
-                                className="line-clamp-2 cursor-pointer text-base font-semibold text-[#0f172a] transition-colors hover:text-[#1e3a8a]"
+                                className="line-clamp-2 cursor-pointer text-base font-semibold text-[#0f172a] transition-colors hover:text-[#1d4ed8]"
                                 onClick={() => onProductClick(product)}
                             >
                                 {product.name}

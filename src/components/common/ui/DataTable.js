@@ -1,6 +1,6 @@
 import React from 'react';
 import EmptyState from './EmptyState';
-import Spinner from './Spinner';
+import { SkeletonTable } from '../skeleton';
 
 /**
  * DataTable — 響應式資料表：桌機顯示 table，手機自動轉為卡片堆疊。
@@ -21,7 +21,7 @@ export default function DataTable({
   onRowClick,
   className = '',
 }) {
-  if (loading) return <Spinner center label="載入中..." />;
+  if (loading) return <SkeletonTable cols={Math.max(columns.length, 1)} />;
   if (!data || data.length === 0) return empty || <EmptyState />;
   const keyOf = (row, i) => (rowKey ? rowKey(row, i) : row.id ?? i);
 

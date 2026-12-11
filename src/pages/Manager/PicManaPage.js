@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { User, Building2, Plus, Images, Info } from 'lucide-react';
-import { Button, PageHeader, Toolbar, Card, EmptyState, Spinner } from 'components/common/ui';
+import { Button, PageHeader, Toolbar, Card, EmptyState } from 'components/common/ui';
 import PhotoItem from 'components/Manage/PicManage/PhotoItem';
 import PhotoUploadModal from 'components/Manage/PicManage/PhotoUploadModal';
 import Axios from 'common/Axios';
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import useRWD from 'hooks/useRWD';
+import { SkeletonCards } from 'components/common/skeleton';
 
 const PhotoManager = () => {
   const rwd = useRWD();
@@ -187,9 +188,11 @@ const PhotoManager = () => {
             </Card>
 
             {loading ? (
-              <Card padding="lg" className="flex justify-center">
-                <Spinner />
-              </Card>
+              <SkeletonCards
+                count={6}
+                lines={0}
+                className="grid gap-4"
+              />
             ) : error ? (
               <Card padding="none">
                 <EmptyState

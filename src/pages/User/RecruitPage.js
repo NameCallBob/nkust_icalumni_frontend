@@ -6,14 +6,15 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import AppModal from 'components/common/AppModal';
 import Axios from 'common/Axios';
-import LoadingSpinner from 'components/LoadingSpinner';
+import { SkeletonCards, SkeletonText, Skeleton } from 'components/common/skeleton';
 // 預防 XSS 攻擊
 import DOMPurify from 'dompurify';
 import SEO from 'SEO';
+import PageHero from 'components/common/PageHero';
 import { handleImageError, getImageSrc } from '../../utils/imageDefaults';
 import { BsCalendar, BsCalendarX, BsBuilding, BsEnvelope, BsTelephone, BsPerson } from 'react-icons/bs';
 import { Card, Button, Badge, EmptyState, ModalSection, ModalGrid, InfoItem } from 'components/common/ui';
-import { Briefcase, Table2, LayoutGrid, ArrowRight, AlertTriangle } from 'lucide-react';
+import { Briefcase, Table2 } from 'lucide-react';
 
 function RecruitPage() {
   const [show, setShow] = useState(false);
@@ -182,19 +183,16 @@ function RecruitPage() {
               </td>
               <td>
                 <span className="inline-flex items-center gap-1.5 font-medium text-primary">
-                  <BsBuilding className="shrink-0" />
                   {job.company_name}
                 </span>
               </td>
               <td className="hidden md:table-cell text-sm text-base-content/60">
                 <span className="inline-flex items-center gap-1.5">
-                  <BsCalendar className="shrink-0" />
                   {job.release_date}
                 </span>
               </td>
               <td className="text-sm text-base-content/60">
                 <span className="inline-flex items-center gap-1.5">
-                  <BsCalendarX className="shrink-0" />
                   {job.deadline}
                 </span>
               </td>
@@ -214,7 +212,7 @@ function RecruitPage() {
           hover
           padding="none"
           onClick={() => handleShow(job)}
-          className="group flex h-full cursor-pointer flex-col overflow-hidden"
+          className="card-lift group flex h-full cursor-pointer flex-col overflow-hidden"
         >
           <div className="flex-1 p-5 sm:p-6">
             <div className="mb-3 flex items-start justify-between gap-2">
@@ -227,17 +225,14 @@ function RecruitPage() {
             </div>
 
             <div className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-              <BsBuilding className="shrink-0" />
               <span className="break-words">{job.company_name}</span>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-base-content/60">
               <span className="inline-flex items-center gap-1.5">
-                <BsCalendar className="shrink-0" />
                 發布: {job.release_date}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <BsCalendarX className="shrink-0" />
                 截止: {job.deadline}
               </span>
             </div>
@@ -245,7 +240,6 @@ function RecruitPage() {
 
           <div className="flex items-center justify-center gap-1.5 border-t border-base-200 bg-base-200/40 px-5 py-3 text-sm font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-content">
             查看詳情
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
           </div>
         </Card>
       ))}
@@ -253,7 +247,7 @@ function RecruitPage() {
   );
 
   return (
-    <div className="min-h-screen bg-base-200/40">
+    <div className="min-h-screen bg-base-200">
       <SEO
         main={false}
         title="招募查詢"
@@ -262,29 +256,11 @@ function RecruitPage() {
       />
 
       {/* Page Header */}
-      <header className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#0f172a]">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 20% 30%, #fff 1px, transparent 1px), radial-gradient(circle at 70% 60%, #fff 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-        />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-20">
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-secondary">
-            <Briefcase className="h-4 w-4" />
-            Careers
-          </span>
-          <h1 className="font-serif text-3xl font-bold tracking-wide text-white sm:text-4xl">
-            系友企業職缺
-          </h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-white/70 sm:text-base">
-            探索系友企業徵才機會，共創職涯未來
-          </p>
-          <div className="mx-auto mt-6 h-1 w-20 rounded-full bg-gradient-to-r from-secondary to-primary" />
-        </div>
-      </header>
+      <PageHero
+        eyebrow="系友企業職缺"
+        title="探索系友企業徵才機會"
+        subtitle="共創職涯未來"
+      />
 
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
         {/* View Toggle */}
@@ -315,7 +291,6 @@ function RecruitPage() {
                   : 'text-base-content/60 hover:text-base-content'
               }`}
             >
-              <LayoutGrid className="h-4 w-4" />
               {window.innerWidth >= 768 ? '卡片視圖' : '視圖'}
             </button>
           </div>
@@ -323,10 +298,7 @@ function RecruitPage() {
 
         {/* 載入中狀態 */}
         {loading && (
-          <div className="my-16 text-center">
-            <LoadingSpinner />
-            <p className="mt-3 text-sm text-base-content/60">載入徵才資訊中...</p>
-          </div>
+          <SkeletonCards count={6} lines={3} image={false} />
         )}
 
         {/* 錯誤訊息 */}
@@ -335,7 +307,6 @@ function RecruitPage() {
             className="flex items-center justify-center gap-2 rounded-2xl border border-error/30 bg-error/5 px-4 py-4 text-center font-medium text-error"
             role="alert"
           >
-            <AlertTriangle className="h-5 w-5 shrink-0" />
             {error}
           </div>
         )}
@@ -383,9 +354,13 @@ function RecruitPage() {
           }
         >
           {detailLoading ? (
-            <div className="py-12 text-center">
-              <LoadingSpinner />
-              <p className="mt-3 text-sm text-base-content/60">載入職位資訊中...</p>
+            <div className="space-y-6 py-2" role="status" aria-label="載入中" aria-busy="true">
+              <div className="grid gap-6 sm:grid-cols-2">
+                <SkeletonText lines={3} />
+                <SkeletonText lines={3} />
+              </div>
+              <Skeleton className="h-5 w-32" />
+              <SkeletonText lines={6} />
             </div>
           ) : (
             <>

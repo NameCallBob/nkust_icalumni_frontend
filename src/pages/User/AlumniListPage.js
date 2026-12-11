@@ -1,17 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import {
-    Search, SlidersHorizontal, GraduationCap, Briefcase,
-    AlertTriangle, Trophy, ChevronRight, ChevronLeft,
-    ChevronsLeft, ChevronsRight, Info, Building2, RotateCcw
-} from 'lucide-react';
+import { Search, ChevronRight, ChevronLeft, ChevronsLeft, ChevronsRight } from 'lucide-react';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
 import Axios from 'common/Axios';
-import LoadingSpinner from 'components/LoadingSpinner';
 import FeaturedAlumni from 'components/User/alumni/FeaturedAlumni';
-import { Button, Spinner, Card, Badge, EmptyState } from 'components/common/ui';
+import { Button, Card, Badge, EmptyState } from 'components/common/ui';
+import { Skeleton, SkeletonCards } from 'components/common/skeleton';
 import SEO from 'SEO';
+import PageHero from 'components/common/PageHero';
 import { debounce } from 'lodash';
 import { handleImageError, getImageSrc } from '../../utils/imageDefaults';
 
@@ -293,7 +290,7 @@ const AlumniListPage = () => {
     }, []);
 
     return (
-        <div className="min-h-screen bg-base-200/40">
+        <div className="min-h-screen bg-base-200/50">
             <SEO
                 main={false}
                 title="系友列表 | 智慧商務系友會"
@@ -301,27 +298,11 @@ const AlumniListPage = () => {
                 keywords={["智慧商務", "系友列表", "成員", "校友"]}
             />
 
-            {/* Page Header - Navy hero */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.4 }}
-                className="relative overflow-hidden bg-gradient-to-br from-[#1e3a8a] via-[#162e6e] to-[#0f172a]"
-            >
-                <div className="pointer-events-none absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle_at_top_right,white,transparent_55%)]" />
-                <div className="relative mx-auto max-w-6xl px-6 py-16 sm:py-20 text-center">
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-secondary">
-                        Alumni Directory
-                    </p>
-                    <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
-                        系友名錄
-                    </h1>
-                    <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base text-white/70">
-                        探索並連結我們出色的校友網絡
-                    </p>
-                    <div className="mx-auto mt-6 h-1 w-16 rounded-full bg-gradient-to-r from-secondary to-primary" />
-                </div>
-            </motion.div>
+            <PageHero
+                eyebrow="智慧商務系友會"
+                title="系友名錄"
+                subtitle="探索並連結我們出色的校友網絡"
+            />
 
             <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-12 space-y-8">
 
@@ -331,15 +312,12 @@ const AlumniListPage = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="rounded-2xl bg-gradient-to-br from-[#0f172a] to-[#162e6e] p-6 sm:p-9 shadow-md"
+                        className="rounded-2xl border border-base-300 border-l-4 border-l-primary bg-primary/5 p-6 sm:p-9 shadow-sm"
                     >
                         <div className="mb-7 flex items-center gap-3">
-                            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary/15 text-secondary">
-                                <Trophy className="h-6 w-6" />
-                            </span>
                             <div>
-                                <h2 className="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight">傑出校友</h2>
-                                <div className="mt-1 h-0.5 w-10 rounded-full bg-secondary/70" />
+                                <h2 className="font-serif text-xl sm:text-2xl font-bold text-base-content tracking-tight">傑出校友</h2>
+                                <div className="mt-1 h-0.5 w-10 rounded-full bg-primary/60" />
                             </div>
                         </div>
                         <FeaturedAlumni featuredAlumni={featuredSchool} />
@@ -352,15 +330,12 @@ const AlumniListPage = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.6, delay: 0.3 }}
-                        className="rounded-2xl bg-gradient-to-br from-[#0f172a] to-[#162e6e] p-6 sm:p-9 shadow-md"
+                        className="rounded-2xl border border-base-300 border-l-4 border-l-primary bg-primary/5 p-6 sm:p-9 shadow-sm"
                     >
                         <div className="mb-7 flex items-center gap-3">
-                            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-secondary/15 text-secondary">
-                                <Trophy className="h-6 w-6" />
-                            </span>
                             <div>
-                                <h2 className="font-serif text-xl sm:text-2xl font-bold text-white tracking-tight">傑出系友</h2>
-                                <div className="mt-1 h-0.5 w-10 rounded-full bg-secondary/70" />
+                                <h2 className="font-serif text-xl sm:text-2xl font-bold text-base-content tracking-tight">傑出系友</h2>
+                                <div className="mt-1 h-0.5 w-10 rounded-full bg-primary/60" />
                             </div>
                         </div>
                         <FeaturedAlumni featuredAlumni={featured} />
@@ -376,9 +351,6 @@ const AlumniListPage = () => {
                     <Card padding="lg">
                         <div className="mb-5 flex items-center justify-between gap-3">
                             <div className="flex items-center gap-2.5">
-                                <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                                    <SlidersHorizontal className="h-5 w-5" />
-                                </span>
                                 <h3 className="font-serif text-lg sm:text-xl font-bold text-base-content">尋找系友</h3>
                             </div>
                             <button
@@ -386,7 +358,6 @@ const AlumniListPage = () => {
                                 className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-primary transition hover:bg-primary/10"
                                 onClick={toggleFilterInfo}
                             >
-                                <Info className="h-4 w-4" />
                                 篩選說明
                             </button>
                         </div>
@@ -415,7 +386,6 @@ const AlumniListPage = () => {
                                         className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 rounded-lg bg-base-200 px-3 py-1.5 text-sm font-medium text-base-content/70 transition hover:bg-base-300"
                                         onClick={resetSearch}
                                     >
-                                        <RotateCcw className="h-3.5 w-3.5" />
                                         重置
                                     </button>
                                 )}
@@ -430,7 +400,6 @@ const AlumniListPage = () => {
                                 className={`inline-flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2 text-sm font-semibold transition ${parentKey === '級別' ? 'bg-primary text-primary-content shadow-sm' : 'text-base-content/60 hover:text-base-content'}`}
                                 onClick={() => handleParentKeyChange('級別')}
                             >
-                                <GraduationCap className="h-4 w-4" />
                                 級別
                             </button>
                             <button
@@ -439,19 +408,19 @@ const AlumniListPage = () => {
                                 className={`inline-flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2 text-sm font-semibold transition ${parentKey === '職位' ? 'bg-primary text-primary-content shadow-sm' : 'text-base-content/60 hover:text-base-content'}`}
                                 onClick={() => handleParentKeyChange('職位')}
                             >
-                                <Briefcase className="h-4 w-4" />
                                 職位
                             </button>
                         </div>
 
                         {/* 子級 Tabs */}
                         {loading && !alumniList.length ? (
-                            <div className="flex justify-center py-4">
-                                <Spinner size="md" />
+                            <div className="flex flex-wrap gap-2" role="status" aria-label="載入中" aria-busy="true">
+                                {Array.from({ length: 6 }).map((_, i) => (
+                                    <Skeleton key={i} rounded="rounded-full" className="h-8 w-20" />
+                                ))}
                             </div>
                         ) : error ? (
                             <div className="flex items-center gap-2 rounded-xl border border-error/20 bg-error/5 px-4 py-3 text-sm text-error" role="alert">
-                                <AlertTriangle className="h-4 w-4 shrink-0" />
                                 {error}
                             </div>
                         ) : (
@@ -494,19 +463,15 @@ const AlumniListPage = () => {
                         </div>
                     )}
 
-                    {loading && alumniList.length > 0 ? (
-                        <Card padding="lg">
-                            <Spinner size="lg" center label="載入系友資料中..." />
-                        </Card>
+                    {loading ? (
+                        <SkeletonCards count={6} lines={3} />
                     ) : error ? (
                         <div className="flex items-center gap-2 rounded-xl border border-error/20 bg-error/5 px-4 py-3 text-sm text-error" role="alert">
-                            <AlertTriangle className="h-4 w-4 shrink-0" />
                             {error}
                         </div>
                     ) : emptyResult ? (
                         <Card padding="lg">
                             <EmptyState
-                                icon={<AlertTriangle className="h-8 w-8" />}
                                 title="沒有找到符合條件的系友"
                                 description="請嘗試其他搜尋條件或篩選方式"
                                 action={isSearching ? (
@@ -569,13 +534,11 @@ const AlumniListPage = () => {
                                                     </div>
                                                     {alumni.company && (
                                                         <div className="mt-2 flex items-center gap-1.5 text-xs text-base-content/60">
-                                                            <Building2 className="h-3.5 w-3.5 shrink-0" />
                                                             <span className="truncate">{alumni.company}</span>
                                                         </div>
                                                     )}
                                                     <div className="mt-auto pt-3 flex items-center gap-1 text-sm font-semibold text-primary transition group-hover:gap-2">
                                                         查看介紹
-                                                        <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                                                     </div>
                                                 </div>
                                             </div>

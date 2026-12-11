@@ -4,7 +4,9 @@ import { Users } from "lucide-react";
 import { BsArrowUp, BsArrowDown } from "react-icons/bs";
 import { toast } from "react-toastify";
 import AppModal from "components/common/AppModal";
+import { SkeletonTable } from "components/common/skeleton";
 import { Button, Field, Spinner, ModalSection, ModalGrid } from "components/common/ui";
+import { getErrorMessage } from "../../../utils/errorMessage";
 
 const AccountManageModal = ({ show, handleClose }) => {
   const [users, setUsers] = useState([]);
@@ -36,7 +38,7 @@ const AccountManageModal = ({ show, handleClose }) => {
       setNextPageUrl(res.data.next);
       setPrevPageUrl(res.data.previous);
     } catch (error) {
-      toast.error("無法取得資料，請稍後再試或確認帳號身分");
+      toast.error(getErrorMessage(error, "無法取得資料，請稍後再試或確認帳號身分"));
     } finally {
       setIsLoading(false);
     }
@@ -47,7 +49,7 @@ const AccountManageModal = ({ show, handleClose }) => {
       const res = await Axios().get(`basic/private/query/` ,{params:{id:id}});
       return res.data;
     } catch (error) {
-        toast.error("無法取得資料，請稍後再試或確認帳號身分");
+        toast.error(getErrorMessage(error, "無法取得資料，請稍後再試或確認帳號身分"));
       return null;
     }
   };
@@ -106,7 +108,7 @@ const AccountManageModal = ({ show, handleClose }) => {
       fetchUsers(currentPage, sortOrder);
       handleCloseModal();
     } catch (error) {
-      toast.error("儲存失敗");
+      toast.error(getErrorMessage(error, "儲存失敗"));
     } finally {
       setActionLoading(null);
     }
@@ -125,7 +127,7 @@ const AccountManageModal = ({ show, handleClose }) => {
       fetchUsers(currentPage, sortOrder);
       if (id === selectedUserId) handleCloseModal();
     } catch (error) {
-      toast.error("刪除失敗");
+      toast.error(getErrorMessage(error, "刪除失敗"));
     } finally {
       setActionLoading(null);
     }
@@ -142,7 +144,7 @@ const AccountManageModal = ({ show, handleClose }) => {
       });
       toast.success("密碼修改成功");
     } catch (error) {
-      toast.error("密碼修改失敗");
+      toast.error(getErrorMessage(error, "密碼修改失敗"));
     } finally {
       setActionLoading(null);
     }
@@ -159,7 +161,7 @@ const AccountManageModal = ({ show, handleClose }) => {
       );
       toast.success("狀態切換成功");
     } catch (error) {
-        toast.error("狀態切換失敗");
+        toast.error(getErrorMessage(error, "狀態切換失敗"));
     } finally {
       setActionLoading(null);
     }
@@ -260,9 +262,7 @@ const AccountManageModal = ({ show, handleClose }) => {
         <div className="md:col-span-7">
           <ModalSection title="使用者列表" icon={<Users size={16} />}>
             {isLoading ? (
-              <div className="text-center">
-                <Spinner center label="Loading..." />
-              </div>
+              <SkeletonTable rows={6} cols={4} />
             ) : (
               <>
                 <Button variant="ghost" size="sm" className="mb-2" onClick={handleSortChange}>

@@ -6,24 +6,21 @@ import "swiper/css";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Building2, GraduationCap, User, Package } from "lucide-react";
 import { Section, Card, Button, EmptyState } from "components/common/ui";
+import { SkeletonCards } from "components/common/skeleton";
 import { handleImageError, getImageSrc } from "../../../utils/imageDefaults";
 
 function Company() {
   const navigate = useNavigate();
   const [companies, setCompanies] = useState([]);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     Axios()
       .get("company/data/randomCompanies/")
       .then((res) => {
         setCompanies(res.data);
-      });
+      })
+      .finally(() => setLoading(false));
   }, []);
-  // 將公司陣列分割成每組4個
-  const groupedCompanies = [];
-  for (let i = 0; i < companies.length; i += 4) {
-    groupedCompanies.push(companies.slice(i, i + 4));
-  }
-
   const handleItemClick = (id) => {
     navigate(`/alumni/${id}`);
   };
@@ -33,12 +30,14 @@ function Company() {
 
   return (
     <Section
-      eyebrow="ALUMNI ENTERPRISES"
+      eyebrow="系友企業"
       title="系友公司"
       subtitle="智慧商務系系友們在各行各業耕耘有成，一起認識這些值得信賴的系友企業。"
       width="wide"
     >
-      {companies.length === 0 ? (
+      {loading ? (
+        <SkeletonCards count={4} lines={3} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" />
+      ) : companies.length === 0 ? (
         <EmptyState
           title="目前尚無系友企業資料"
           description="敬請期待更多系友企業加入展示。"
@@ -46,22 +45,25 @@ function Company() {
       ) : (
         <Swiper
           modules={[Autoplay]}
-          autoplay={{ delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: false }}
-          loop={groupedCompanies.length > 1}
-          className="w-full !pb-2"
+          autoplay={{ delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
+          loop={companies.length > 4}
+          spaceBetween={16}
+          slidesPerView={1.15}
+          breakpoints={{
+            640: { slidesPerView: 2.1, spaceBetween: 20 },
+            1024: { slidesPerView: 4, spaceBetween: 24 },
+          }}
+          className="w-full !pb-3 !px-1"
         >
-          {groupedCompanies.map((group, index) => (
-            <SwiperSlide key={index}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 px-1 pb-2">
-                {group.map((company, idx) => (
+          {companies.map((company, idx) => (
+            <SwiperSlide key={company.member ?? idx} className="!h-auto">
                   <Card
-                    key={idx}
                     hover
                     padding="none"
-                    className="group cursor-pointer overflow-hidden flex flex-col"
+                    className="card-lift group h-full cursor-pointer overflow-hidden flex flex-col"
                     onClick={() => handleItemClick(company.member)}
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-base-200">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-base-200">
                       <img
                         loading="lazy"
                         src={getImageSrc(
@@ -74,10 +76,10 @@ function Company() {
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         onError={(e) => handleImageError(e, "company")}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/45 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0f172a]/10 via-transparent to-transparent" />
                     </div>
 
-                    <div className="flex flex-1 flex-col p-5">
+                    <div className="flex flex-1 flex-col p-4 sm:p-5">
                       <div className="mb-3 flex items-start gap-2">
                         <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                           <Building2 size={16} />
@@ -117,9 +119,7 @@ function Company() {
                         </div>
                       </dl>
                     </div>
-                  </Card>
-                ))}
-              </div>
+              </Card>
             </SwiperSlide>
           ))}
         </Swiper>

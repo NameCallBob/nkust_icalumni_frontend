@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Axios from 'common/Axios';
+import { SkeletonCards } from 'components/common/skeleton';
 import { handleImageError, getImageSrc, DEFAULT_IMAGES } from '../../../utils/imageDefaults';
 
 // 公司卡片組件
@@ -359,10 +360,7 @@ const VerticalCarousel = ({ title }) => {
       {/* 內容區域 */}
       <div className="carousel-container" style={containerStyle}>
         {isLoading ? (
-          <div className="loading-container">
-            <div className="loading-spinner"></div>
-            <p>正在載入{title}資料...</p>
-          </div>
+          <SkeletonCards count={2} className="grid gap-4 sm:grid-cols-2" />
         ) : companies.length > 0 ? (
           <>
             {/* 桌面版輪播 */}
@@ -814,4 +812,4 @@ const VerticalCarousel = ({ title }) => {
   );
 };
 
-export default VerticalCarousel;
+export default VerticalCarousel;
