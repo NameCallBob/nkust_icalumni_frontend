@@ -21,6 +21,10 @@ function UserTable({ users, handleShowModal, handleEdit, handlePaymentStatus, ha
   const [selectedUser, setSelectedUser] = useState(null);
 
   const totalPages = Math.ceil(users.length / itemsPerPage);
+  // 資料筆數減少（如刪除、篩選）時，避免停留在超出範圍的頁碼
+  React.useEffect(() => {
+    if (totalPages > 0 && currentPage > totalPages) setCurrentPage(totalPages);
+  }, [totalPages, currentPage]);
   const currentUsers = users.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
 
   const handlePageChange = (page) => {

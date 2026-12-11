@@ -273,26 +273,32 @@ function UserManagement() {
 
         <section className="lg:col-span-8 xl:col-span-9">
           <Card padding={rwd.isMobile ? 'sm' : 'md'}>
-            {loading ? (
+            {/* 載入中不可卸載 UserTable，否則其內部的 currentPage 會被重置回第 1 頁 */}
+            {loading && users.length === 0 && (
               <div className="flex min-h-[240px] items-center justify-center">
                 <LoadingSpinner></LoadingSpinner>
               </div>
-            ) : (
-              // UserTable 內含 DataTable，已自帶 RWD（桌機表格 / 手機卡片），
-              // 不再用 minWidth:800 的橫向捲動 wrapper（舊設計殘留，會造成手機溢出）。
-              <div className="w-full min-w-0">
-                <UserTable
-                  users={users}
-                  handleShowModal={handleShowModal}
-                  handleEdit={handleEdit}
-                  handlePaymentStatus={handlePaymentStatus}
-                  handleToggleActive={handleToggleActive}
-                  handleDelete={handleDelete}
-                  handlePassword={handlePassword}
-                  style={rwd.getTableStyle()}
-                />
-              </div>
             )}
+            <div
+              className={`relative w-full min-w-0 ${loading && users.length === 0 ? 'hidden' : ''}`}
+              aria-busy={loading}
+            >
+              {loading && users.length > 0 && (
+                <div className="absolute inset-0 z-10 flex items-start justify-center bg-base-100/60 pt-16">
+                  <LoadingSpinner></LoadingSpinner>
+                </div>
+              )}
+              <UserTable
+                users={users}
+                handleShowModal={handleShowModal}
+                handleEdit={handleEdit}
+                handlePaymentStatus={handlePaymentStatus}
+                handleToggleActive={handleToggleActive}
+                handleDelete={handleDelete}
+                handlePassword={handlePassword}
+                style={rwd.getTableStyle()}
+              />
+            </div>
           </Card>
         </section>
       </div>
