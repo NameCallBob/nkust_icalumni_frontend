@@ -252,7 +252,14 @@ function UserManagement() {
     <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <PageHeader
         title="使用者管理"
-        subtitle="管理校友會帳號、繳費與啟用狀態，並可批次匯入系友資料"
+        subtitle={
+          <>
+            管理校友會帳號、繳費與啟用狀態，並可批次匯入系友資料
+            <span className="mt-0.5 block text-xs text-base-content/50">
+              ※ 此處僅顯示已填寫完整會員資料者；尚未填寫資料的帳號，請至「開通資料」查看。
+            </span>
+          </>
+        }
         icon={<Users className="h-5 w-5" />}
       />
 
