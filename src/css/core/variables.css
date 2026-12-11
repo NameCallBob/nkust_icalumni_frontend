@@ -6,24 +6,24 @@
 :root {
   /* ===== 主色調系統 ===== */
   /* 專業企業配色系統 */
-  --color-primary: #1e3a8a;        /* 深藍 - 學術權威 */
+  --color-primary: #1d4ed8;        /* 深藍 - 學術權威 */
   --color-primary-light: #3b82f6;  /* 中藍 */
   --color-primary-dark: #1e40af;   /* 深藍 */
-  --color-secondary: #a0781c;      /* 沉穩金 - 專業榮譽 */
-  --color-secondary-light: #c9a84c; /* 淺金 */
+  --color-secondary: #2563eb;      /* 沉穩金 - 專業榮譽 */
+  --color-secondary-light: #60a5fa; /* 淺金 */
   --color-secondary-dark: #ca8a04;  /* 深金 */
   --color-accent: #0f766e;         /* 深綠 - 專業穩重 */
   --color-accent-light: #14b8a6;   /* 青綠 */
 
   /* 企業漸層色彩 */
-  --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
-  --gradient-secondary: linear-gradient(135deg, #a0781c 0%, #c9a84c 100%);
+  --gradient-primary: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+  --gradient-secondary: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
   --gradient-accent: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
-  --gradient-academic: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #a0781c 100%);
+  --gradient-academic: linear-gradient(135deg, #1d4ed8 0%, #1e40af 50%, #2563eb 100%);
 
   /* 企業語義色彩 */
-  --color-gold: #a0781c;           /* 沉穩金 */
-  --color-gold-light: #c9a84c;     /* 淺金 */
+  --color-gold: #2563eb;           /* 沉穩金 */
+  --color-gold-light: #60a5fa;     /* 淺金 */
   --color-cta: #2563eb;            /* CTA 按鈕專用 */
   --color-surface: #f8fafc;        /* 區塊背景 */
   --color-border: #e2e8f0;         /* 卡片邊框 */

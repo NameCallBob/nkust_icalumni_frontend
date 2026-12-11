@@ -34,7 +34,7 @@
 .section-title {
   font-size: clamp(2rem, 5vw, 2.75rem);
   font-weight: 800;
-  color: #1e3a8a;
+  color: #1d4ed8;
   margin-bottom: 1rem;
   position: relative;
 }
@@ -47,7 +47,7 @@
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background: #1e3a8a;
+  background: #1d4ed8;
   border-radius: 2px;
 }
 
@@ -222,7 +222,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: #1e3a8a;
+  background: #1d4ed8;
 }
 
 .quick-contact-section h4 {
@@ -232,8 +232,8 @@
 }
 
 .contact-btn {
-  background: #1e3a8a;
-  border: 1px solid #1e3a8a;
+  background: #1d4ed8;
+  border: 1px solid #1d4ed8;
   padding: 0.75rem 2rem;
   border-radius: 6px;
   font-weight: 600;

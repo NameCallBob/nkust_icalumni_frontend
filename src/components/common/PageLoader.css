@@ -9,7 +9,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: #1e3a8a;
+  background: #ffffff;
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -31,7 +31,7 @@
 
 /* ===== 學校名稱（上方小字）===== */
 .page-loader__subtitle {
-  color: rgba(255, 255, 255, 0.55);
+  color: #64748b;
   font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
   font-size: 0.85rem;
   font-weight: 300;
@@ -53,7 +53,7 @@
 }
 
 .page-loader__title-part {
-  color: #ffffff;
+  color: #1d4ed8;
   font-family: 'Noto Serif TC', serif;
   font-weight: 700;
   font-size: clamp(2rem, 5vw, 2.75rem);
@@ -74,7 +74,7 @@
 /* ===== 金色底線 ===== */
 .page-loader__line {
   height: 2px;
-  background: #a0781c;
+  background: #2563eb;
   width: 0;
   margin: 0 auto;
   border-radius: 1px;
@@ -97,11 +97,11 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(29, 78, 216, 0.2);
 }
 
 .page-loader__dot:nth-child(1) {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(29, 78, 216, 0.9);
   animation: dotPulse 0.6s ease 1.2s both;
 }
 
@@ -137,7 +137,7 @@
 }
 
 @keyframes dotPulse {
-  0% { background: rgba(255, 255, 255, 0.2); }
-  50% { background: rgba(160, 120, 28, 0.9); }
-  100% { background: rgba(255, 255, 255, 0.4); }
+  0% { background: rgba(29, 78, 216, 0.2); }
+  50% { background: rgba(37, 99, 235, 0.9); }
+  100% { background: rgba(29, 78, 216, 0.4); }
 }

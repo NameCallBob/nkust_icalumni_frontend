@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Mail, ArrowRightCircle, Info } from 'lucide-react';
 import { Button, Spinner } from 'components/common/ui';
 
 const ForgotPassword = ({ onNext }) => {
@@ -62,13 +61,10 @@ const ForgotPassword = ({ onNext }) => {
         <div className="bg-white rounded-2xl shadow-[0_10px_40px_-12px_rgba(15,23,42,0.25)] ring-1 ring-slate-900/5 overflow-hidden">
           {/* Header 區塊 */}
           <div className="px-7 md:px-10 pt-9 pb-7 text-center border-b border-slate-100">
-            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1e3a8a]/10 text-[#1e3a8a]">
-              <Mail size={26} />
-            </div>
             <h2 className="font-serif text-2xl md:text-3xl font-bold text-[#0f172a] tracking-tight">
               忘記密碼
             </h2>
-            <span className="mt-3 mb-4 block mx-auto h-px w-12 bg-gradient-to-r from-transparent via-[#a0781c] to-transparent" />
+            <span className="mt-3 mb-4 block mx-auto h-px w-12 bg-[#2563eb]/40" />
             <p className="text-sm md:text-base text-slate-500 leading-relaxed max-w-md mx-auto">
               請輸入您的電子郵件，我們將發送重置密碼的驗證碼，確認是您本人進行密碼修正
             </p>
@@ -78,7 +74,6 @@ const ForgotPassword = ({ onNext }) => {
           <div className="px-7 md:px-10 py-8">
             {error && (
               <div className="mb-6 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-                <Info size={18} className="mt-0.5 shrink-0" />
                 <span className="break-words">{error}</span>
               </div>
             )}
@@ -92,13 +87,12 @@ const ForgotPassword = ({ onNext }) => {
                   電子郵件地址
                 </label>
                 <div
-                  className={`flex items-center gap-3 rounded-xl border bg-white px-4 py-3 transition-colors focus-within:ring-2 focus-within:ring-[#1e3a8a]/30 ${
+                  className={`flex items-center gap-3 rounded-xl border bg-white px-4 py-3 transition-colors focus-within:ring-2 focus-within:ring-[#1d4ed8]/30 ${
                     showInvalid
                       ? 'border-red-400 focus-within:border-red-400'
-                      : 'border-slate-200 focus-within:border-[#1e3a8a]'
+                      : 'border-slate-200 focus-within:border-[#1d4ed8]'
                   }`}
                 >
-                  <Mail size={18} className="shrink-0 text-slate-400" />
                   <input
                     id="formEmail"
                     type="email"
@@ -132,17 +126,14 @@ const ForgotPassword = ({ onNext }) => {
                     處理中...
                   </>
                 ) : (
-                  <>
-                    下一步
-                    <ArrowRightCircle className="ml-2" size={18} />
-                  </>
+                  '下一步'
                 )}
               </Button>
 
               <div className="mt-7 text-center">
                 <a
                   href="/login"
-                  className="text-sm font-medium text-[#1e3a8a] hover:text-[#0f172a] transition-colors"
+                  className="text-sm font-medium text-[#1d4ed8] hover:text-[#0f172a] transition-colors"
                 >
                   返回登入頁面
                 </a>

@@ -38,10 +38,10 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
                     <article
                         key={alumni.id}
                         onClick={() => (window.location.href = `/alumni/${alumni.member}`)}
-                        className="group relative flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#1e3a8a]/30 hover:shadow-xl cursor-pointer"
+                        className="group relative flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#1d4ed8]/30 hover:shadow-xl cursor-pointer"
                     >
                         {/* 左側金色裝飾線 */}
-                        <span className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-[#a0781c] to-[#1e3a8a] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                        <span className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                         {/* 人物照片 */}
                         <div className="relative w-full sm:w-44 lg:w-48 shrink-0 overflow-hidden bg-slate-100">
@@ -62,14 +62,14 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
                                 <h2 className="font-serif text-xl font-bold text-[#0f172a] break-words">
                                     {alumni.name}
                                     {alumni?.position?.title && (
-                                        <span className="ml-2 align-middle text-sm font-medium text-[#a0781c]">
+                                        <span className="ml-2 align-middle text-sm font-medium text-[#2563eb]">
                                             {alumni.position.title}
                                         </span>
                                     )}
                                 </h2>
                                 {/* 強調的成就 */}
                                 {alumni.achievements && (
-                                    <p className="mt-1.5 text-sm font-semibold text-[#1e3a8a] break-words">
+                                    <p className="mt-1.5 text-sm font-semibold text-[#1d4ed8] break-words">
                                         {alumni.achievements}
                                     </p>
                                 )}
@@ -80,7 +80,7 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
                                 {alumni.highlight}
                             </p>
 
-                            <div className="mt-auto flex items-center gap-1.5 pt-1 text-sm font-medium text-[#1e3a8a] opacity-70 transition-opacity group-hover:opacity-100">
+                            <div className="mt-auto flex items-center gap-1.5 pt-1 text-sm font-medium text-[#1d4ed8] opacity-70 transition-opacity group-hover:opacity-100">
                                 查看系友介紹
                                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                             </div>

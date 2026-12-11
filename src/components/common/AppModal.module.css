@@ -35,7 +35,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.1rem 1.5rem;
-  background: var(--modal-header-bg, linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%));
+  background: var(--modal-header-bg, linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%));
   color: #fff;
 }
 /* 頂部 1px 高光，營造精緻高級感 */
@@ -56,7 +56,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent 10%, #c9a84c 50%, transparent 90%);
+  background: linear-gradient(90deg, transparent 10%, #60a5fa 50%, transparent 90%);
   opacity: 0.7;
 }
 
@@ -107,7 +107,7 @@
   color: #fff;
 }
 .closeBtn:focus-visible {
-  outline: 2px solid #c9a84c;
+  outline: 2px solid #60a5fa;
   outline-offset: 2px;
 }
 
@@ -144,19 +144,19 @@
   flex-shrink: 0;
 }
 .stepActive {
-  color: #1e3a8a;
+  color: #1d4ed8;
   font-weight: 600;
 }
 .stepActive .stepDot {
-  background: #1e3a8a;
+  background: #1d4ed8;
   color: #fff;
   box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
 }
 .stepDone {
-  color: #a0781c;
+  color: #2563eb;
 }
 .stepDone .stepDot {
-  background: #a0781c;
+  background: #2563eb;
   color: #fff;
 }
 

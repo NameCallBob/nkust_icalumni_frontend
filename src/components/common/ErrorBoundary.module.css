@@ -1,4 +1,4 @@
-/* ErrorBoundary —— 深藍 / 金色品牌風格（對齊 AppModal、PageLoader） */
+/* ErrorBoundary —— 白底 / 藍色品牌風格（對齊 AppModal、PageLoader） */
 
 .container {
   position: relative;
@@ -8,7 +8,7 @@
   min-height: 100vh;
   padding: 1.5rem;
   overflow: hidden;
-  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+  background: #ffffff;
 }
 
 /* 細緻網格底紋，營造企業級質感 */
@@ -17,8 +17,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(29, 78, 216, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 78, 216, 0.06) 1px, transparent 1px);
   background-size: 64px 64px;
   pointer-events: none;
 }
@@ -30,7 +30,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent 10%, #c9a84c 50%, transparent 90%);
+  background: linear-gradient(90deg, transparent 10%, #60a5fa 50%, transparent 90%);
   opacity: 0.75;
 }
 
@@ -52,11 +52,10 @@
   align-items: center;
   justify-content: center;
   border-radius: 1rem;
-  color: #c9a84c;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(201, 168, 76, 0.35);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #1d4ed8;
+  background: rgba(29, 78, 216, 0.08);
+  border: 1px solid rgba(29, 78, 216, 0.25);
+  box-shadow: 0 12px 30px -12px rgba(29, 78, 216, 0.3);
 }
 
 .iconSvg {
@@ -67,7 +66,7 @@
 /* ===== 文字 ===== */
 .subtitle {
   margin: 0 0 0.6rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: #64748b;
   font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
   font-size: 0.8rem;
   font-weight: 300;
@@ -77,7 +76,7 @@
 
 .title {
   margin: 0;
-  color: #ffffff;
+  color: #0f172a;
   font-family: 'Noto Serif TC', serif;
   font-size: clamp(1.6rem, 4.5vw, 2.1rem);
   font-weight: 700;
@@ -91,12 +90,12 @@
   height: 2px;
   margin: 1.1rem auto 1.4rem;
   border-radius: 1px;
-  background: #a0781c;
+  background: #2563eb;
 }
 
 .description {
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: #475569;
   font-size: 0.98rem;
   line-height: 1.9;
 }
@@ -107,14 +106,14 @@
   height: 2.75rem;
   margin: 0 auto 1.25rem;
   border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.15);
-  border-top-color: #c9a84c;
+  border: 3px solid rgba(29, 78, 216, 0.15);
+  border-top-color: #1d4ed8;
   animation: ebSpin 0.8s linear infinite;
 }
 
 .reloadingText {
   margin: 0;
-  color: rgba(255, 255, 255, 0.7);
+  color: #475569;
   font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
   font-size: 0.95rem;
   letter-spacing: 0.08em;
@@ -136,14 +135,14 @@
   display: flex;
   align-items: center;
   cursor: pointer;
-  color: #c9a84c;
+  color: #1d4ed8;
   font-weight: 600;
   margin-bottom: 0.75rem;
   transition: color 0.2s ease;
 }
 
 .debugSummary:hover {
-  color: #e6c976;
+  color: #2563eb;
 }
 
 .debugIcon {
@@ -154,8 +153,8 @@
 }
 
 .debugContent {
-  background: rgba(15, 23, 42, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #f4f8ff;
+  border: 1px solid #dbe6f7;
   border-radius: 0.75rem;
   padding: 1.25rem;
   margin-top: 0.75rem;
@@ -163,33 +162,35 @@
 
 .debugErrorTitle {
   font-weight: 600;
-  color: #fca5a5;
+  color: #dc2626;
   margin: 0 0 0.5rem;
 }
 
 .debugStackTitle {
   font-weight: 600;
-  color: #c9a84c;
+  color: #1d4ed8;
   margin: 0 0 0.5rem;
 }
 
 .debugPre {
-  color: rgba(255, 255, 255, 0.8);
+  color: #1e293b;
   white-space: pre-wrap;
   font-family: 'Courier New', monospace;
   font-size: 0.75rem;
-  background: rgba(0, 0, 0, 0.25);
+  background: #ffffff;
+  border: 1px solid #dbe6f7;
   padding: 0.75rem;
   border-radius: 0.5rem;
   margin: 0 0 1rem;
 }
 
 .debugStackPre {
-  color: rgba(255, 255, 255, 0.8);
+  color: #1e293b;
   white-space: pre-wrap;
   font-family: 'Courier New', monospace;
   font-size: 0.75rem;
-  background: rgba(0, 0, 0, 0.25);
+  background: #ffffff;
+  border: 1px solid #dbe6f7;
   padding: 0.75rem;
   border-radius: 0.5rem;
   max-height: 10rem;

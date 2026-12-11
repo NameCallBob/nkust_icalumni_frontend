@@ -56,7 +56,7 @@
 
 .dropdown-item:hover {
   background-color: #f8fafc !important;
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
 }
 
 .dropdown-item:active {
@@ -75,7 +75,7 @@
 }
 
 .nav-item-animated:hover .nav-dropdown-title {
-  color: #1e3a8a;
+  color: #1d4ed8;
 }
 
 /* 導航項目 */
@@ -97,7 +97,7 @@
   height: 2px;
   bottom: 0;
   left: 50%;
-  background-color: #1e3a8a;
+  background-color: #1d4ed8;
   transition: all 0.25s ease;
   transform: translateX(-50%);
 }
@@ -115,7 +115,7 @@
 /* Active 狀態 */
 .nav-link.active,
 .nav-item.active {
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
   font-weight: 600;
 }
 

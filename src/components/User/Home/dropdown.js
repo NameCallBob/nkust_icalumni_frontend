@@ -80,11 +80,11 @@ function CategoryDropdown() {
         aria-expanded={isOpen}
         className={`group flex w-full items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-base font-semibold shadow-sm transition-all duration-200
           ${isOpen
-            ? 'border-[#1e3a8a] bg-[#1e3a8a] text-white shadow-md'
-            : 'border-slate-200 bg-white text-[#0f172a] hover:border-[#1e3a8a]/40 hover:shadow-md'}`}
+            ? 'border-[#1d4ed8] bg-[#1d4ed8] text-white shadow-md'
+            : 'border-slate-200 bg-white text-[#0f172a] hover:border-[#1d4ed8]/40 hover:shadow-md'}`}
       >
         <span className="flex items-center gap-2">
-          <Building2 className={`h-4 w-4 ${isOpen ? 'text-[#a0781c]' : 'text-[#1e3a8a]'}`} />
+          <Building2 className={`h-4 w-4 ${isOpen ? 'text-[#2563eb]' : 'text-[#1d4ed8]'}`} />
           行業別
         </span>
         <ChevronDown
@@ -100,7 +100,7 @@ function CategoryDropdown() {
                 key={category.id}
                 type="button"
                 onClick={() => handleOnClick(category.id)}
-                className="w-full truncate rounded-lg px-4 py-2.5 text-center text-sm font-medium text-[#0f172a] transition-colors duration-150 hover:bg-[#1e3a8a]/5 hover:text-[#1e3a8a] focus:bg-[#1e3a8a]/10 focus:outline-none sm:text-left"
+                className="w-full truncate rounded-lg px-4 py-2.5 text-center text-sm font-medium text-[#0f172a] transition-colors duration-150 hover:bg-[#1d4ed8]/5 hover:text-[#1d4ed8] focus:bg-[#1d4ed8]/10 focus:outline-none sm:text-left"
               >
                 {category.title}
               </button>
@@ -112,7 +112,7 @@ function CategoryDropdown() {
               type="button"
               onClick={handlePrevPage}
               disabled={currentPage === 0}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-[#1e3a8a] shadow-sm transition-colors hover:border-[#1e3a8a]/40 disabled:cursor-not-allowed disabled:border-slate-100 disabled:text-slate-300 disabled:shadow-none"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-[#1d4ed8] shadow-sm transition-colors hover:border-[#1d4ed8]/40 disabled:cursor-not-allowed disabled:border-slate-100 disabled:text-slate-300 disabled:shadow-none"
             >
               <ChevronLeft className="h-4 w-4" />
               上一頁
@@ -126,7 +126,7 @@ function CategoryDropdown() {
               type="button"
               onClick={handleNextPage}
               disabled={currentPage === totalPages - 1}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-[#1e3a8a] shadow-sm transition-colors hover:border-[#1e3a8a]/40 disabled:cursor-not-allowed disabled:border-slate-100 disabled:text-slate-300 disabled:shadow-none"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-[#1d4ed8] shadow-sm transition-colors hover:border-[#1d4ed8]/40 disabled:cursor-not-allowed disabled:border-slate-100 disabled:text-slate-300 disabled:shadow-none"
             >
               下一頁
               <ChevronRight className="h-4 w-4" />

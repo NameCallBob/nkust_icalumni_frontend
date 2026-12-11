@@ -9,6 +9,8 @@ import {
   BsBriefcase
 } from 'react-icons/bs';
 import { Section, Card, Badge } from 'components/common/ui';
+import PageHero from 'components/common/PageHero';
+import Reveal, { Stagger, StaggerItem } from 'components/common/Reveal';
 
 // 靜態色彩對照（避免 Tailwind 動態字串無法被掃描編譯）
 const TONE = {
@@ -79,49 +81,36 @@ const AboutDepartment = () => {
         <link rel="canonical" href="https://nkusticalumni.org/about-department" />
       </Helmet>
 
-      <div className="bg-base-200/40">
+      <div className="bg-white">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#15244d] to-[#1e3a8a] text-white">
-          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-secondary/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl" />
-          <div className="relative mx-auto max-w-5xl px-4 sm:px-6 py-20 sm:py-28 text-center">
-            <p className="mb-4 text-xs sm:text-sm font-semibold tracking-[0.3em] text-secondary uppercase">
-              National Kaohsiung University of Science and Technology
-            </p>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
-              國立高雄科技大學
-              <br />
-              <span className="text-secondary">智慧商務系介紹</span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80">
-              深入了解智慧商務系的教育理念、課程特色、師資陣容與發展願景。
-              我們致力於培育具備創新思維與實務能力的數位商務專業人才，
-              為學生在數位經濟時代創造競爭優勢。
-            </p>
-            <div className="mt-9 flex flex-col sm:flex-row justify-center gap-3">
-              <Link
-                to="/IC/joinUs"
-                className="inline-flex items-center justify-center rounded-xl bg-secondary px-7 py-3 font-semibold text-white shadow-lg shadow-secondary/20 transition hover:brightness-110"
-              >
-                加入我們
-              </Link>
-              <Link
-                to="/IC/contactUs"
-                className="inline-flex items-center justify-center rounded-xl border border-white/40 px-7 py-3 font-semibold text-white transition hover:bg-white/10"
-              >
-                聯繫諮詢
-              </Link>
-            </div>
+        <PageHero
+          size="lg"
+          eyebrow="國立高雄科技大學"
+          title="智慧商務系介紹"
+          subtitle="深入了解智慧商務系的教育理念、課程特色、師資陣容與發展願景。我們致力於培育具備創新思維與實務能力的數位商務專業人才，為學生在數位經濟時代創造競爭優勢。"
+        >
+          <div className="mt-9 flex flex-col sm:flex-row justify-center gap-3">
+            <Link
+              to="/IC/joinUs"
+              className="btn-shine inline-flex items-center justify-center rounded-xl bg-primary px-7 py-3 font-semibold text-white shadow-lg shadow-primary/20 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              加入我們
+            </Link>
+            <Link
+              to="/IC/contactUs"
+              className="inline-flex items-center justify-center rounded-xl border border-primary/40 bg-white px-7 py-3 font-semibold text-primary transition hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              聯繫諮詢
+            </Link>
           </div>
-        </section>
+        </PageHero>
 
         {/* 系所簡介 Section */}
         <Section width="wide">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             <div>
-              <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">Our Story</p>
               <h2 className="font-serif text-3xl md:text-4xl font-bold text-base-content">系所發展沿革</h2>
-              <div className="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-secondary to-primary" />
+              <div className="mt-3 h-1 w-16 rounded-full bg-primary" />
               <p className="mt-6 text-lg text-base-content/70">
                 國立高雄科技大學智慧商務系成立於數位轉型的關鍵時刻，
                 順應產業發展趨勢與人才需求而設立。
@@ -350,30 +339,28 @@ const AboutDepartment = () => {
         </Section>
 
         {/* 系所成就與認證 Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] to-[#1e3a8a] text-white">
-          <div className="pointer-events-none absolute -top-20 left-1/3 h-64 w-64 rounded-full bg-secondary/10 blur-3xl" />
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
-            <div className="text-center">
-              <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">Honors</p>
-              <h2 className="font-serif text-3xl md:text-4xl font-bold">智慧商務系榮譽與認證</h2>
-              <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-secondary to-primary" />
-              <p className="mt-4 text-white/80">專業認證與獲獎肯定，證明智慧商務系的教育品質</p>
-            </div>
+        <section className="bg-base-200">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
+            <Reveal className="text-center">
+              <h2 className="font-serif text-3xl md:text-4xl font-bold text-base-content">智慧商務系榮譽與認證</h2>
+              <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-primary" />
+              <p className="mt-4 text-base-content/70">專業認證與獲獎肯定，證明智慧商務系的教育品質</p>
+            </Reveal>
 
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Stagger className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 { Icon: BsAward, title: '教育部認證', desc: '通過教育部品質認證' },
                 { Icon: BsTrophy, title: '競賽獲獎', desc: '學生競賽表現優異' },
                 { Icon: BsPatchCheck, title: '專業認證', desc: '課程符合產業需求' },
                 { Icon: BsGlobe, title: '國際合作', desc: '與國外大學建立夥伴關係' },
               ].map(({ Icon, title, desc }) => (
-                <div key={title} className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-sm">
-                  <Icon className="mx-auto mb-3 text-4xl text-secondary" />
-                  <h5 className="font-semibold">{title}</h5>
-                  <p className="mt-1 text-sm text-white/70">{desc}</p>
-                </div>
+                <StaggerItem key={title} className="card-lift rounded-2xl border border-base-300/70 bg-white p-6 text-center shadow-sm">
+                  <Icon className="mx-auto mb-3 text-4xl text-primary" />
+                  <h5 className="font-semibold text-base-content">{title}</h5>
+                  <p className="mt-1 text-sm text-base-content/70">{desc}</p>
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           </div>
         </section>
 
@@ -381,7 +368,7 @@ const AboutDepartment = () => {
         <Section width="wide" className="bg-base-100">
           <div className="text-center">
             <h2 className="font-serif text-3xl md:text-4xl font-bold text-base-content">加入智慧商務系大家庭</h2>
-            <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-secondary to-primary" />
+            <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-primary" />
             <p className="mt-4 text-lg text-base-content/60">了解更多智慧商務系資訊，或聯繫我們獲得詳細諮詢</p>
           </div>
           <div className="mx-auto mt-10 grid max-w-5xl grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">

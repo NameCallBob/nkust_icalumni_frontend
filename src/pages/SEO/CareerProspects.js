@@ -20,6 +20,9 @@ import {
 } from 'react-icons/bs';
 import { Network } from 'lucide-react';
 import { Section, Card, Badge } from 'components/common/ui';
+import PageHero from 'components/common/PageHero';
+import Reveal from 'components/common/Reveal';
+import { Stagger, StaggerItem } from 'components/common/Reveal';
 
 const CareerProspects = () => {
   return (
@@ -70,67 +73,39 @@ const CareerProspects = () => {
         <link rel="canonical" href="https://nkusticalumni.org/career-prospects" />
       </Helmet>
 
-      <div className="w-full bg-base-200/40">
+      <div className="w-full bg-white">
         {/* Hero Section */}
-        <section className="relative overflow-hidden text-white">
-          <div
-            className="absolute inset-0"
-            style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1e3a8a 100%)' }}
-          />
-          {/* 裝飾光暈 */}
-          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-secondary/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-primary/30 blur-3xl" />
-
-          <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-24">
-            <div className="max-w-3xl">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-secondary">
-                Career Prospects
-              </p>
-              <h1 className="font-serif text-3xl sm:text-5xl font-bold leading-tight">
-                智慧商務系就業前景
-                <br />
-                <span className="text-secondary">開啟無限職涯可能</span>
-              </h1>
-              <p className="mt-6 text-base sm:text-lg leading-relaxed text-white/80">
-                智慧商務系培育的專業人才在數位經濟時代備受市場青睞。
-                優異的就業率、競爭力十足的薪資水準，以及豐富的職涯發展機會，
-                讓智商系畢業生在各行各業都能發光發熱。
-              </p>
-
-              <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="rounded-2xl border border-white/15 bg-white/10 p-5 text-center backdrop-blur-sm">
-                  <div className="font-serif text-3xl font-bold text-secondary">98%</div>
-                  <div className="mt-1 text-sm font-medium text-white/80">智慧商務系就業率</div>
-                </div>
-                <div className="rounded-2xl border border-white/15 bg-white/10 p-5 text-center backdrop-blur-sm">
-                  <div className="font-serif text-3xl font-bold text-secondary">45K+</div>
-                  <div className="mt-1 text-sm font-medium text-white/80">平均起薪</div>
-                </div>
-                <div className="rounded-2xl border border-white/15 bg-white/10 p-5 text-center backdrop-blur-sm">
-                  <div className="font-serif text-3xl font-bold text-secondary">25%</div>
-                  <div className="mt-1 text-sm font-medium text-white/80">創業比例</div>
-                </div>
+        <PageHero
+          align="left"
+          size="lg"
+          eyebrow="就業前景"
+          title={<>智慧商務系就業前景<span className="block mt-2 text-gradient-blue">開啟無限職涯可能</span></>}
+          subtitle="智慧商務系培育的專業人才在數位經濟時代備受市場青睞。優異的就業率、競爭力十足的薪資水準，以及豐富的職涯發展機會，讓智商系畢業生在各行各業都能發光發熱。"
+        >
+          <div className="mt-10 grid max-w-3xl grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              { v: '98%', l: '智慧商務系就業率' },
+              { v: '45K+', l: '平均起薪' },
+              { v: '25%', l: '創業比例' },
+            ].map((x) => (
+              <div key={x.l} className="card-lift rounded-2xl border border-base-300/70 bg-white p-5 text-center shadow-sm">
+                <div className="font-serif text-3xl font-bold text-primary">{x.v}</div>
+                <div className="mt-1 text-sm font-medium text-base-content/70">{x.l}</div>
               </div>
-
-              <div className="mt-10 flex flex-col sm:flex-row gap-3">
-                <Link
-                  to="/recruit"
-                  className="btn btn-lg gap-2 border-none bg-secondary text-white hover:brightness-110"
-                >
-                  <BsBriefcase />
-                  查看職缺
-                </Link>
-                <Link
-                  to="/IC/joinUs"
-                  className="btn btn-lg gap-2 border-white/40 bg-transparent text-white hover:bg-white/10"
-                >
-                  <BsPeople />
-                  加入系友會
-                </Link>
-              </div>
-            </div>
+            ))}
           </div>
-        </section>
+
+          <div className="mt-10 flex flex-col sm:flex-row gap-3">
+            <Link to="/recruit" className="btn btn-lg btn-primary gap-2 border-none text-white">
+              <BsBriefcase />
+              查看職缺
+            </Link>
+            <Link to="/IC/joinUs" className="btn btn-lg btn-outline btn-primary gap-2">
+              <BsPeople />
+              加入系友會
+            </Link>
+          </div>
+        </PageHero>
 
         {/* 就業統計 Section */}
         <Section
@@ -147,7 +122,7 @@ const CareerProspects = () => {
               { value: '85%', label: '專業對口率', desc: '智商系畢業生從事相關專業工作比例', accent: 'warning' },
               { value: '60K', label: '三年後薪資', desc: '智慧商務系畢業生三年後平均月薪', accent: 'info' },
             ].map((s) => (
-              <Card key={s.label} hover padding="lg" className="text-center">
+              <Card key={s.label} hover padding="lg" className="card-lift text-center">
                 <div
                   className={[
                     'mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full font-serif text-xl font-bold text-white',
@@ -351,55 +326,47 @@ const CareerProspects = () => {
         </Section>
 
         {/* 就業資源與支援 Section */}
-        <section className="relative overflow-hidden text-white">
-          <div
-            className="absolute inset-0"
-            style={{ background: 'linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%)' }}
-          />
-          <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
-            <div className="mb-12 text-center">
+        <section className="bg-primary text-white">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+            <Reveal className="mb-12 text-center">
               <h2 className="font-serif text-2xl sm:text-3xl font-bold">智慧商務系就業支援</h2>
-              <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-secondary" />
-              <p className="mx-auto mt-4 max-w-2xl text-white/80">
+              <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-white/70" />
+              <p className="mx-auto mt-4 max-w-2xl text-white/90">
                 完整的職涯發展資源，助力學生成功就業
               </p>
-            </div>
+            </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 { Icon: BsPeopleFill, title: '就業輔導', desc: '專業職涯諮詢師提供一對一就業指導' },
                 { Icon: BsBriefcaseFill, title: '企業實習', desc: '與150+企業合作提供實習機會' },
                 { Icon: BsCalendarEventFill, title: '就業博覽會', desc: '定期舉辦企業徵才說明會' },
+                { Icon: Network, title: '系友網絡', desc: '強大的系友人脈提供職涯發展機會' },
               ].map((item) => {
                 const Icon = item.Icon;
                 return (
-                  <div key={item.title} className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-sm">
-                    <Icon className="mx-auto mb-3 text-4xl text-secondary" />
+                  <StaggerItem key={item.title} className="rounded-2xl border border-white/20 bg-white/10 p-6 text-center">
+                    <Icon className="mx-auto mb-3 text-4xl text-white" size={40} />
                     <h5 className="font-semibold">{item.title}</h5>
-                    <p className="mt-1 text-sm text-white/70">{item.desc}</p>
-                  </div>
+                    <p className="mt-1 text-sm text-white/90">{item.desc}</p>
+                  </StaggerItem>
                 );
               })}
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-sm">
-                <Network className="mx-auto mb-3 text-secondary" size={40} />
-                <h5 className="font-semibold">系友網絡</h5>
-                <p className="mt-1 text-sm text-white/70">強大的系友人脈提供職涯發展機會</p>
-              </div>
-            </div>
+            </Stagger>
 
             <div className="mt-14 text-center">
               <h3 className="mb-6 font-serif text-xl sm:text-2xl font-bold">立即開啟您的智慧商務職涯</h3>
               <div className="flex flex-col sm:flex-row justify-center gap-3">
                 <Link
                   to="/recruit"
-                  className="btn btn-lg gap-2 border-none bg-secondary text-white hover:brightness-110"
+                  className="btn btn-lg gap-2 border-none bg-white text-primary hover:bg-base-200"
                 >
                   <BsSearch />
                   瀏覽職缺
                 </Link>
                 <Link
                   to="/IC/joinUs"
-                  className="btn btn-lg gap-2 border-white/40 bg-transparent text-white hover:bg-white/10"
+                  className="btn btn-lg gap-2 border-white/60 bg-transparent text-white hover:bg-white hover:text-primary"
                 >
                   <BsPeople />
                   加入系友會

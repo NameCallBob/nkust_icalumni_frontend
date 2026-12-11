@@ -11,7 +11,7 @@ export class CriticalCSSManager {
     return `
       /* 關鍵 CSS - 首屏渲染 */
       :root {
-        --color-primary: #1e3a8a;
+        --color-primary: #1d4ed8;
         --color-white: #ffffff;
         --font-primary: 'Noto Sans TC', system-ui, sans-serif;
         --spacing-md: 1rem;
@@ -107,10 +107,8 @@ export class CriticalCSSManager {
     return new Promise((resolve) => {
       // Bootstrap 已通過 npm 安裝，不需要從 CDN 載入
       // 載入其他非關鍵 CSS
-      const nonCriticalStyles = [
-        '/static/css/animations.css',
-        '/static/css/components.css'
-      ];
+      // 這兩支獨立 CSS 已併入主 bundle，建置後不存在（避免 404）
+      const nonCriticalStyles = [];
 
       const promises = nonCriticalStyles.map(href =>
         this.loadStylesheet(href).catch(err => {
@@ -146,10 +144,7 @@ export class CriticalCSSManager {
 
   // 預載入資源
   preloadResources() {
-    const resources = [
-      { href: '/static/css/animations.css', as: 'style' },
-      { href: '/static/css/components.css', as: 'style' }
-    ];
+    const resources = [];
 
     resources.forEach(resource => {
       const link = document.createElement('link');

@@ -1,7 +1,6 @@
 import Axios from 'common/Axios';
 import React, { useState, useEffect } from 'react';
 import { Button, Field, Card } from 'components/common/ui';
-import { Search, FileSpreadsheet, UserPlus, UserCog, SlidersHorizontal, Filter } from 'lucide-react';
 
 function UserFilter({ filters, setFilters, applyFilters,
    handleAddUser_easy, handleAddUser_complex,handleAccountModal,
@@ -27,27 +26,20 @@ function UserFilter({ filters, setFilters, applyFilters,
       });
   }, []);
 
-  const sectionTitle = (icon, text) => (
-    <div className="flex items-center gap-2 mb-3">
-      <span className="grid place-items-center w-8 h-8 rounded-lg bg-primary/10 text-primary">
-        {icon}
-      </span>
-      <h5 className="text-base font-semibold text-base-content">{text}</h5>
-    </div>
+  const sectionTitle = (text) => (
+    <h5 className="mb-3 border-l-4 border-primary pl-2.5 text-base font-semibold text-base-content">{text}</h5>
   );
 
   return (
     <div className="space-y-5">
       {/* 已開通帳號 */}
       <Card padding="md">
-        {sectionTitle(<UserCog size={18} />, '已開通帳號')}
+        {sectionTitle('已開通帳號')}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Button variant="secondary" className="w-full" onClick={handleAccountModal}>
-            <Search size={16} />
             查詢
           </Button>
           <Button variant="secondary" className="w-full" onClick={handleExcelModal}>
-            <FileSpreadsheet size={16} />
             上傳系友資料
           </Button>
         </div>
@@ -55,14 +47,12 @@ function UserFilter({ filters, setFilters, applyFilters,
 
       {/* 新增帳號 */}
       <Card padding="md">
-        {sectionTitle(<UserPlus size={18} />, '新增帳號')}
+        {sectionTitle('新增帳號')}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Button variant="primary" className="w-full" onClick={handleAddUser_easy}>
-            <UserPlus size={16} />
             添加簡單帳號
           </Button>
           <Button variant="outline" className="w-full" onClick={handleAddUser_complex}>
-            <UserCog size={16} />
             添加完整帳號
           </Button>
         </div>
@@ -70,7 +60,7 @@ function UserFilter({ filters, setFilters, applyFilters,
 
       {/* 篩選條件 */}
       <Card padding="md">
-        {sectionTitle(<SlidersHorizontal size={18} />, '篩選條件')}
+        {sectionTitle('篩選條件')}
         <form className="space-y-4">
           <Field
             as="input"
@@ -142,7 +132,6 @@ function UserFilter({ filters, setFilters, applyFilters,
           </div>
 
           <Button variant="primary" onClick={applyFilters} className="w-full">
-            <Filter size={16} />
             套用篩選
           </Button>
         </form>

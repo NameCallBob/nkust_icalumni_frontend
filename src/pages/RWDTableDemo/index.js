@@ -26,13 +26,13 @@ const RWDTableDemo = () => {
     <>
       <button
         className="action-button"
-        onClick={() => alert(`Editing ${row.name}`)}
+        onClick={() => alert(`編輯 ${row.name}`)}
       >
         Edit
       </button>
       <button
         className="action-button"
-        onClick={() => alert(`Deleting ${row.name}`)}
+        onClick={() => alert(`刪除 ${row.name}`)}
       >
         Delete
       </button>

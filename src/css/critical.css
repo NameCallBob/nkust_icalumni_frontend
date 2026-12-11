@@ -6,7 +6,7 @@
 /* 基礎重置和變數 - 只包含首屏需要的 */
 :root {
   /* 關鍵色彩變數 */
-  --color-primary: #1e3a8a;
+  --color-primary: #1d4ed8;
   --color-gray-900: #0f172a;
   --color-gray-100: #f1f5f9;
   --color-white: #ffffff;

@@ -1,14 +1,12 @@
 import React from "react";
-import LoadingSpinner from "components/LoadingSpinner";
 import Slide from "components/User/Home/Slide";
 import News from "components/User/Home/News";
 import Company from "components/User/Home/Company";
 import SimpleAutoCarousel from "components/User/Home/SimpleAutoCarousel";
-import CategoryDropdown from "components/User/Home/dropdown";
-import SearchBar from "components/User/Home/SearchBar";
+import HomeHero from "components/User/Home/HomeHero";
+import Reveal from "components/common/Reveal";
 import CompanyTabsSearch from "components/User/Home/CompanySearch";
 import TechBackground from "components/TechBackground";
-import { Section } from "components/common/ui";
 import SEO from "SEO";
 
 function Home() {
@@ -57,70 +55,37 @@ function Home() {
           ]
         }}
         />
-        <div className="min-h-screen bg-base-200/40">
+        <div className="min-h-screen bg-white">
 
-            {/* 搜尋區：深藍漸層形象帶 */}
-            <section className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#0f172a]">
-                <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:22px_22px]" />
-                <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14">
-                    <div className="text-center mb-8">
-                        <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-secondary uppercase">
-                            NKUST · Intelligent Commerce Alumni
-                        </p>
-                        <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white">
-                            智慧商務系系友會
-                        </h1>
-                        <p className="mt-4 text-sm sm:text-base text-white/70 max-w-2xl mx-auto break-words">
-                            連結系友、媒合商機，探索系友企業與精選產品。
-                        </p>
-                    </div>
-
-                    {/* 產業別 + 搜尋列 */}
-                    <div className="mx-auto max-w-4xl rounded-2xl bg-white/95 backdrop-blur p-3 sm:p-4 shadow-2xl ring-1 ring-white/20">
-                        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                            <div className="md:col-span-4">
-                                {/* 產業別 */}
-                                <CategoryDropdown></CategoryDropdown>
-                            </div>
-                            <div className="md:col-span-8">
-                                <SearchBar></SearchBar>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <HomeHero />
 
             <div className="mx-auto max-w-7xl px-4 sm:px-6">
 
                 {/* 照片輪播 */}
-                <div className="mt-8 sm:mt-10">
-                    <div className="overflow-hidden rounded-2xl shadow-lg ring-1 ring-base-300/60">
+                <Reveal className="mt-10 sm:mt-14">
+                    <div className="overflow-hidden rounded-3xl shadow-[0_24px_60px_-30px_rgba(29,78,216,0.4)] ring-1 ring-base-300/60">
                         <Slide></Slide>
                     </div>
-                </div>
+                </Reveal>
 
                 {/* 最新消息（標題由 News 元件自帶） */}
-                <div className="mt-12 sm:mt-16">
+                <Reveal className="mt-14 sm:mt-20">
                     <News></News>
-                </div>
+                </Reveal>
 
                 {/* 系友企業 */}
-                <Section title="系友企業" eyebrow="Featured Companies" width="full" className="!px-0">
-                    <Company></Company>
-                </Section>
+                <div className="mt-6"><Company></Company></div>
 
                 {/* 公司類別 */}
-                <Section title="公司類別" eyebrow="Categories" width="full" className="!px-0 !pt-0">
-                    <CompanyTabsSearch></CompanyTabsSearch>
-                </Section>
+                <div><CompanyTabsSearch></CompanyTabsSearch></div>
 
                 {/* 精選產品輪播（標題由 SimpleAutoCarousel 自帶） */}
                 <div className="pb-16 pt-4">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <div className="rounded-2xl bg-base-100 p-4 sm:p-5 shadow-sm ring-1 ring-base-300/60">
+                        <div className="card-lift rounded-3xl border border-base-300/70 bg-white p-4 sm:p-6 shadow-sm">
                             <SimpleAutoCarousel title={"最新上架"}></SimpleAutoCarousel>
                         </div>
-                        <div className="rounded-2xl bg-base-100 p-4 sm:p-5 shadow-sm ring-1 ring-base-300/60">
+                        <div className="card-lift rounded-3xl border border-base-300/70 bg-white p-4 sm:p-6 shadow-sm">
                             <SimpleAutoCarousel title={"最多點閱"}></SimpleAutoCarousel>
                         </div>
                     </div>
@@ -132,4 +97,4 @@ function Home() {
     )
 }
 
-export default Home
+export default Home

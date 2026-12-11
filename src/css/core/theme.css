@@ -68,6 +68,14 @@ body {
   border: none;
   text-transform: none;
   letter-spacing: 0.02em;
+  /* 文字過長時換行撐高按鈕，避免超出容器（min-height 仍保留各尺寸最小高度） */
+  height: auto !important;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
 .btn-primary {

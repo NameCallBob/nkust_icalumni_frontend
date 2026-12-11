@@ -4,10 +4,10 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Modal 旗艦視覺 token（深藍 / AI 專業 / 高級） */
+/* Modal 視覺 token（亮藍 + 白底） */
 :root {
-  --modal-header-bg: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-  --modal-backdrop: rgba(8, 15, 40, 0.55);
+  --modal-header-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  --modal-backdrop: rgba(15, 23, 42, 0.45);
 }
 
 /* 全站統一字體：Noto Sans TC */
@@ -17,5 +17,71 @@ button,
 input,
 select,
 textarea {
-  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  font-family: 'Noto Sans TC', 'Noto Sans CJK TC', 'Source Han Sans TC', 'PingFang TC', 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+}
+
+
+body { background: #ffffff; color: #0f172a; }
+
+/* 鍵盤焦點：全站一致的藍色外框 */
+:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+/* ── 形象網站共用視覺 ───────────────────────────── */
+/* 內頁 / 首頁 Hero：白底 + 淡藍光暈 */
+.hero-light {
+  background:
+    radial-gradient(60% 80% at 85% 0%, rgba(37, 99, 235, 0.10) 0%, transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, rgba(125, 170, 255, 0.16) 0%, transparent 60%),
+    #ffffff;
+}
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(29, 78, 216, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 78, 216, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 75%);
+}
+/* 藍色漸層文字（僅用於大標題的整句強調，不做單字點綴） */
+.text-gradient-blue {
+  background: linear-gradient(100deg, #1d4ed8 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* 卡片：懸停微浮起 + 藍色邊框 */
+.card-lift {
+  transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .25s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -18px rgba(29, 78, 216, 0.35);
+  border-color: rgba(29, 78, 216, 0.35);
+}
+/* 藍色主按鈕光澤掃過 */
+.btn-shine { position: relative; overflow: hidden; }
+.btn-shine::after {
+  content: ''; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  transition: transform .7s ease;
+}
+.btn-shine:hover::after { transform: translateX(120%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 一律以繁體中文字形顯示（避免系統退回簡體字形） */
+
+/* 預設圖（橫幅 logo）：完整顯示，不要被 object-cover 裁成巨大的局部字 */
+img[src*="/static/media/logo."],
+img[src^="data:image/png"][alt*="logo"] {
+  object-fit: contain !important;
+  padding: 1.5rem;
+  background: #ffffff;
 }

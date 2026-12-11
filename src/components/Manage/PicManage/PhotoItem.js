@@ -3,6 +3,7 @@ import React from 'react';
 import { Button, Card, Badge } from 'components/common/ui';
 import { Power, Trash2 } from 'lucide-react';
 import { toast } from "react-toastify";
+import { getErrorMessage } from "../../../utils/errorMessage";
 
 const PhotoItem = ({ photo, type, refresh }) => {
   let apiname;
@@ -20,7 +21,7 @@ const PhotoItem = ({ photo, type, refresh }) => {
         refresh(); // 呼叫父元件的刷新方法
       })
       .catch((error) => {
-        toast.error("刪除失敗: 無法刪除該項目");
+        toast.error(getErrorMessage(error, "刪除失敗: 無法刪除該項目"));
       });
   };
 
@@ -37,7 +38,7 @@ const PhotoItem = ({ photo, type, refresh }) => {
         refresh(); // 呼叫父元件的刷新方法
       })
       .catch((error) => {
-        toast.error("狀態轉換失敗: 請稍後再試");
+        toast.error(getErrorMessage(error, "狀態轉換失敗: 請稍後再試"));
       });
   };
 

@@ -18,7 +18,7 @@ const IndustryDropdown = ({ industries, company, handleInputChange }) => {
         as="select"
         label={
           <span className="inline-flex items-center gap-2">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#1e3a8a]/10 text-[#1e3a8a]">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#1d4ed8]/10 text-[#1d4ed8]">
               <Building2 className="h-4 w-4" />
             </span>
             行業分類
@@ -53,21 +53,21 @@ const IndustryDropdown = ({ industries, company, handleInputChange }) => {
       {/* 說明卡片 */}
       <Card padding="md" className="border border-slate-200 bg-slate-50">
         <h2 className="flex items-center gap-2 text-base font-semibold text-[#0f172a]">
-          <Info className="h-4 w-4 text-[#a0781c]" />
+          <Info className="h-4 w-4 text-[#2563eb]" />
           為什麼選擇產業分類很重要？
         </h2>
         <p className="mt-2 text-sm text-slate-600">正確選擇產業分類有助於：</p>
         <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
           <li className="flex items-start gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1e3a8a]" />
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1d4ed8]" />
             提高在相關搜尋中的曝光率
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1e3a8a]" />
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1d4ed8]" />
             讓有興趣的客戶更容易找到您
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1e3a8a]" />
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1d4ed8]" />
             與同產業公司建立更多合作機會
           </li>
         </ul>

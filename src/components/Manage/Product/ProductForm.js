@@ -5,6 +5,7 @@ import { FaCamera, FaTrash, FaStar, FaRegStar, FaInfoCircle, FaCheck, FaTimes } 
 import Tippy from '@tippyjs/react';
 import 'tippy.js/dist/tippy.css';
 import { toast } from 'react-toastify';
+import { getErrorMessage } from "../../../utils/errorMessage";
 
 const ProductForm = ({
     show,
@@ -80,7 +81,7 @@ const ProductForm = ({
                 }));
                 setImagePreviews((prev) => [...prev, ...base64Images]);
             })
-            .catch((error) => toast.error('圖片處理失敗'));
+            .catch((error) => toast.error(getErrorMessage(error, '圖片處理失敗')));
     };
 
     // 設置主圖
@@ -189,7 +190,7 @@ const ProductForm = ({
                 <Button
                     variant="ghost"
                     size="sm"
-                    className="gap-1.5 text-[#1e3a8a] hover:bg-[#1e3a8a]/5"
+                    className="gap-1.5 text-[#1d4ed8] hover:bg-[#1d4ed8]/5"
                     onClick={() => setShowHelp(!showHelp)}
                 >
                     <FaInfoCircle />
@@ -198,8 +199,8 @@ const ProductForm = ({
             </div>
 
             {showHelp && (
-                <div className="mb-6 rounded-xl border border-[#1e3a8a]/15 bg-[#1e3a8a]/5 p-4">
-                    <h5 className="mb-3 flex items-center gap-2 font-bold text-[#1e3a8a]">
+                <div className="mb-6 rounded-xl border border-[#1d4ed8]/15 bg-[#1d4ed8]/5 p-4">
+                    <h5 className="mb-3 flex items-center gap-2 font-bold text-[#1d4ed8]">
                         <FaInfoCircle /> 產品資料填寫說明
                     </h5>
                     <ul className="m-0 list-disc space-y-1.5 pl-5 text-sm text-base-content/80">
@@ -214,8 +215,8 @@ const ProductForm = ({
 
             <form>
                 <Card padding="md" className="mb-5">
-                    <h6 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#1e3a8a]">
-                        <span className="h-4 w-1 rounded-full bg-[#a0781c]" />
+                    <h6 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#1d4ed8]">
+                        <span className="h-4 w-1 rounded-full bg-[#2563eb]" />
                         基本資料
                     </h6>
                     <div className="grid grid-cols-1 gap-x-6 gap-y-1 md:grid-cols-2">
@@ -300,8 +301,8 @@ const ProductForm = ({
 
                 <Card padding="md">
                     <div className="mb-4 flex items-center justify-between">
-                        <h6 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#1e3a8a]">
-                            <span className="h-4 w-1 rounded-full bg-[#a0781c]" />
+                        <h6 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#1d4ed8]">
+                            <span className="h-4 w-1 rounded-full bg-[#2563eb]" />
                             產品圖片<span className="text-error">*</span>
                         </h6>
                         {imagePreviews.length > 0 && (
@@ -310,7 +311,7 @@ const ProductForm = ({
                     </div>
 
                     <div
-                        className={`mb-3 cursor-pointer rounded-xl border-2 border-dashed p-8 text-center transition-colors ${isDragging ? 'border-[#1e3a8a] bg-[#1e3a8a]/5' : 'border-base-300 hover:border-[#1e3a8a]/50 hover:bg-base-200/50'} ${validationErrors.images ? 'border-error' : ''}`}
+                        className={`mb-3 cursor-pointer rounded-xl border-2 border-dashed p-8 text-center transition-colors ${isDragging ? 'border-[#1d4ed8] bg-[#1d4ed8]/5' : 'border-base-300 hover:border-[#1d4ed8]/50 hover:bg-base-200/50'} ${validationErrors.images ? 'border-error' : ''}`}
                         onDragOver={(e) => {
                             e.preventDefault();
                             setIsDragging(true);
@@ -319,7 +320,7 @@ const ProductForm = ({
                         onDrop={handleDrop}
                         onClick={() => fileInputRef.current?.click()}
                     >
-                        <FaCamera size={40} className="mx-auto mb-3 text-[#1e3a8a]" />
+                        <FaCamera size={40} className="mx-auto mb-3 text-[#1d4ed8]" />
                         <h6 className="font-semibold text-base-content">點擊或拖放圖片至此處上傳</h6>
                         <p className="m-0 text-sm text-base-content/60">支援 JPG、PNG 格式，每張圖片最大 5MB</p>
                         <input

@@ -8,7 +8,7 @@ const ContactInfo = ({ company, handleInputChange, handleFileChange }) => {
       {/* 聯絡資訊欄位 */}
       <Card padding="md">
         <div className="mb-5 flex items-center gap-2">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#1e3a8a]/10 text-[#1e3a8a]">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#1d4ed8]/10 text-[#1d4ed8]">
             <Phone size={18} />
           </span>
           <h3 className="text-base font-semibold text-[#0f172a]">聯絡資訊</h3>
@@ -20,7 +20,7 @@ const ContactInfo = ({ company, handleInputChange, handleFileChange }) => {
               as="input"
               label={
                 <span className="inline-flex items-center gap-1.5">
-                  <Globe size={15} className="text-[#1e3a8a]" />
+                  <Globe size={15} className="text-[#1d4ed8]" />
                   公司網站連結
                 </span>
               }
@@ -39,7 +39,7 @@ const ContactInfo = ({ company, handleInputChange, handleFileChange }) => {
               as="input"
               label={
                 <span className="inline-flex items-center gap-1.5">
-                  <Mail size={15} className="text-[#1e3a8a]" />
+                  <Mail size={15} className="text-[#1d4ed8]" />
                   聯絡信箱
                 </span>
               }
@@ -58,7 +58,7 @@ const ContactInfo = ({ company, handleInputChange, handleFileChange }) => {
               as="input"
               label={
                 <span className="inline-flex items-center gap-1.5">
-                  <Phone size={15} className="text-[#1e3a8a]" />
+                  <Phone size={15} className="text-[#1d4ed8]" />
                   聯絡電話
                 </span>
               }
@@ -78,7 +78,7 @@ const ContactInfo = ({ company, handleInputChange, handleFileChange }) => {
               rows={2}
               label={
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin size={15} className="text-[#1e3a8a]" />
+                  <MapPin size={15} className="text-[#1d4ed8]" />
                   公司地址
                 </span>
               }
@@ -94,9 +94,9 @@ const ContactInfo = ({ company, handleInputChange, handleFileChange }) => {
       </Card>
 
       {/* 照片上傳教學 */}
-      <Card padding="md" className="bg-[#1e3a8a]/[0.04] border-[#1e3a8a]/20">
+      <Card padding="md" className="bg-[#1d4ed8]/[0.04] border-[#1d4ed8]/20">
         <div className="mb-3 flex items-center gap-2">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#1e3a8a]/10 text-[#1e3a8a]">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#1d4ed8]/10 text-[#1d4ed8]">
             <Camera size={18} />
           </span>
           <h3 className="text-base font-semibold text-[#0f172a]">照片上傳教學</h3>
@@ -120,7 +120,7 @@ const ContactInfo = ({ company, handleInputChange, handleFileChange }) => {
         <div className="form-control w-full">
           <label htmlFor="formPhoto" className="label pb-1">
             <span className="label-text font-medium text-base-content inline-flex items-center gap-1.5">
-              <UploadCloud size={15} className="text-[#1e3a8a]" />
+              <UploadCloud size={15} className="text-[#1d4ed8]" />
               公司照片
             </span>
           </label>
@@ -198,8 +198,8 @@ const ContactInfo = ({ company, handleInputChange, handleFileChange }) => {
       </Card>
 
       {/* 專業提示 */}
-      <div className="flex items-start gap-2 rounded-xl bg-[#a0781c]/10 px-4 py-3 text-sm text-[#0f172a]/80">
-        <Lightbulb size={18} className="mt-0.5 shrink-0 text-[#a0781c]" />
+      <div className="flex items-start gap-2 rounded-xl bg-[#2563eb]/10 px-4 py-3 text-sm text-[#0f172a]/80">
+        <Lightbulb size={18} className="mt-0.5 shrink-0 text-[#2563eb]" />
         <div>
           <p className="mb-1 font-semibold text-[#0f172a]">專業提示</p>
           <p>

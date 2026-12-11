@@ -8,6 +8,7 @@ import {
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import Axios from 'common/Axios';
+import { getErrorMessage } from 'utils/errorMessage';
 import RecruitFormModal from 'components/Manage/recruitModalForAll';
 import AppModal from 'components/common/AppModal';
 import {
@@ -347,11 +348,7 @@ function AllRecruitManaPage() {
         toast.success('編輯成功！職缺資料已更新');
       })
       .catch((err) => {
-        const errorMsg = err.response?.data
-          ? (typeof err.response.data === 'object'
-            ? Object.values(err.response.data).flat().join(', ')
-            : err.response.data)
-          : '發生未知錯誤';
+        const errorMsg = getErrorMessage(err, '發生未知錯誤');
         toast.error(`編輯失敗：${errorMsg}`);
       })
       .finally(() => {
@@ -581,11 +578,7 @@ function AllRecruitManaPage() {
         toast.success('新增成功！職缺已發布');
       })
       .catch((err) => {
-        const errorMsg = err.response?.data
-          ? (typeof err.response.data === 'object'
-            ? Object.values(err.response.data).flat().join(', ')
-            : err.response.data)
-          : '發生未知錯誤';
+        const errorMsg = getErrorMessage(err, '發生未知錯誤');
         toast.error(`新增失敗：${errorMsg}`);
       })
       .finally(() => {

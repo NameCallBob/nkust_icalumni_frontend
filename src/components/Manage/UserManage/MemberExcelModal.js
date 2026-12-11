@@ -5,6 +5,7 @@ import { FileSpreadsheet } from 'lucide-react';
 import AppModal from 'components/common/AppModal';
 import { Button, ModalSection } from 'components/common/ui';
 import ExampleImage from 'assets/example/ExcelFileExample.png'
+import { getErrorMessage } from "../../../utils/errorMessage";
 
 
 const UploadExcelModal = ({ show, handleClose }) => {
@@ -51,7 +52,7 @@ const UploadExcelModal = ({ show, handleClose }) => {
         }
       } catch (error) {
         console.error('上傳檔案錯誤:', error);
-        toast.error('檔案上傳失敗，請再試一次。');
+        toast.error(getErrorMessage(error, '檔案上傳失敗，請再試一次。'));
       } finally {
         setLoading(false);
       }
@@ -80,14 +81,14 @@ const UploadExcelModal = ({ show, handleClose }) => {
         }
 
         if (failed.length > 0) {
-          toast.error(`保存失敗: ${failed.length} 條，原因: ${failed.map(f => f.reason).join(', ')}`);
+          toast.error(`保存失敗: ${failed.length} 條，原因: ${failed.map(f => getErrorMessage(f.reason, '未知原因')).join('、')}`);
         }
 
         clearData();
         handleClose();
       } catch (error) {
         console.error('保存錯誤:', error);
-        toast.error('保存失敗，請再試一次。');
+        toast.error(getErrorMessage(error, '保存失敗，請再試一次。'));
       } finally {
         setLoading(false);
       }

@@ -5,6 +5,7 @@ import Tippy from '@tippyjs/react';
 import 'tippy.js/dist/tippy.css';
 import AppModal from 'components/common/AppModal';
 import { Button, DataTable, EmptyState, Badge } from 'components/common/ui';
+import { getErrorMessage } from "../../../utils/errorMessage";
 
 const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateCategory, deleteCategory, show, onClose }) => {
     const [newCategory, setNewCategory] = useState('');
@@ -23,7 +24,7 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
             setNewCategory('');
             toast.success('分類已成功建立！');
         } catch (error) {
-            toast.error('無法建立分類，請確認名稱是否已存在');
+            toast.error(getErrorMessage(error, '無法建立分類，請確認名稱是否已存在'));
         }
     };
 
@@ -45,7 +46,7 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
             setEditingCategory(null);
             toast.success('分類已成功更新！');
         } catch (error) {
-            toast.error('更新分類失敗，請確保名稱不重複');
+            toast.error(getErrorMessage(error, '更新分類失敗，請確保名稱不重複'));
         }
     };
 
@@ -61,7 +62,7 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
             await fetchCategories();
             toast.success(`已刪除分類「${name}」`);
         } catch (error) {
-            toast.error('無法刪除分類，請確認該分類沒有關聯產品');
+            toast.error(getErrorMessage(error, '無法刪除分類，請確認該分類沒有關聯產品'));
         }
     };
 
@@ -80,7 +81,7 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
             render: (category) =>
                 editingCategory === category.id ? (
                     <input
-                        className="w-full rounded-lg border border-[#1e3a8a]/30 bg-white px-3 py-2 text-sm text-[#0f172a] outline-none focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20"
+                        className="w-full rounded-lg border border-[#1d4ed8]/30 bg-white px-3 py-2 text-sm text-[#0f172a] outline-none focus:border-[#1d4ed8] focus:ring-2 focus:ring-[#1d4ed8]/20"
                         value={editedName}
                         onChange={(e) => setEditedName(e.target.value)}
                         onKeyDown={(e) => {
@@ -152,8 +153,8 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
             )}
         >
             {/* 說明區塊 */}
-            <div className="mb-6 flex gap-3 rounded-xl border border-[#1e3a8a]/15 bg-[#1e3a8a]/5 p-4">
-                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1e3a8a] text-white">
+            <div className="mb-6 flex gap-3 rounded-xl border border-[#1d4ed8]/15 bg-[#1d4ed8]/5 p-4">
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1d4ed8] text-white">
                     <Info size={18} />
                 </span>
                 <div className="text-sm leading-relaxed text-[#0f172a]/80">
@@ -170,7 +171,7 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
                 <label className="mb-1.5 block text-sm font-semibold text-[#0f172a]">新增分類</label>
                 <div className="flex flex-col gap-2 sm:flex-row">
                     <input
-                        className="flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20"
+                        className="flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition focus:border-[#1d4ed8] focus:ring-2 focus:ring-[#1d4ed8]/20"
                         placeholder="輸入新分類名稱..."
                         value={newCategory}
                         onChange={(e) => setNewCategory(e.target.value)}
@@ -191,7 +192,7 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
 
             {/* 已建立分類 */}
             <div className="mb-2 flex items-center gap-2 border-b border-slate-200 pb-2">
-                <Tags size={18} className="text-[#1e3a8a]" />
+                <Tags size={18} className="text-[#1d4ed8]" />
                 <h5 className="text-base font-semibold text-[#0f172a]">已建立分類</h5>
                 <Badge variant="primary">{categories.length}</Badge>
             </div>

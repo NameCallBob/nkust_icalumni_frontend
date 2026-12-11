@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { getErrorMessage } from "../../../utils/errorMessage";
 import { KeyRound } from 'lucide-react';
 import AppModal from 'components/common/AppModal';
 import { Button, Field, ModalSection, ModalGrid } from 'components/common/ui';
@@ -30,7 +31,7 @@ function ChangePasswordModal({ showModal, handleClose, handleChangePassword }) {
       alert('密碼修改成功');
       handleClose(); // 密碼修改成功後關閉 Modal
     } else {
-      setErrorMessage(result.message || '密碼修改失敗');
+      setErrorMessage(getErrorMessage({ response: { data: result } }, '密碼修改失敗'));
     }
   };
 

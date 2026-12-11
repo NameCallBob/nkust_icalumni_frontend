@@ -6,6 +6,8 @@ import {
   Info, Globe, Menu, X, ChevronDown
 } from 'lucide-react';
 import logo from 'assets/logo.png';
+import Axios from 'common/Axios';
+import { clearSession, isSessionExpired, isSuperUser } from 'common/auth';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -22,23 +24,23 @@ function ManagerNav() {
 
     // 登出處理函數
     const handleLogout = () => {
-        window.localStorage.setItem("jwt", "");
-        toast.success("已登出，期待再見到您!", {
-            position: 'top-right',
-            autoClose: 2000
+        // HttpOnly cookie 只能由後端清除
+        Axios().post("basic/logout").catch(() => {}).finally(() => {
+            clearSession();
+            toast.success("已登出，期待再見到您!", {
+                position: 'top-right',
+                autoClose: 2000
+            });
+            setTimeout(() => {
+                navigator("/");
+            }, 2000);
         });
-        setTimeout(() => {
-            navigator("/");
-        }, 2000);
     }
 
     // 檢查登入狀態
     useEffect(() => {
         const checkLoginStatus = () => {
-            const currentTime = Math.floor(Date.now() / 1000);
-            const expiry = localStorage.getItem("expiry");
-
-            if (currentTime >= expiry) {
+            if (isSessionExpired()) {
                 toast.error("登入時效已過，請重新登入！", {
                     position: 'top-right',
                     autoClose: 2000
@@ -53,7 +55,7 @@ function ManagerNav() {
 
         // 只有在登入有效時才檢查管理員狀態
         if (checkLoginStatus()) {
-            setAdminStatus(window.localStorage.getItem("super") === 'true');
+            setAdminStatus(isSuperUser());
         }
     }, [navigator]);
 
@@ -150,7 +152,7 @@ function ManagerNav() {
     return (
         <>
             <ToastContainer />
-            <nav className="fixed top-0 inset-x-0 z-[1030] w-full bg-gradient-to-r from-[#0f172a] via-[#16264a] to-[#1e3a8a] shadow-[0_4px_20px_-6px_rgba(15,23,42,0.6)] border-b border-white/10">
+            <nav className="fixed top-0 inset-x-0 z-[1030] w-full bg-gradient-to-r from-[#0f172a] via-[#16264a] to-[#1d4ed8] shadow-[0_4px_20px_-6px_rgba(15,23,42,0.6)] border-b border-white/10">
                 <div className="mx-auto w-full max-w-[1400px] px-3 lg:px-6">
                     <div className="flex h-16 items-center justify-between gap-3">
                         {/* Logo 區塊：完整橫向 logo + 後台管理系統標記 */}
@@ -160,7 +162,7 @@ function ManagerNav() {
                                 className="h-9 w-auto max-w-[50vw] sm:max-w-[300px] object-contain rounded-lg bg-white px-2 py-1 shadow-sm"
                                 alt="國立高雄科技大學 智慧商務系系友會"
                             />
-                            <span className="hidden lg:inline-flex items-center rounded-md bg-[#d6b25e]/15 px-2 py-0.5 text-[11px] font-medium text-[#d6b25e] whitespace-nowrap">
+                            <span className="hidden lg:inline-flex items-center rounded-md bg-[#60a5fa]/15 px-2 py-0.5 text-[11px] font-medium text-[#60a5fa] whitespace-nowrap">
                                 後台管理系統
                             </span>
                         </a>
@@ -182,7 +184,7 @@ function ManagerNav() {
                                                     : 'text-slate-200 hover:bg-white/10 hover:text-white'
                                             }`}
                                         >
-                                            <GroupIcon className="h-4 w-4 text-[#d6b25e]" />
+                                            <GroupIcon className="h-4 w-4 text-[#60a5fa]" />
                                             {group.label}
                                             <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                                         </button>
@@ -193,7 +195,7 @@ function ManagerNav() {
                                                     const baseCls = 'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium cursor-pointer transition-colors duration-150';
                                                     const colorCls = item.danger
                                                         ? 'text-red-600 hover:bg-red-50'
-                                                        : 'text-slate-700 hover:bg-[#1e3a8a]/8 hover:text-[#1e3a8a]';
+                                                        : 'text-slate-700 hover:bg-[#1d4ed8]/8 hover:text-[#1d4ed8]';
                                                     return (
                                                         <li key={item.href || `${group.id}-${idx}`}>
                                                             <a
@@ -201,7 +203,7 @@ function ManagerNav() {
                                                                 onClick={item.onClick || handleNavItemClick}
                                                                 className={`${baseCls} ${colorCls}`}
                                                             >
-                                                                <ItemIcon className={`h-4 w-4 ${item.danger ? 'text-red-500' : 'text-[#a0781c]'}`} />
+                                                                <ItemIcon className={`h-4 w-4 ${item.danger ? 'text-red-500' : 'text-[#2563eb]'}`} />
                                                                 {item.label}
                                                             </a>
                                                         </li>
@@ -248,7 +250,7 @@ function ManagerNav() {
                                         className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-3 text-sm font-medium text-white"
                                     >
                                         <span className="flex items-center gap-2.5">
-                                            <GroupIcon className="h-4 w-4 text-[#d6b25e]" />
+                                            <GroupIcon className="h-4 w-4 text-[#60a5fa]" />
                                             {group.label}
                                         </span>
                                         <ChevronDown className={`h-4 w-4 text-slate-300 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
@@ -267,7 +269,7 @@ function ManagerNav() {
                                                             onClick={item.onClick || handleNavItemClick}
                                                             className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium cursor-pointer transition-colors ${colorCls}`}
                                                         >
-                                                            <ItemIcon className={`h-4 w-4 ${item.danger ? 'text-red-400' : 'text-[#d6b25e]'}`} />
+                                                            <ItemIcon className={`h-4 w-4 ${item.danger ? 'text-red-400' : 'text-[#60a5fa]'}`} />
                                                             {item.label}
                                                         </a>
                                                     </li>

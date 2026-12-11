@@ -7,7 +7,7 @@ const ProductInfo = ({ company, handleInputChange }) => {
     <div className="space-y-6">
       <Card padding="md">
         <div className="flex items-center gap-2 mb-4">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1e3a8a]/10 text-[#1e3a8a]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1d4ed8]/10 text-[#1d4ed8]">
             <ShoppingCart size={18} />
           </span>
           <div>
@@ -56,9 +56,9 @@ const ProductInfo = ({ company, handleInputChange }) => {
       </Card>
 
       {/* 產品描述撰寫小技巧 */}
-      <Card padding="md" className="border border-[#a0781c]/20 bg-[#a0781c]/5">
+      <Card padding="md" className="border border-[#2563eb]/20 bg-[#2563eb]/5">
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#a0781c]/15 text-[#a0781c]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#2563eb]/15 text-[#2563eb]">
             <Lightbulb size={18} />
           </span>
           <div>
@@ -67,19 +67,19 @@ const ProductInfo = ({ company, handleInputChange }) => {
             </h3>
             <ul className="space-y-1.5 text-sm text-base-content/70">
               <li className="flex gap-2">
-                <FileText size={16} className="mt-0.5 shrink-0 text-[#a0781c]" />
+                <FileText size={16} className="mt-0.5 shrink-0 text-[#2563eb]" />
                 簡單明瞭地說明產品或服務的主要功能
               </li>
               <li className="flex gap-2">
-                <FileText size={16} className="mt-0.5 shrink-0 text-[#a0781c]" />
+                <FileText size={16} className="mt-0.5 shrink-0 text-[#2563eb]" />
                 提及您與競爭對手的差異化優勢
               </li>
               <li className="flex gap-2">
-                <FileText size={16} className="mt-0.5 shrink-0 text-[#a0781c]" />
+                <FileText size={16} className="mt-0.5 shrink-0 text-[#2563eb]" />
                 說明產品或服務如何解決客戶的問題
               </li>
               <li className="flex gap-2">
-                <FileText size={16} className="mt-0.5 shrink-0 text-[#a0781c]" />
+                <FileText size={16} className="mt-0.5 shrink-0 text-[#2563eb]" />
                 避免使用太多專業術語，讓一般人也能理解
               </li>
             </ul>

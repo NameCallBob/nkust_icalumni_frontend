@@ -82,7 +82,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: #1e3a8a;
+  background: #1d4ed8;
   z-index: 2;
 }
 
@@ -92,7 +92,7 @@
 
 .profileImageContainer {
   position: relative;
-  background: #1e3a8a;
+  background: #1d4ed8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -160,13 +160,13 @@
 }
 
 .profileBadges :global(.badge:first-child) {
-  background: #1e3a8a !important;
+  background: #1d4ed8 !important;
   color: white !important;
 }
 
 .profileBadges :global(.badge:last-child) {
   background: #eff6ff !important;
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
   border: 1px solid #bfdbfe !important;
 }
 
@@ -260,7 +260,7 @@
 
 .profileTabs :global(.nav-link.active) {
   background: #ffffff !important;
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
   font-weight: 700 !important;
 }
 
@@ -428,7 +428,7 @@
 }
 
 .productInfoCard :global(.card-header) {
-  background: #1e3a8a !important;
+  background: #1d4ed8 !important;
   color: white !important;
   border-bottom: none !important;
   padding: 1rem 1.5rem !important;

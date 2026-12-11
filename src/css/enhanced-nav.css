@@ -57,7 +57,7 @@
 .brand-department {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #1e3a8a;
+  color: #1d4ed8;
   letter-spacing: -0.01em;
   line-height: 1;
 }
@@ -178,7 +178,7 @@
 .custom-toggler:hover .custom-toggler-icon,
 .custom-toggler:hover .custom-toggler-icon::before,
 .custom-toggler:hover .custom-toggler-icon::after {
-  background: #1e3a8a;
+  background: #1d4ed8;
 }
 
 /* ===== 增強的導航連結 ===== */
@@ -200,7 +200,7 @@
 
 .navbar-nav .nav-link-custom:hover,
 .navbar-nav .nav-link-custom:focus {
-  color: #1e3a8a;
+  color: #1d4ed8;
   transform: none;
   background: transparent;
 }

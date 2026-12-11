@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { getErrorMessage } from "../../../utils/errorMessage";
 import { Lock } from 'lucide-react';
 import AppModal from 'components/common/AppModal';
 import { Button, Field, ModalSection } from 'components/common/ui';
@@ -118,10 +119,10 @@ const PwdUpdateModal = ({ show, handleClose, onSuccess }) => {
             '舊密碼錯誤，若忘記密碼，請登出後去登入介面的忘記密碼'
           );
         } else {
-          setError(data?.message || '密碼更新失敗，請稍後再試');
+          setError(getErrorMessage(err, '密碼更新失敗，請稍後再試'));
         }
       } else {
-        setError('網路錯誤，請稍後再試');
+        setError(getErrorMessage(err, '網路錯誤，請稍後再試'));
       }
     } finally {
       setLoading(false);

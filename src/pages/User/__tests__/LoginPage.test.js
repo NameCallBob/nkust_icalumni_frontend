@@ -166,7 +166,7 @@ describe('登入流程', () => {
 });
 
 describe('憑證處理', () => {
-  it('後端回應沒有 token 時，仍會寫入字串 "undefined"（已知的前後端落差）', async () => {
+  it('登入成功後不得把任何 token 存進 localStorage', async () => {
     // 詳見 src/common/__tests__/auth-contract.test.js。
     // 後端 SEC-015 之後登入回應只有 { message, is_super }，
     // LoginPage 卻仍執行 localStorage.setItem('jwt', res.data.token)。
@@ -190,7 +190,8 @@ describe('憑證處理', () => {
     fireEvent.click(submitButtons[submitButtons.length - 1]);
 
     await waitFor(() => {
-      expect(window.localStorage.getItem('jwt')).toBe('undefined');
+      expect(window.localStorage.getItem('jwt')).toBeNull();
+      expect(window.localStorage.getItem('super')).toBe('false');
     });
   });
 });

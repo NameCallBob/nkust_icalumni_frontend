@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 import { ImagePlus } from "lucide-react";
 import AppModal from "components/common/AppModal";
 import { Button, Field, Spinner, ModalSection } from "components/common/ui";
+import { getErrorMessage } from "../../../utils/errorMessage";
 
 const UploadImageModal = ({ show, onClose, onUploadSuccess , page_type }) => {
   const [base64Image, setBase64Image] = useState("");
@@ -43,7 +44,7 @@ const UploadImageModal = ({ show, onClose, onUploadSuccess , page_type }) => {
       onClose();
     } catch (error) {
       console.error("上傳失敗：", error);
-      toast.error("圖片上傳失敗，請稍後再試！");
+      toast.error(getErrorMessage(error, "圖片上傳失敗，請稍後再試！"));
     } finally {
       setIsUploading(false);
     }

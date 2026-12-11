@@ -75,7 +75,7 @@ function AboutSection() {
                                 className="group flex flex-col overflow-hidden"
                             >
                                 {/* 深藍卡頭 */}
-                                <div className="relative bg-gradient-to-br from-[#0f172a] to-[#1e3a8a] px-6 pt-7 pb-6">
+                                <div className="relative bg-gradient-to-br from-[#0f172a] to-[#1d4ed8] px-6 pt-7 pb-6">
                                     <div className="absolute right-5 top-5 h-16 w-16 rounded-full bg-white/5 blur-xl" />
                                     <div className="flex items-center gap-4">
                                         <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-secondary ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105">
@@ -127,7 +127,7 @@ function AboutSection() {
                 </div>
 
                 {/* 快速聯絡區域 */}
-                <div className="mt-10 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0f172a] to-[#1e3a8a] shadow-lg">
+                <div className="mt-10 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0f172a] to-[#1d4ed8] shadow-lg">
                     <div className="flex flex-col items-center gap-6 px-6 py-8 sm:px-10 md:flex-row md:justify-between">
                         <div className="text-center md:text-left">
                             <h4 className="font-serif text-2xl font-bold text-white">

@@ -10,7 +10,7 @@ const CompanyCard = ({ company, onCardClick }) => {
   return (
     <div
       onClick={() => onCardClick(company.member)}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm card-lift"
     >
       {/* 圖片區 */}
       <div className="relative h-52 w-full overflow-hidden bg-slate-100">
@@ -20,7 +20,7 @@ const CompanyCard = ({ company, onCardClick }) => {
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           onError={(e) => handleImageError(e, 'company')}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/30 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/10 via-transparent to-transparent" />
       </div>
 
       {/* 內容區 */}
@@ -31,12 +31,12 @@ const CompanyCard = ({ company, onCardClick }) => {
           </h3>
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-sm text-slate-600">
-              <GraduationCap className="h-4 w-4 shrink-0 text-[#a0781c]" />
+              <GraduationCap className="h-4 w-4 shrink-0 text-[#2563eb]" />
               <span className="shrink-0 font-medium text-slate-500">系級</span>
               <span className="truncate text-slate-700">{company.graduate_grade}</span>
             </div>
             <div className="flex items-center gap-2 text-sm text-slate-600">
-              <User className="h-4 w-4 shrink-0 text-[#a0781c]" />
+              <User className="h-4 w-4 shrink-0 text-[#2563eb]" />
               <span className="shrink-0 font-medium text-slate-500">系友</span>
               <span className="truncate text-slate-700">{company.member_name}</span>
             </div>
@@ -46,7 +46,7 @@ const CompanyCard = ({ company, onCardClick }) => {
         {/* 產品標籤 */}
         <div className="mt-4 border-t border-slate-100 pt-3">
           <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-            <Package className="h-3.5 w-3.5 text-[#a0781c]" />
+            <Package className="h-3.5 w-3.5 text-[#2563eb]" />
             <span>主要產品</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -88,10 +88,10 @@ const CompanyListWithPagination = ({ companies }) => {
 
     const numBtnBase =
       'inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-medium transition-all duration-200';
-    const numBtn = `${numBtnBase} bg-slate-50 text-slate-600 hover:bg-blue-50 hover:text-[#1e3a8a]`;
-    const numBtnActive = `${numBtnBase} bg-[#1e3a8a] text-white shadow-md shadow-blue-900/25`;
+    const numBtn = `${numBtnBase} bg-slate-50 text-slate-600 hover:bg-blue-50 hover:text-[#1d4ed8]`;
+    const numBtnActive = `${numBtnBase} bg-[#1d4ed8] text-white shadow-md shadow-blue-900/25`;
     const ctrlBtn =
-      'inline-flex h-10 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-blue-50 hover:text-[#1e3a8a] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-600';
+      'inline-flex h-10 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-blue-50 hover:text-[#1d4ed8] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-600';
 
     return (
       <div className="mt-10 flex flex-wrap items-center justify-center gap-1.5">

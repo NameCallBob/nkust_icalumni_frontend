@@ -16,7 +16,7 @@
 
 /* ===== 卡片標題 ===== */
 .card-header-custom {
-  background: #1e3a8a;
+  background: #1d4ed8;
   color: #ffffff;
   padding: 1.25rem 1.5rem;
   font-size: 1.4rem;
@@ -50,7 +50,7 @@
 
 /* ===== 頁面標題區（適用各 IC 頁面） ===== */
 .ic-page-header {
-  background-color: #1e3a8a;
+  background-color: #1d4ed8;
   color: #ffffff;
   padding: 3rem 2rem;
   min-height: 180px;
@@ -136,7 +136,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background-color: #1e3a8a;
+  background-color: #1d4ed8;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -196,7 +196,7 @@
 
 /* 章程頁面的 bg-primary 標題 */
 .bg-primary.text-white {
-  background-color: #1e3a8a !important;
+  background-color: #1d4ed8 !important;
   padding: 0.85rem 1rem;
   border-radius: 6px 6px 0 0;
   font-size: 1.2rem;

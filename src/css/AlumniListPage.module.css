@@ -10,7 +10,7 @@
 
 /* 頁面頂部 Header */
 .pageHeader {
-  background: #1e3a8a;
+  background: #1d4ed8;
   padding: 3.5rem 2rem 3rem;
   text-align: center;
   margin-bottom: 0;
@@ -36,14 +36,14 @@
 .headerDivider {
   height: 3px;
   width: 60px;
-  background: #a0781c;
+  background: #2563eb;
   margin: 1.25rem auto 0;
   border-radius: 2px;
 }
 
 /* 傑出系友區塊 */
 .featuredSection {
-  background: #0f172a;
+  background: #f4f8ff;
   padding: 3rem 2rem;
   margin-bottom: 0;
 }
@@ -55,7 +55,7 @@
 }
 
 .sectionIcon {
-  color: #a0781c;
+  color: #2563eb;
   font-size: 1.6rem;
   margin-right: 0.875rem;
   flex-shrink: 0;
@@ -64,7 +64,7 @@
 .sectionTitle {
   font-weight: 700;
   font-size: 1.6rem;
-  color: #ffffff;
+  color: #0f172a;
   margin: 0;
   letter-spacing: -0.3px;
 }
@@ -214,13 +214,13 @@
 }
 
 .parentTabs :global(.nav-link.active) {
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
   background: transparent !important;
   border-bottom-color: #2563eb !important;
 }
 
 .parentTabs :global(.nav-link:hover:not(.active)) {
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
   background: #f8fafc !important;
   border-bottom-color: #e2e8f0 !important;
 }
@@ -269,13 +269,13 @@
 .childTabs :global(.nav-link:hover:not(.active)) {
   background: #eff6ff !important;
   border-color: #bfdbfe !important;
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
 }
 
 .childTabs :global(.nav-link.active) {
-  background: #1e3a8a !important;
+  background: #1d4ed8 !important;
   color: white !important;
-  border-color: #1e3a8a !important;
+  border-color: #1d4ed8 !important;
 }
 
 /* 系友網格樣式 */
@@ -380,7 +380,7 @@
 .gradeText {
   display: inline-block;
   background: #eff6ff;
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
   font-size: 0.8rem !important;
   font-weight: 600 !important;
   padding: 0.2rem 0.65rem;
@@ -513,7 +513,7 @@
 .pagination :global(.page-item:hover .page-link) {
   background: #eff6ff !important;
   border-color: #bfdbfe !important;
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
 }
 
 .pagination :global(.page-item.active .page-link) {

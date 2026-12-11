@@ -1,16 +1,5 @@
 import React, { useState } from 'react';
-import {
-  Pencil,
-  Trash2,
-  KeyRound,
-  Power,
-  PowerOff,
-  Banknote,
-  ChevronLeft,
-  ChevronRight,
-  ChevronDown,
-  Users,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
 import AppModal from 'components/common/AppModal';
 import { Button, Toolbar, DataTable, Badge, EmptyState } from 'components/common/ui';
 
@@ -95,47 +84,42 @@ function UserTable({ users, handleShowModal, handleEdit, handlePaymentStatus, ha
           <Button
             size="sm"
             variant="outline"
-            className="btn-square"
             onClick={() => handleEdit(user.id)}
             title="編輯使用者資訊"
           >
-            <Pencil className="h-4 w-4" />
+            編輯
           </Button>
           <Button
             size="sm"
             variant={user.is_paid ? 'secondary' : 'success'}
-            className="btn-square"
             onClick={() => handlePaymentStatus(user.id, user.is_paid)}
             title={user.is_paid ? '標記為未付款' : '標記為已付款'}
           >
-            <Banknote className="h-4 w-4" />
+            {user.is_paid ? '已繳費' : '未繳費'}
           </Button>
           <Button
             size="sm"
             variant={user.isActive ? 'secondary' : 'success'}
-            className="btn-square"
             onClick={() => handleToggleActive(user.id, user.isActive)}
             title={user.isActive ? '停用使用者' : '啟用使用者'}
           >
-            {user.isActive ? <PowerOff className="h-4 w-4" /> : <Power className="h-4 w-4" />}
+            {user.isActive ? '停用' : '啟用'}
           </Button>
           <Button
             size="sm"
             variant="secondary"
-            className="btn-square"
             onClick={() => handlePassword(user.id)}
             title="重設密碼"
           >
-            <KeyRound className="h-4 w-4" />
+            重設密碼
           </Button>
           <Button
             size="sm"
             variant="error"
-            className="btn-square"
             onClick={() => confirmDelete(user)}
             title="刪除使用者"
           >
-            <Trash2 className="h-4 w-4" />
+            刪除
           </Button>
         </div>
       ),
@@ -174,7 +158,6 @@ function UserTable({ users, handleShowModal, handleEdit, handlePaymentStatus, ha
         rowKey={(user) => user.id}
         empty={
           <EmptyState
-            icon={<Users className="h-8 w-8" />}
             title="目前無資料"
             description="尚未有任何使用者資料。"
           />

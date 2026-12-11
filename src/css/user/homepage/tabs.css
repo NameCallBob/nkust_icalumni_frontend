@@ -22,19 +22,19 @@
 /* Override Bootstrap primary to use navy */
 .tab-button.btn-primary,
 .tab-button.active-tab.btn-primary {
-  background-color: #1e3a8a !important;
-  border-color: #1e3a8a !important;
+  background-color: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
   color: #ffffff !important;
 }
 
 .tab-button.btn-outline-primary {
-  color: #1e3a8a !important;
-  border-color: #1e3a8a !important;
+  color: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
 }
 
 .tab-button.btn-outline-primary:hover {
   background-color: #eff6ff !important;
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
 }
 
 .tab-button.active-tab {
@@ -56,16 +56,16 @@
 }
 
 .modal-category-button.btn-primary {
-  background-color: #1e3a8a !important;
-  border-color: #1e3a8a !important;
+  background-color: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
 }
 
 .modal-category-button.btn-outline-primary {
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
   border-color: #bfdbfe !important;
 }
 
 .modal-category-button.btn-outline-primary:hover {
   background-color: #eff6ff !important;
-  color: #1e3a8a !important;
+  color: #1d4ed8 !important;
 }

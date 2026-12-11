@@ -1,4 +1,5 @@
 import Axios from 'common/Axios';
+import { getErrorMessage } from "../../../utils/errorMessage";
 import React, { useState, useEffect } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -43,7 +44,7 @@ const AlumniPositionCRUD = () => {
         setLoading(false);
       })
       .catch((err) => {
-        toast.error('取得職稱資料失敗');
+        toast.error(getErrorMessage(err, '取得職稱資料失敗'));
         console.error(err);
         setLoading(false);
       });
@@ -73,7 +74,7 @@ const AlumniPositionCRUD = () => {
           toast.success('職稱修改成功');
         })
         .catch((err) => {
-          toast.error('職稱修改失敗');
+          toast.error(getErrorMessage(err, '職稱修改失敗'));
           console.error(err);
         });
     } else {
@@ -86,7 +87,7 @@ const AlumniPositionCRUD = () => {
           toast.success('職稱新增成功');
         })
         .catch((err) => {
-          toast.error('職稱新增失敗');
+          toast.error(getErrorMessage(err, '職稱新增失敗'));
           console.error(err);
         });
     }
@@ -146,7 +147,7 @@ const AlumniPositionCRUD = () => {
           toast.success('職稱刪除成功');
         })
         .catch((err) => {
-          toast.error('職稱刪除失敗');
+          toast.error(getErrorMessage(err, '職稱刪除失敗'));
           console.error(err);
         });
     }

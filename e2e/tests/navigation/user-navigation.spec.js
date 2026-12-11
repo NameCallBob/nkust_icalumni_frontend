@@ -17,6 +17,10 @@ test.describe('🧭 使用者端導覽 — 頂部導覽列', () => {
   });
 
   test('導覽列連結點擊後正確跳轉', async ({ page }) => {
+    // 這支要連續走 5 次「點擊 → 等載入 → 回首頁」，30 秒的預設預算不夠，
+    // 之前是在第 3 圈被 test timeout 砍掉，並不是頁面真的壞掉。
+    test.setTimeout(90000);
+
     // 找出所有導覽連結
     const navLinks = page.locator('nav a[href], header a[href]');
     const count = await navLinks.count();
@@ -54,30 +58,23 @@ test.describe('🧭 使用者端導覽 — 頂部導覽列', () => {
   });
 
   test('系友會相關選單可展開', async ({ page }) => {
-    // 找可能的 dropdown 觸發器
-    const menuTriggers = page.locator('nav .dropdown-toggle, nav [class*="dropdown"], nav button').filter({
-      hasNotText: '',
-    });
+    // 註：舊版用 `nav button` + `.first()` 抓觸發器，桌機視窗下抓到的是隱藏的
+    // 漢堡鈕，點不下去而逾時；而且整支測試只有 console.log 沒有 assert，
+    // 就算下拉真的壞了也驗不出來。改成只挑「看得見的」觸發器並確實斷言。
+    const triggers = page.locator('nav button:visible').filter({ hasText: /系友會介紹|系友專區/ });
+    const count = await triggers.count();
+    expect(count, '桌機導覽列應該要有兩組下拉觸發鈕').toBeGreaterThan(0);
 
-    const count = await menuTriggers.count();
-    if (count === 0) {
-      console.log('[navigation] 沒有找到 dropdown 選單，可能是平面導覽');
-      return;
-    }
+    for (let i = 0; i < count; i++) {
+      const trigger = triggers.nth(i);
+      const text = (await trigger.textContent())?.trim();
 
-    const firstTrigger = menuTriggers.first();
-    const text = await firstTrigger.textContent();
-    await firstTrigger.click();
+      await trigger.hover();
+      const panelLink = page.locator('header a[href^="/IC/"]:visible, header a[href="/login"]:visible').first();
+      await expect(panelLink, `下拉「${text}」hover 後應該展開`).toBeVisible();
+      console.log(`[navigation] ✓ Dropdown "${text}" 展開成功`);
 
-    // 展開後應有子選單
-    await page.waitForTimeout(500);
-    const dropdown = page.locator('.dropdown-menu, [class*="submenu"]').first();
-    const isVisible = await dropdown.isVisible().catch(() => false);
-
-    if (isVisible) {
-      console.log(`[navigation] ✓ Dropdown "${text?.trim()}" 展開成功`);
-    } else {
-      console.log(`[navigation] Dropdown "${text?.trim()}" 點擊後子選單未顯示`);
+      await page.keyboard.press('Escape');
     }
   });
 });

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from 'components/common/ui';
 import SEO from 'SEO';
+import Reveal from 'components/common/Reveal';
 
 const NotFoundPage = () => {
   const navigate = useNavigate();
@@ -37,7 +38,9 @@ const NotFoundPage = () => {
   }, [seconds]);
 
   return (
-    <div className="container mx-auto px-4 text-center my-12" style={{ paddingTop: '50px', minHeight: '80vh' }}>
+    <div className="hero-light relative overflow-hidden">
+    <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+    <div className="relative container mx-auto px-4 text-center py-12" style={{ paddingTop: '50px', minHeight: '80vh' }}>
       <SEO
         main={false}
         title="404 - 頁面未找到"
@@ -45,16 +48,16 @@ const NotFoundPage = () => {
         keywords={["404", "頁面未找到", "錯誤頁面"]}
       />
 
-      <div className="card card-bordered border-0 shadow-lg p-4">
+      <Reveal className="card border border-base-300/70 bg-white shadow-lg p-4">
         <div className="card-body">
           <div className="mb-4">
             {/* 可以替換成實際的SVG或圖片 */}
-            <div style={{ fontSize: '120px', color: '#6c757d' }}>
+            <div style={{ fontSize: '120px', color: '#1d4ed8' }}>
               4😵4
             </div>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-bold mb-3">哎呀！頁面走失了</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-3 text-base-content">哎呀！頁面走失了</h1>
 
           <p className="text-xl mb-4">{randomJoke}</p>
 
@@ -69,12 +72,7 @@ const NotFoundPage = () => {
                 variant="primary"
                 size="lg"
                 onClick={goHome}
-                className="w-full mb-3"
-                style={{
-                  background: 'linear-gradient(45deg, #007bff, #00d2ff)',
-                  border: 'none',
-                  boxShadow: '0 4px 15px rgba(0, 123, 255, 0.4)'
-                }}
+                className="w-full mb-3 btn-shine"
               >
                 <i className="fas fa-home mr-2"></i> 讓我們回家吧！
               </Button>
@@ -84,16 +82,17 @@ const NotFoundPage = () => {
           <div className="mt-4">
             <p className="text-base-content/60 text-sm">
               如果您認為這是一個錯誤，請
-              <a href="/contact" className="no-underline"> 聯繫我們</a>
+              <a href="/contact" className="text-primary hover:underline"> 聯繫我們</a>
             </p>
           </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* 當倒數結束時自動導向首頁 */}
       {seconds === 0 && (
         <script>{setTimeout(() => navigate('/'), 500)}</script>
       )}
+    </div>
     </div>
   );
 };

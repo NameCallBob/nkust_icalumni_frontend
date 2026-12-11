@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { BsChevronUp, BsChevronDown, BsArrowUp } from 'react-icons/bs';
 import { Card, Badge } from 'components/common/ui';
+import PageHero from 'components/common/PageHero';
+import Reveal from 'components/common/Reveal';
 
 const TermsAndConditionsPage = () => {
   // 用於追蹤目前的活動章節
@@ -105,22 +107,12 @@ const TermsAndConditionsPage = () => {
 
   return (
     <div className="min-h-screen bg-base-200">
-      {/* 頂部標題：深藍形象橫幅 */}
-      <header className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#0f172a] text-white">
-        <div className="absolute inset-0 opacity-[0.08] bg-[radial-gradient(circle_at_20%_20%,white,transparent_40%),radial-gradient(circle_at_80%_60%,white,transparent_35%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20 text-center">
-          <p className="mb-3 text-xs font-semibold tracking-[0.3em] text-secondary uppercase">
-            Terms of Service
-          </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold leading-tight">
-            智慧商務系友會網站使用條款
-          </h1>
-          <div className="mx-auto mt-5 h-1 w-20 rounded-full bg-gradient-to-r from-secondary to-white/60" />
-          <p className="mt-5 text-sm text-white/70">
-            最後更新日期：2025年4月30日
-          </p>
-        </div>
-      </header>
+      {/* 頂部標題 */}
+      <PageHero
+        eyebrow="使用條款"
+        title="智慧商務系友會網站使用條款"
+        subtitle="最後更新日期：2025年4月30日"
+      />
 
       {/* 移動設備上的導航切換按鈕 */}
       {isMobile && (
@@ -189,9 +181,10 @@ const TermsAndConditionsPage = () => {
           <main className="lg:col-span-8 xl:col-span-9 space-y-6">
             {/* 一般規定 */}
             <section id="section1" className="scroll-mt-24">
+              <Reveal>
               <Card padding="none" hover={false}>
-                <div className="flex items-center gap-3 rounded-t-2xl bg-gradient-to-r from-[#0f172a] to-[#1e3a8a] px-5 sm:px-7 py-5 text-white">
-                  <Badge variant="secondary" soft={false}>01</Badge>
+                <div className="flex items-center gap-3 rounded-t-2xl border-l-4 border-primary bg-primary/5 px-5 sm:px-7 py-5 text-base-content">
+                  <Badge variant="primary" soft={false}>01</Badge>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold">一般規定</h2>
                 </div>
                 <div className="px-5 sm:px-7 py-6 sm:py-8">
@@ -214,13 +207,15 @@ const TermsAndConditionsPage = () => {
                   </ArticleBlock>
                 </div>
               </Card>
+              </Reveal>
             </section>
 
             {/* 帳號管理與內容發布 */}
             <section id="section2" className="scroll-mt-24">
+              <Reveal>
               <Card padding="none" hover={false}>
-                <div className="flex items-center gap-3 rounded-t-2xl bg-gradient-to-r from-[#0f172a] to-[#1e3a8a] px-5 sm:px-7 py-5 text-white">
-                  <Badge variant="secondary" soft={false}>02</Badge>
+                <div className="flex items-center gap-3 rounded-t-2xl border-l-4 border-primary bg-primary/5 px-5 sm:px-7 py-5 text-base-content">
+                  <Badge variant="primary" soft={false}>02</Badge>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold">帳號管理與內容發布</h2>
                 </div>
                 <div className="px-5 sm:px-7 py-6 sm:py-8">
@@ -247,13 +242,15 @@ const TermsAndConditionsPage = () => {
                   </ArticleBlock>
                 </div>
               </Card>
+              </Reveal>
             </section>
 
             {/* 商業活動 */}
             <section id="section3" className="scroll-mt-24">
+              <Reveal>
               <Card padding="none" hover={false}>
-                <div className="flex items-center gap-3 rounded-t-2xl bg-gradient-to-r from-[#0f172a] to-[#1e3a8a] px-5 sm:px-7 py-5 text-white">
-                  <Badge variant="secondary" soft={false}>03</Badge>
+                <div className="flex items-center gap-3 rounded-t-2xl border-l-4 border-primary bg-primary/5 px-5 sm:px-7 py-5 text-base-content">
+                  <Badge variant="primary" soft={false}>03</Badge>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold">商業活動</h2>
                 </div>
                 <div className="px-5 sm:px-7 py-6 sm:py-8">
@@ -273,13 +270,15 @@ const TermsAndConditionsPage = () => {
                   </ArticleBlock>
                 </div>
               </Card>
+              </Reveal>
             </section>
 
             {/* 法律權益 */}
             <section id="section4" className="scroll-mt-24">
+              <Reveal>
               <Card padding="none" hover={false}>
-                <div className="flex items-center gap-3 rounded-t-2xl bg-gradient-to-r from-[#0f172a] to-[#1e3a8a] px-5 sm:px-7 py-5 text-white">
-                  <Badge variant="secondary" soft={false}>04</Badge>
+                <div className="flex items-center gap-3 rounded-t-2xl border-l-4 border-primary bg-primary/5 px-5 sm:px-7 py-5 text-base-content">
+                  <Badge variant="primary" soft={false}>04</Badge>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold">法律權益</h2>
                 </div>
                 <div className="px-5 sm:px-7 py-6 sm:py-8">
@@ -304,13 +303,15 @@ const TermsAndConditionsPage = () => {
                   </ArticleBlock>
                 </div>
               </Card>
+              </Reveal>
             </section>
 
             {/* 管理與終止 */}
             <section id="section5" className="scroll-mt-24">
+              <Reveal>
               <Card padding="none" hover={false}>
-                <div className="flex items-center gap-3 rounded-t-2xl bg-gradient-to-r from-[#0f172a] to-[#1e3a8a] px-5 sm:px-7 py-5 text-white">
-                  <Badge variant="secondary" soft={false}>05</Badge>
+                <div className="flex items-center gap-3 rounded-t-2xl border-l-4 border-primary bg-primary/5 px-5 sm:px-7 py-5 text-base-content">
+                  <Badge variant="primary" soft={false}>05</Badge>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold">管理與終止</h2>
                 </div>
                 <div className="px-5 sm:px-7 py-6 sm:py-8">
@@ -339,6 +340,7 @@ const TermsAndConditionsPage = () => {
                   </ArticleBlock>
                 </div>
               </Card>
+              </Reveal>
             </section>
           </main>
         </div>
@@ -346,7 +348,7 @@ const TermsAndConditionsPage = () => {
 
       {/* 返回頂部按鈕 */}
       <button
-        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 transition-transform hover:-translate-y-0.5 hover:bg-[#0f172a]"
+        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 transition-transform hover:-translate-y-0.5 hover:bg-secondary"
         onClick={scrollToTop}
         title="返回頂部"
       >

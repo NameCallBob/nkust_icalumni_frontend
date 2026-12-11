@@ -11,6 +11,8 @@ import {
   BsCheckCircleFill,
 } from 'react-icons/bs';
 import { Section, Card } from 'components/common/ui';
+import PageHero from 'components/common/PageHero';
+import Reveal, { Stagger, StaggerItem } from 'components/common/Reveal';
 
 const SmartBusinessLanding = () => {
   return (
@@ -56,44 +58,30 @@ const SmartBusinessLanding = () => {
         <link rel="canonical" href="https://nkusticalumni.org/smart-business-department" />
       </Helmet>
 
-      <div className="w-full bg-base-200/40">
+      <div className="w-full bg-white">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#0f172a] text-white">
-          {/* 裝飾光暈 */}
-          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-secondary/20 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-primary/30 blur-3xl" />
-          <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-20 sm:py-28">
-            <div className="max-w-3xl">
-              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">
-                NKUST · 智慧商務系系友會
-              </p>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                智慧商務系
-                <span className="block mt-2 bg-gradient-to-r from-white to-secondary bg-clip-text text-transparent">
-                  培育未來數位商務領袖
-                </span>
-              </h1>
-              <p className="text-base sm:text-lg leading-relaxed text-white/80 mb-8 max-w-2xl">
-                國立高雄科技大學智慧商務系致力於培育具備電子商務、數位行銷、商業智慧分析能力的專業人才。
-                透過產學合作與實務導向的課程設計，讓學生具備迎接數位經濟時代的核心競爭力。
-              </p>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link
-                  to="/IC/joinUs"
-                  className="btn btn-lg rounded-xl border-0 bg-white text-primary shadow-lg shadow-black/20 hover:bg-base-200"
-                >
-                  加入系友會
-                </Link>
-                <Link
-                  to="/IC/intro"
-                  className="btn btn-lg rounded-xl border-white/40 bg-transparent text-white hover:bg-white hover:text-primary"
-                >
-                  了解更多
-                </Link>
-              </div>
-            </div>
+        <PageHero
+          align="left"
+          size="lg"
+          eyebrow="NKUST · 智慧商務系系友會"
+          title={<>智慧商務系<span className="block mt-2 text-gradient-blue">培育未來數位商務領袖</span></>}
+          subtitle="國立高雄科技大學智慧商務系致力於培育具備電子商務、數位行銷、商業智慧分析能力的專業人才。透過產學合作與實務導向的課程設計，讓學生具備迎接數位經濟時代的核心競爭力。"
+        >
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <Link
+              to="/IC/joinUs"
+              className="btn btn-lg btn-primary rounded-xl border-0 text-white shadow-lg shadow-primary/20"
+            >
+              加入系友會
+            </Link>
+            <Link
+              to="/IC/intro"
+              className="btn btn-lg btn-outline btn-primary rounded-xl"
+            >
+              了解更多
+            </Link>
           </div>
-        </section>
+        </PageHero>
 
         {/* 系所特色 Section */}
         <Section title="智慧商務系核心特色" eyebrow="Core Strengths" center width="wide" className="bg-base-100">
@@ -101,7 +89,7 @@ const SmartBusinessLanding = () => {
             {[
               {
                 icon: BsLaptop,
-                color: 'from-[#1e3a8a] to-[#0f172a]',
+                color: 'from-primary to-secondary',
                 title: '電子商務專業',
                 desc: '深入學習電商平台經營、網路行銷策略、跨境電商等實務技能，培養智慧商務系學生具備完整的電商營運能力。',
               },
@@ -113,12 +101,12 @@ const SmartBusinessLanding = () => {
               },
               {
                 icon: BsPeople,
-                color: 'from-[#a0781c] to-[#7a5a12]',
+                color: 'from-sky-500 to-secondary',
                 title: '產學合作實務',
                 desc: '與知名企業建立緊密的產學合作關係，提供智慧商務系學生實習機會與就業管道，確保理論與實務的完美結合。',
               },
             ].map(({ icon: Icon, color, title, desc }) => (
-              <Card key={title} hover padding="lg" className="text-center h-full">
+              <Card key={title} hover padding="lg" className="card-lift text-center h-full">
                 <div className={`mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${color} text-white shadow-md`}>
                   <Icon className="text-2xl" />
                 </div>
@@ -181,7 +169,7 @@ const SmartBusinessLanding = () => {
             {[
               {
                 icon: BsBriefcase,
-                color: 'from-[#1e3a8a] to-[#0f172a]',
+                color: 'from-primary to-secondary',
                 title: '就業領域廣泛',
                 desc: '智慧商務系畢業生可投入電商平台、數位行銷公司、科技業、金融業、零售業等多元領域，職涯發展空間寬廣。',
               },
@@ -193,12 +181,12 @@ const SmartBusinessLanding = () => {
               },
               {
                 icon: BsRocket,
-                color: 'from-[#a0781c] to-[#7a5a12]',
+                color: 'from-sky-500 to-secondary',
                 title: '創業機會豐富',
                 desc: '智慧商務系培養的創新思維與實務技能，為學生創業提供堅實基礎，許多系友已成功創立事業。',
               },
             ].map(({ icon: Icon, color, title, desc }) => (
-              <Card key={title} hover padding="lg" className="text-center h-full">
+              <Card key={title} hover padding="lg" className="card-lift text-center h-full">
                 <div className={`mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br ${color} text-white shadow-lg`}>
                   <Icon className="text-3xl" />
                 </div>
@@ -210,32 +198,31 @@ const SmartBusinessLanding = () => {
         </Section>
 
         {/* 系友會介紹 Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#0f172a] text-white">
-          <div className="pointer-events-none absolute -top-20 right-0 h-72 w-72 rounded-full bg-secondary/15 blur-3xl" />
-          <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-20">
+        <section className="bg-base-200">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-center">
-              <div className="lg:col-span-2">
-                <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">Alumni Network</p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-5">加入智慧商務系系友會</h2>
-                <p className="text-base sm:text-lg leading-relaxed text-white/80 mb-8">
+              <Reveal className="lg:col-span-2">
+                <p className="mb-3 text-sm font-medium text-primary">系友網絡</p>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-5 text-base-content">加入智慧商務系系友會</h2>
+                <p className="text-base sm:text-lg leading-relaxed text-base-content/70 mb-8">
                   國立高雄科技大學智慧商務系系友會匯聚了各行各業的優秀系友，
                   提供職涯諮詢、人脈拓展、創業資源等多元服務。
                   無論您是在學生、畢業系友或是對智慧商務系有興趣的朋友，
                   我們都歡迎您的加入！
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Stagger className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {['職涯發展諮詢', '產業趨勢分享', '人脈網絡建立', '創業資源媒合'].map((item) => (
-                    <div key={item} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
-                      <BsCheckCircleFill className="shrink-0 text-secondary" />
-                      <span className="text-sm font-medium">{item}</span>
-                    </div>
+                    <StaggerItem key={item} className="card-lift flex items-center gap-3 rounded-xl border border-base-300/70 bg-white px-4 py-3">
+                      <BsCheckCircleFill className="shrink-0 text-primary" />
+                      <span className="text-sm font-medium text-base-content">{item}</span>
+                    </StaggerItem>
                   ))}
-                </div>
-              </div>
+                </Stagger>
+              </Reveal>
               <div className="text-center lg:text-right">
                 <Link
                   to="/IC/joinUs"
-                  className="btn btn-lg rounded-xl border-0 bg-white px-8 text-primary shadow-lg shadow-black/20 hover:bg-base-200"
+                  className="btn btn-lg btn-primary rounded-xl border-0 px-8 text-white shadow-lg shadow-primary/20"
                 >
                   立即加入
                 </Link>
@@ -291,11 +278,11 @@ const SmartBusinessLanding = () => {
         {/* Call to Action Section */}
         <section className="px-4 sm:px-6 pb-16">
           <div className="mx-auto max-w-5xl">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1e3a8a] to-[#0f172a] px-6 sm:px-10 py-12 sm:py-16 text-center text-white shadow-xl">
-              <div className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-secondary/20 blur-3xl" />
+            <Reveal className="relative overflow-hidden rounded-3xl bg-primary px-6 sm:px-10 py-12 sm:py-16 text-center text-white shadow-xl">
+              <div className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
               <div className="relative">
                 <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-4">準備加入智慧商務系的未來嗎？</h2>
-                <p className="text-base sm:text-lg leading-relaxed text-white/80 mb-8 max-w-2xl mx-auto">
+                <p className="text-base sm:text-lg leading-relaxed text-white/90 mb-8 max-w-2xl mx-auto">
                   探索更多關於國立高雄科技大學智慧商務系的資訊，
                   或與我們的系友會聯繫，開啟您的數位商務職涯之路！
                 </p>
@@ -303,15 +290,15 @@ const SmartBusinessLanding = () => {
                   <Link to="/IC/contactUs" className="btn btn-lg rounded-xl border-0 bg-white text-primary hover:bg-base-200">
                     聯繫我們
                   </Link>
-                  <Link to="/alumnilist" className="btn btn-lg rounded-xl border-white/40 bg-transparent text-white hover:bg-white hover:text-primary">
+                  <Link to="/alumnilist" className="btn btn-lg rounded-xl border-white/60 bg-transparent text-white hover:bg-white hover:text-primary">
                     查看系友名單
                   </Link>
-                  <Link to="/recruit" className="btn btn-lg rounded-xl border-0 bg-secondary text-white hover:brightness-110">
+                  <Link to="/recruit" className="btn btn-lg rounded-xl border-white/60 bg-transparent text-white hover:bg-white hover:text-primary">
                     職涯機會
                   </Link>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       </div>

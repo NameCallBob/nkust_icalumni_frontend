@@ -41,21 +41,13 @@ describe('實例設定', () => {
     expect(Axios().defaults.headers['Content-Type']).toBe('application/json');
   });
 
-  it('每次呼叫都重新讀取憑證', () => {
-    // 工廠函數而非單例的意義就在這裡：登入後不必重新整理頁面就能帶上新憑證。
-    window.localStorage.setItem('jwt', 'first-token');
-    expect(Axios().defaults.headers.Authorization).toBe('Bearer first-token');
-
-    window.localStorage.setItem('jwt', 'second-token');
-    expect(Axios().defaults.headers.Authorization).toBe('Bearer second-token');
+  it('不送 Authorization 標頭（憑證走 HttpOnly cookie）', () => {
+    window.localStorage.setItem('jwt', 'stale');
+    expect(Axios().defaults.headers.Authorization).toBeUndefined();
   });
 
-  it('沒有憑證時不得送出 "Bearer undefined" 或 "Bearer null"', () => {
-    // 送出字面上的 "undefined" 會讓後端試圖解析它，錯誤訊息會變得很難懂。
-    window.localStorage.removeItem('jwt');
-    const auth = Axios().defaults.headers.Authorization;
-    expect(auth).not.toContain('undefined');
-    expect(auth).not.toContain('null');
+  it('withCredentials 開啟', () => {
+    expect(Axios().defaults.withCredentials).toBe(true);
   });
 });
 
@@ -131,15 +123,12 @@ describe('錯誤回應攔截器', () => {
 });
 
 describe('401 未授權的處理', () => {
-  it('不會自動清除憑證或轉址（目前的行為）', async () => {
-    // 這條測試記錄現況：401 的處理分支在原始碼中是被註解掉的。
-    // 影響：憑證過期時使用者會看到一連串失敗的請求卻沒有任何說明，
-    // 也不會被帶去重新登入。若日後把那段註解打開，這條測試會失敗——
-    // 屆時改寫成「401 會清除憑證並導向登入頁」即可。
-    window.localStorage.setItem('jwt', 'expired-token');
+  it('公開頁面遇到 401 不會清除登入狀態或轉址', async () => {
+    // 只有 /alumni/manage 底下才會強制回登入頁；公開頁面遇到過期 cookie 不該被踢走。
+    window.localStorage.setItem('super', 'true');
 
     await runRejected(Axios(), { response: { status: 401 } });
 
-    expect(window.localStorage.getItem('jwt')).toBe('expired-token');
+    expect(window.localStorage.getItem('super')).toBe('true');
   });
 });

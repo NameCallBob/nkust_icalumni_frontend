@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Button, Spinner, PageHeader, Card, Badge } from 'components/common/ui';
+import { Button, PageHeader, Card, Badge } from 'components/common/ui';
 import { useNavigate } from 'react-router-dom';
 import useRWD from 'hooks/useRWD';
 import MemberModal from 'components/Manage/Center/EditModal';
 import Axios from 'common/Axios';
+import { getErrorMessage } from 'utils/errorMessage';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import PwdUpdateModal from 'components/Manage/Center/PwdUpdateModal';
 import ThankYouModal from 'components/Manage/Center/introModal';
+import { SkeletonText, Skeleton } from 'components/common/skeleton';
 import { BsPencilSquare, BsKey, BsMortarboardFill } from 'react-icons/bs';
 
 /**
@@ -61,36 +63,11 @@ function MemberCenter() {
     };
 
     const handleAxiosError = (err) => {
-        if (err.response) {
-            const status = err.response.status;
-            const errorMessage = err.response.data?.detail || '';
-            setError(errorMessage)
-            if (status === 401 && errorMessage.includes('token')) {
-                toast.error("Token 已失效，請重新登入", { position: 'top-right'});
-                navigate('/login');
-            } else {
-                // 顯示後端回傳的錯誤訊息
-                if (errorMessage) {
-                    toast.error(errorMessage, { position: 'top-right' });
-                } else {
-                    switch (status) {
-                        case 400:
-                            toast.error("請確認資料是否輸入齊全，且照片有上傳", { position: 'top-right' });
-                            break;
-                        case 401:
-                            toast.error("未授權，請重新登入", { position: 'top-right' });
-                            navigate('/login');
-                            break;
-                        case 403:
-                            toast.error("禁止訪問，您沒有權限執行此操作", { position: 'top-right' });
-                            break;
-                        default:
-                            toast.error("發生錯誤，請稍後再試", { position: 'top-right' });
-                    }
-                }
-            }
-        } else {
-            toast.error("無法連接到伺服器，請稍後再試", { position: 'top-right' });
+        const errorMessage = getErrorMessage(err, "發生錯誤，請稍後再試");
+        setError(errorMessage);
+        toast.error(errorMessage, { position: 'top-right' });
+        if (err.response?.status === 401) {
+            navigate('/login');
         }
     };
 
@@ -124,7 +101,7 @@ function MemberCenter() {
             {/* 深藍封面 */}
             <div className="relative">
                 <div
-                    className="bg-gradient-to-br from-[#1e3a8a] to-[#0f172a]"
+                    className="bg-gradient-to-br from-[#1d4ed8] to-[#0f172a]"
                     style={{ height: '120px' }}
                 ></div>
                 <div className="absolute inset-x-0 -bottom-12 flex justify-center">
@@ -139,9 +116,11 @@ function MemberCenter() {
 
             <div className="px-6 pt-16 pb-6">
                 {loading ? (
-                    <div className="text-center py-6">
-                        <Spinner size="lg" />
-                        <p className="mt-3 text-base-content/60">資料載入中...</p>
+                    <div className="flex flex-col items-center gap-3 py-2" role="status" aria-label="載入中" aria-busy="true">
+                        <Skeleton className="h-6 w-40" />
+                        <Skeleton className="h-4 w-56" />
+                        <Skeleton className="h-6 w-24" rounded="rounded-full" />
+                        <SkeletonText lines={2} className="mt-4 w-full" />
                     </div>
                 ) : (
                     <>
@@ -271,4 +250,4 @@ function MemberCenter() {
     );
 }
 
-export default MemberCenter;
+export default MemberCenter;

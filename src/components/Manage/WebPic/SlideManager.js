@@ -4,6 +4,7 @@ import { Button, Field, PageHeader, Toolbar, DataTable, Card, Badge, EmptyState 
 import Axios from "common/Axios";
 import { toast } from "react-toastify";
 import { FaImage, FaEdit, FaTrash, FaToggleOn, FaToggleOff, FaInfoCircle, FaPlus, FaQuestionCircle, FaEye } from "react-icons/fa";
+import { getErrorMessage } from "../../../utils/errorMessage";
 
 const SlideManager = () => {
   const [slides, setSlides] = useState([]);
@@ -33,7 +34,7 @@ const SlideManager = () => {
         const response = await Axios().get("picture/slide-images/all/");
         setSlides(response.data);
       } catch (error) {
-        toast.error("無法取得資料，請確認網路連線正常");
+        toast.error(getErrorMessage(error, "無法取得資料，請確認網路連線正常"));
       } finally {
         setLoading(false);
       }
@@ -114,7 +115,7 @@ const SlideManager = () => {
       const response = await Axios().get("picture/slide-images/all/");
       setSlides(response.data);
     } catch (error) {
-      toast.error("操作失敗，請稍後再試");
+      toast.error(getErrorMessage(error, "操作失敗，請稍後再試"));
     } finally {
       setLoading(false);
     }
@@ -134,7 +135,7 @@ const SlideManager = () => {
       setSlides(slides.filter((slide) => slide.id !== slideToDelete.id));
       toast.success("圖片已成功刪除");
     } catch (error) {
-      toast.error("刪除失敗，請稍後再試");
+      toast.error(getErrorMessage(error, "刪除失敗，請稍後再試"));
     } finally {
       setLoading(false);
       setShowDeleteConfirm(false);
@@ -151,7 +152,7 @@ const SlideManager = () => {
       );
       toast.success(isActive ? "圖片已停用" : "圖片已啟用");
     } catch (error) {
-      toast.error("狀態切換失敗，請稍後再試");
+      toast.error(getErrorMessage(error, "狀態切換失敗，請稍後再試"));
     } finally {
       setLoading(false);
     }

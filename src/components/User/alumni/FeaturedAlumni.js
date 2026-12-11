@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaChevronLeft, FaChevronRight, FaArrowRight, FaStar, FaAward, FaQuoteLeft } from 'react-icons/fa';
 import { handleImageError, getImageSrc } from '../../../utils/imageDefaults';
 import { EmptyState, Button } from '../../common/ui';
 
@@ -58,7 +57,6 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
     if (!featuredAlumni || featuredAlumni.length === 0) {
         return (
             <EmptyState
-                icon={<FaStar className="h-7 w-7 text-[#a0781c]" />}
                 title="目前沒有傑出系友資料"
                 description="我們正在努力收集更多優秀系友的精彩故事，敬請期待！"
             />
@@ -82,15 +80,15 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
                                 variants={cardVariants}
                                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
                                 onClick={() => (window.location.href = `/alumni/${alumni.member}`)}
-                                className="group relative cursor-pointer overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl"
+                                className="group relative cursor-pointer overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm card-lift"
                             >
                                 {/* 金色榮耀邊條 */}
-                                <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#a0781c] via-[#d4af37] to-[#a0781c]" />
+                                <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#2563eb] via-[#60a5fa] to-[#2563eb]" />
 
                                 <div className="flex items-stretch gap-4 p-4 pl-6 sm:gap-6 sm:p-6 sm:pl-8">
                                     {/* 圖片區域 - 左側 */}
                                     <div className="shrink-0">
-                                        <div className="relative h-24 w-24 overflow-hidden rounded-xl ring-2 ring-[#a0781c]/30 shadow-md sm:h-28 sm:w-28">
+                                        <div className="relative h-24 w-24 overflow-hidden rounded-xl ring-2 ring-[#2563eb]/30 shadow-md sm:h-28 sm:w-28">
                                             <img
                                                 src={getImageSrc(alumni.photo, 'avatar')}
                                                 alt={alumni.name}
@@ -104,23 +102,21 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
                                     {/* 內容區域 - 右側 */}
                                     <div className="flex min-w-0 flex-1 flex-col">
                                         <div className="min-w-0 flex-1 pr-8">
-                                            <h3 className="font-serif text-lg font-bold text-[#1e3a8a] sm:text-xl truncate">
+                                            <h3 className="font-serif text-lg font-bold text-[#1d4ed8] sm:text-xl truncate">
                                                 {alumni.name}
                                             </h3>
-                                            <div className="mt-1 inline-flex max-w-full items-center rounded-md bg-[#1e3a8a]/5 px-2 py-0.5 text-sm font-medium text-[#1e3a8a]/80">
+                                            <div className="mt-1 inline-flex max-w-full items-center rounded-md bg-[#1d4ed8]/5 px-2 py-0.5 text-sm font-medium text-[#1d4ed8]/80">
                                                 <span className="truncate">{alumni?.position?.title || '職位未提供'}</span>
                                             </div>
 
                                             {alumni.achievements && (
                                                 <div className="mt-3 flex items-start gap-2 text-sm text-slate-600">
-                                                    <FaAward className="mt-0.5 shrink-0 text-[#a0781c]" />
                                                     <span className="break-words line-clamp-2">{alumni.achievements}</span>
                                                 </div>
                                             )}
 
                                             {alumni.highlight && (
                                                 <div className="mt-2 flex items-start gap-2 text-sm italic text-slate-500">
-                                                    <FaQuoteLeft className="mt-0.5 shrink-0 text-[#a0781c]/60" />
                                                     <span className="break-words line-clamp-2">{alumni.highlight}</span>
                                                 </div>
                                             )}
@@ -129,14 +125,14 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
                                         {/* 查看詳情按鈕 */}
                                         <button
                                             type="button"
-                                            className="absolute bottom-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1e3a8a] text-white shadow-md transition-all duration-300 hover:bg-[#0f172a] group-hover:translate-x-0.5 sm:bottom-6 sm:right-6"
+                                            className="absolute bottom-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1d4ed8] text-white shadow-md transition-all duration-300 hover:bg-secondary group-hover:translate-x-0.5 sm:bottom-6 sm:right-6"
                                             onClick={(e) => {
                                                 e.stopPropagation();
                                                 window.location.href = `/alumni/${alumni.member}`;
                                             }}
                                             title="查看詳細資訊"
                                         >
-                                            <FaArrowRight />
+                                            詳情
                                         </button>
                                     </div>
                                 </div>
@@ -159,12 +155,11 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
                         onClick={handlePreviousPage}
                         disabled={currentPage === 1}
                     >
-                        <FaChevronLeft className="mr-1.5" />
                         上一頁
                     </Button>
 
                     <div className="text-sm font-medium text-slate-500">
-                        第 <span className="text-[#1e3a8a]">{currentPage}</span> 頁，共 {totalPages} 頁
+                        第 <span className="text-[#1d4ed8]">{currentPage}</span> 頁，共 {totalPages} 頁
                     </div>
 
                     <Button
@@ -173,18 +168,14 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
                         disabled={currentPage === totalPages}
                     >
                         下一頁
-                        <FaChevronRight className="ml-1.5" />
                     </Button>
                 </motion.div>
             )}
 
             {/* 區塊分隔裝飾 - 底部 */}
             <div className="mt-10 flex items-center justify-center gap-3">
-                <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#a0781c]/40" />
-                <FaStar className="text-[#d4af37]/80" />
-                <FaStar className="text-[#d4af37]/80" />
-                <FaStar className="text-[#d4af37]/80" />
-                <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#a0781c]/40" />
+                <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#2563eb]/40" />
+                <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#2563eb]/40" />
             </div>
         </div>
     );

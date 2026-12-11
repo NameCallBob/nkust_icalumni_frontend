@@ -12,12 +12,12 @@ const TabsComponent = ({ categories, onCategorySelect, activeCategory }) => {
 
   const baseTab =
     'inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium ' +
-    'transition-all duration-200 border focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]/30 ' +
+    'transition-all duration-200 border focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/30 ' +
     'whitespace-nowrap';
   const activeTab =
-    'bg-[#1e3a8a] text-white border-[#1e3a8a] shadow-md shadow-[#1e3a8a]/20';
+    'bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-md shadow-[#1d4ed8]/20';
   const inactiveTab =
-    'bg-white text-[#0f172a] border-slate-200 hover:border-[#1e3a8a]/40 hover:text-[#1e3a8a] hover:shadow-sm';
+    'bg-white text-[#0f172a] border-slate-200 hover:border-[#1d4ed8]/40 hover:text-[#1d4ed8] hover:shadow-sm';
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
@@ -37,7 +37,7 @@ const TabsComponent = ({ categories, onCategorySelect, activeCategory }) => {
           className={`${baseTab} ${inactiveTab} gap-1.5`}
           onClick={() => setShowModal(true)}
         >
-          <Layers size={16} className="text-[#a0781c]" />
+          <Layers size={16} className="text-[#2563eb]" />
           其他
         </button>
       )}
@@ -57,10 +57,10 @@ const TabsComponent = ({ categories, onCategorySelect, activeCategory }) => {
               className={
                 'w-full rounded-xl px-4 py-3 text-sm font-medium text-center ' +
                 'transition-all duration-200 border break-words ' +
-                'focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]/30 ' +
+                'focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/30 ' +
                 (category.id === activeCategory
-                  ? 'bg-[#1e3a8a] text-white border-[#1e3a8a] shadow-md shadow-[#1e3a8a]/20'
-                  : 'bg-white text-[#0f172a] border-slate-200 hover:border-[#1e3a8a]/40 hover:text-[#1e3a8a] hover:bg-slate-50')
+                  ? 'bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-md shadow-[#1d4ed8]/20'
+                  : 'bg-white text-[#0f172a] border-slate-200 hover:border-[#1d4ed8]/40 hover:text-[#1d4ed8] hover:bg-slate-50')
               }
               key={category.id}
               onClick={() => {

@@ -1,4 +1,5 @@
 import Axios from 'common/Axios';
+import { getErrorMessage } from "../../../utils/errorMessage";
 import React, { useState, useEffect } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -60,7 +61,7 @@ const IndustryCRUD = () => {
         setLoading(false);
       })
       .catch((err) => {
-        toast.error('取得產業資料失敗');
+        toast.error(getErrorMessage(err, '取得產業資料失敗'));
         console.error('取得產業資料失敗', err);
         setLoading(false);
       });
@@ -80,7 +81,7 @@ const IndustryCRUD = () => {
           toast.success('產業資料修改成功');
         })
         .catch((err) => {
-          toast.error('產業資料修改失敗');
+          toast.error(getErrorMessage(err, '產業資料修改失敗'));
           console.error('更新失敗', err);
         });
     } else {
@@ -92,7 +93,7 @@ const IndustryCRUD = () => {
           toast.success('產業資料新增成功');
         })
         .catch((err) => {
-          toast.error('產業資料新增失敗');
+          toast.error(getErrorMessage(err, '產業資料新增失敗'));
           console.error('新增失敗', err);
         });
     }
@@ -122,7 +123,7 @@ const IndustryCRUD = () => {
           toast.success('產業資料刪除成功');
         })
         .catch((err) => {
-          toast.error('產業資料刪除失敗');
+          toast.error(getErrorMessage(err, '產業資料刪除失敗'));
           console.error('刪除失敗', err);
         });
     }

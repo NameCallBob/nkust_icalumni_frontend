@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Tailwind v3 + DaisyUI v4 — NKUST 校友系統深藍主題
+// Tailwind v3 + DaisyUI v4 — NKUST 校友系統：白底 + 藍色主色
 // Bootstrap 已完全移除 → preflight 開啟，提供完整 CSS base reset（新 UI 設計地基）。
 module.exports = {
   content: ['./src/**/*.{js,jsx,ts,tsx}', './public/index.html'],
@@ -10,16 +10,21 @@ module.exports = {
     extend: {
       fontFamily: {
         // 全站統一使用 Noto Sans TC（含原本用 font-serif 的標題）
-        sans: ['Noto Sans TC', 'Microsoft JhengHei', 'sans-serif'],
-        serif: ['Noto Sans TC', 'Microsoft JhengHei', 'sans-serif'],
+        sans: ['Noto Sans TC', 'Noto Sans CJK TC', 'Source Han Sans TC', 'PingFang TC', 'Microsoft JhengHei', '微軟正黑體', 'sans-serif'],
+        serif: ['Noto Sans TC', 'Noto Sans CJK TC', 'Source Han Sans TC', 'PingFang TC', 'Microsoft JhengHei', '微軟正黑體', 'sans-serif'],
       },
       colors: {
         navy: {
-          900: '#0f172a', // near-black navy
+          900: '#0f172a', // 文字用近黑
           800: '#1e293b',
           700: '#1e40af',
-          600: '#1e3a8a', // 主深藍
+          600: '#1d4ed8', // 主藍
           500: '#3b82f6',
+        },
+        sky: {
+          50: '#f4f8ff', // 全站淡藍底
+          100: '#e6efff',
+          200: '#cfe0ff',
         },
         gold: {
           600: '#a0781c',
@@ -31,6 +36,14 @@ module.exports = {
       },
       backdropBlur: { xs: '2px' },
       keyframes: {
+        floaty: {
+          '0%,100%': { transform: 'translate3d(0,0,0)' },
+          '50%': { transform: 'translate3d(0,-14px,0)' },
+        },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
         modalIn: {
           '0%': { opacity: '0', transform: 'translateY(16px) scale(.96)' },
           '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
@@ -38,6 +51,8 @@ module.exports = {
       },
       animation: {
         modalIn: 'modalIn .3s cubic-bezier(0,0,0.2,1)',
+        floaty: 'floaty 7s ease-in-out infinite',
+        marquee: 'marquee 40s linear infinite',
       },
     },
   },
@@ -47,17 +62,17 @@ module.exports = {
     themes: [
       {
         nkust: {
-          primary: '#1e3a8a', // 深藍 - 學術權威
+          primary: '#1d4ed8', // 亮藍 - 主色（白底為主，藍色作重點）
           'primary-content': '#ffffff',
-          secondary: '#a0781c', // 沉穩金 - 榮譽點綴
+          secondary: '#2563eb', // 輔藍
           'secondary-content': '#ffffff',
           accent: '#0f766e', // 深綠 - 專業穩重
           'accent-content': '#ffffff',
           neutral: '#0f172a', // near-black navy
           'neutral-content': '#ffffff',
           'base-100': '#ffffff',
-          'base-200': '#f8fafc',
-          'base-300': '#e2e8f0',
+          'base-200': '#f4f8ff',
+          'base-300': '#dbe6f7',
           'base-content': '#0f172a',
           info: '#0284c7',
           success: '#059669',

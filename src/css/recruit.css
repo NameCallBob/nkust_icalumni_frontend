@@ -1,7 +1,7 @@
 /* ============================================================
    recruit.css  –  Professional Corporate Style
    Color palette:
-     Navy primary : #1e3a8a
+     Navy primary : #1d4ed8
      CTA blue     : #2563eb
      Text primary : #0f172a
      Text secondary: #475569
@@ -11,7 +11,7 @@
    ============================================================ */
 
 :root {
-  --corp-navy: #1e3a8a;
+  --corp-navy: #1d4ed8;
   --corp-blue: #2563eb;
   --corp-text: #0f172a;
   --corp-muted: #475569;
@@ -49,7 +49,7 @@ body {
 
 /* ── Table header ── */
 .table-header-corporate th {
-  background-color: #1e3a8a;
+  background-color: #1d4ed8;
   color: #ffffff;
   font-weight: 600;
   font-size: 0.875rem;

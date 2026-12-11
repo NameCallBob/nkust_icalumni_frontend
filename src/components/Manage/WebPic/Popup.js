@@ -3,7 +3,8 @@ import Axios from "common/Axios";
 import { toast } from "react-toastify";
 import { FaImage, FaEdit, FaTrash, FaToggleOn, FaToggleOff, FaInfoCircle, FaPlus, FaQuestionCircle, FaEye } from "react-icons/fa";
 import AppModal from "components/common/AppModal";
-import { Button, Spinner, ModalSection } from "components/common/ui";
+import { Button, ModalSection, PageHeader, Toolbar, DataTable, Card, Badge, EmptyState } from "components/common/ui";
+import { getErrorMessage } from "../../../utils/errorMessage";
 
 const PopupAdManager = () => {
   const [ads, setAds] = useState([]);
@@ -33,7 +34,7 @@ const PopupAdManager = () => {
       const response = await Axios().get("picture/popup-ads/");
       setAds(response.data.results);
     } catch (error) {
-      toast.error("無法取得資料，請確認網路連線正常");
+      toast.error(getErrorMessage(error, "無法取得資料，請確認網路連線正常"));
     } finally {
       setLoading(false);
     }
@@ -93,7 +94,7 @@ const PopupAdManager = () => {
       setShowModal(false);
       fetchAds();
     } catch (error) {
-      toast.error("操作失敗，請稍後再試");
+      toast.error(getErrorMessage(error, "操作失敗，請稍後再試"));
     } finally {
       setLoading(false);
     }
@@ -113,7 +114,7 @@ const PopupAdManager = () => {
       setAds(ads.filter((ad) => ad.id !== adToDelete.id));
       toast.success("廣告已成功刪除");
     } catch (error) {
-      toast.error("刪除失敗，請稍後再試");
+      toast.error(getErrorMessage(error, "刪除失敗，請稍後再試"));
     } finally {
       setLoading(false);
       setShowDeleteConfirm(false);
@@ -130,7 +131,7 @@ const PopupAdManager = () => {
       );
       toast.success(isActive ? "廣告已停用" : "廣告已啟用");
     } catch (error) {
-      toast.error("狀態切換失敗，請稍後再試");
+      toast.error(getErrorMessage(error, "狀態切換失敗，請稍後再試"));
     } finally {
       setLoading(false);
     }
@@ -140,149 +141,160 @@ const PopupAdManager = () => {
     setPreviewImage(ad);
   };
 
+  const columns = [
+    {
+      key: "index",
+      header: "#",
+      className: "w-12 text-base-content/50",
+      hideOnMobile: true,
+      render: (ad, index) => index + 1,
+    },
+    {
+      key: "image",
+      header: "廣告預覽",
+      render: (ad) => (
+        <div className="h-20 w-36 overflow-hidden rounded-lg border border-base-300/70 bg-base-200">
+          <img
+            src={ad.image || "https://via.placeholder.com/300x150.png?text=No+Image+Available"}
+            alt="廣告圖片"
+            className="h-full w-full cursor-pointer object-cover transition-transform hover:scale-105"
+            onClick={() => showImagePreview(ad)}
+          />
+        </div>
+      ),
+    },
+    {
+      key: "active",
+      header: "狀態",
+      render: (ad) => (
+        <Badge variant={ad.active ? "success" : "error"}>
+          {ad.active ? "使用中" : "已停用"}
+        </Badge>
+      ),
+    },
+    {
+      key: "created_at",
+      header: "上傳日期",
+      hideOnMobile: true,
+      render: (ad) => (
+        <span className="text-sm text-base-content/70">
+          {ad.created_at ? new Date(ad.created_at).toLocaleDateString("zh-TW") : "未知日期"}
+        </span>
+      ),
+    },
+    {
+      key: "actions",
+      header: "操作",
+      className: "text-right",
+      render: (ad) => (
+        <div className="flex flex-wrap justify-end gap-1.5">
+          <div className="tooltip tooltip-top" data-tip="查看廣告圖片">
+            <Button variant="ghost" size="sm" className="text-info" onClick={() => showImagePreview(ad)}>
+              <FaEye />
+            </Button>
+          </div>
+          <div className="tooltip tooltip-top" data-tip="編輯廣告圖片">
+            <Button variant="ghost" size="sm" className="text-primary" onClick={() => handleShowModal(ad)}>
+              <FaEdit />
+            </Button>
+          </div>
+          <div className="tooltip tooltip-top" data-tip={ad.active ? "停用此廣告" : "啟用此廣告"}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className={ad.active ? "text-warning" : "text-success"}
+              onClick={() => toggleActive(ad.id, ad.active)}
+            >
+              {ad.active ? <FaToggleOff /> : <FaToggleOn />}
+            </Button>
+          </div>
+          <div className="tooltip tooltip-top" data-tip="刪除此廣告">
+            <Button variant="ghost" size="sm" className="text-error" onClick={() => confirmDelete(ad)}>
+              <FaTrash />
+            </Button>
+          </div>
+        </div>
+      ),
+    },
+  ];
+
   return (
-    <div className="container mx-auto py-4 px-4">
-      <h1 className="text-center mb-4 text-2xl font-bold">網站彈出廣告管理</h1>
+    <div className="mx-auto max-w-7xl px-4 py-6">
+      <PageHeader
+        title="網站彈出廣告管理"
+        subtitle="管理訪客進入網站時彈出的廣告海報與啟用狀態"
+        icon={<FaImage className="h-5 w-5" />}
+        actions={
+          <Button variant="primary" onClick={() => handleShowModal()}>
+            <FaPlus className="mr-2" /> 新增廣告
+          </Button>
+        }
+      />
 
       {showHelp && (
-        <div className="alert alert-info flex-col items-start relative">
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm btn-circle absolute top-2 right-2"
-            aria-label="關閉"
-            onClick={() => setShowHelp(false)}
-          >
-            ✕
-          </button>
-          <h4 className="font-bold flex items-center"><FaInfoCircle className="mr-2" />使用說明</h4>
-          <p>這裡可以管理網站的彈出廣告。您可以：</p>
-          <ul className="list-disc ml-6">
+        <Card padding="md" className="mb-5 border-info/30 bg-info/5">
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="flex items-center gap-2 font-semibold text-base-content">
+              <FaInfoCircle className="text-info" /> 使用說明
+            </h2>
+            <button
+              type="button"
+              className="btn btn-ghost btn-xs"
+              onClick={() => setShowHelp(false)}
+              aria-label="關閉"
+            >
+              ✕
+            </button>
+          </div>
+          <p className="mt-2 text-sm text-base-content/70">這裡可以管理網站的彈出廣告。您可以：</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-base-content/70">
             <li>點擊「新增廣告」按鈕來上傳新的廣告圖片</li>
             <li>點擊「查看」按鈕預覽已上傳的廣告圖片</li>
             <li>點擊「編輯」按鈕修改現有廣告的圖片</li>
             <li>點擊「啟用/停用」按鈕控制廣告是否顯示在網站上</li>
             <li>點擊「刪除」按鈕移除不需要的廣告</li>
           </ul>
-          <p>啟用的廣告會在網站訪客瀏覽時彈出顯示，請確保您上傳的圖片符合海報比例以獲得最佳顯示效果。</p>
-        </div>
+          <p className="mt-2 text-sm text-base-content/70">
+            啟用的廣告會在網站訪客瀏覽時彈出顯示，請確保您上傳的圖片符合海報比例以獲得最佳顯示效果。
+          </p>
+        </Card>
       )}
 
-      <div className="flex justify-between items-center my-4">
-        <Button
-          variant="primary"
-          onClick={() => handleShowModal()}
-          className="flex items-center"
-        >
-          <FaPlus className="mr-2" /> 新增廣告
-        </Button>
-
-        <div className="tooltip tooltip-left" data-tip="顯示使用說明">
-          <button
-            type="button"
-            className="btn btn-outline btn-info btn-circle"
-            onClick={() => setShowHelp(true)}
-          >
-            <FaQuestionCircle />
-          </button>
-        </div>
-      </div>
-
-      {loading && !showModal && !showDeleteConfirm ? (
-        <div className="text-center py-5">
-          <Spinner size="lg" />
-          <p className="mt-3">資料載入中，請稍候...</p>
-        </div>
-      ) : ads.length === 0 ? (
-        <div className="alert alert-warning">
-          <div className="text-center py-5 w-full">
-            <FaImage size={48} className="mb-3 mx-auto opacity-60" />
-            <h4 className="text-lg font-semibold">目前沒有彈出廣告</h4>
-            <p>點擊「新增廣告」按鈕來上傳您的第一張廣告圖片。</p>
+      <Toolbar
+        left={
+          <p className="text-sm text-base-content/60">
+            共 <span className="font-semibold text-base-content">{ads.length}</span> 則彈出廣告
+          </p>
+        }
+        right={
+          <div className="tooltip tooltip-left" data-tip="顯示使用說明">
+            <Button variant="outline" size="sm" onClick={() => setShowHelp(true)}>
+              <FaQuestionCircle className="mr-1.5" /> 使用說明
+            </Button>
           </div>
-        </div>
-      ) : (
-        <div className="overflow-x-auto">
-          <table className="table table-zebra w-full">
-            <thead>
-              <tr>
-                <th className="w-[5%]">#</th>
-                <th className="w-[30%]">廣告預覽</th>
-                <th className="w-[15%]">狀態</th>
-                <th className="w-[15%]">上傳日期</th>
-                <th className="w-[35%]">操作</th>
-              </tr>
-            </thead>
-            <tbody>
-              {ads.map((ad, index) => (
-                <tr key={ad.id} className="hover">
-                  <td>{index + 1}</td>
-                  <td>
-                    <div className="w-[200px] max-w-full h-[120px] overflow-hidden">
-                      <img
-                        src={ad.image || "https://via.placeholder.com/300x150.png?text=No+Image+Available"}
-                        alt="廣告圖片"
-                        className="rounded w-full h-full object-cover cursor-pointer"
-                        onClick={() => showImagePreview(ad)}
-                      />
-                    </div>
-                  </td>
-                  <td>
-                    <span className={`badge ${ad.active ? "badge-success" : "badge-error"}`}>
-                      {ad.active ? "使用中" : "已停用"}
-                    </span>
-                  </td>
-                  <td>
-                    {ad.created_at ? new Date(ad.created_at).toLocaleDateString('zh-TW') : '未知日期'}
-                  </td>
-                  <td>
-                    <div className="flex gap-1">
-                      <div className="tooltip tooltip-top" data-tip="查看廣告圖片">
-                        <Button
-                          variant="accent"
-                          size="sm"
-                          onClick={() => showImagePreview(ad)}
-                        >
-                          <FaEye />
-                        </Button>
-                      </div>
+        }
+      />
 
-                      <div className="tooltip tooltip-top" data-tip="編輯廣告圖片">
-                        <Button
-                          variant="primary"
-                          size="sm"
-                          onClick={() => handleShowModal(ad)}
-                        >
-                          <FaEdit />
-                        </Button>
-                      </div>
-
-                      <div className="tooltip tooltip-top" data-tip={ad.active ? "停用此廣告" : "啟用此廣告"}>
-                        <Button
-                          variant={ad.active ? "secondary" : "success"}
-                          size="sm"
-                          onClick={() => toggleActive(ad.id, ad.active)}
-                        >
-                          {ad.active ? <FaToggleOff /> : <FaToggleOn />}
-                        </Button>
-                      </div>
-
-                      <div className="tooltip tooltip-top" data-tip="刪除此廣告">
-                        <Button
-                          variant="error"
-                          size="sm"
-                          onClick={() => confirmDelete(ad)}
-                        >
-                          <FaTrash />
-                        </Button>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <DataTable
+        columns={columns}
+        data={ads}
+        rowKey={(ad) => ad.id}
+        loading={loading && !showModal && !showDeleteConfirm}
+        empty={
+          <Card padding="none">
+            <EmptyState
+              icon={<FaImage className="h-8 w-8" />}
+              title="目前沒有彈出廣告"
+              description="點擊「新增廣告」按鈕來上傳您的第一張廣告圖片。"
+              action={
+                <Button variant="primary" onClick={() => handleShowModal()}>
+                  <FaPlus className="mr-2" /> 新增廣告
+                </Button>
+              }
+            />
+          </Card>
+        }
+      />
 
       {/* 新增/編輯廣告的表單 */}
       <AppModal
@@ -296,7 +308,7 @@ const PopupAdManager = () => {
         footer={
           <div className="w-full flex justify-end gap-2">
             <Button
-              variant="ghost"
+              variant="outline"
               onClick={() => setShowModal(false)}
               disabled={loading}
             >
@@ -315,7 +327,7 @@ const PopupAdManager = () => {
       >
         <form>
           <ModalSection title="上傳廣告圖片" icon={<FaImage />} description="必填">
-            <div className="border rounded p-3 text-center bg-base-200">
+            <div className="border border-base-300 rounded p-3 text-center bg-base-200">
               {(formData.image) ? (
                 <div className="relative">
                   <img
@@ -335,8 +347,8 @@ const PopupAdManager = () => {
                 </div>
               ) : (
                 <div className="py-4">
-                  <FaImage size={36} className="mb-2 mx-auto opacity-60" />
-                  <p className="opacity-60">點擊下方按鈕選擇圖片</p>
+                  <FaImage size={36} className="mb-2 text-base-content/60 mx-auto" />
+                  <p className="text-base-content/60">點擊下方按鈕選擇圖片</p>
                 </div>
               )}
 
@@ -356,7 +368,7 @@ const PopupAdManager = () => {
                   <FaImage className="mr-2" /> 選擇圖片檔案
                 </Button>
               </div>
-              <p className="text-sm opacity-60 mt-2">
+              <p className="text-sm text-base-content/60 mt-2">
                 建議使用<strong>海報比例</strong>的圖片，檔案大小不超過 2MB。
                 <br />
                 支援的檔案格式：JPG、PNG、GIF
@@ -380,7 +392,7 @@ const PopupAdManager = () => {
               />
               <label htmlFor="active-switch" className="cursor-pointer">立即啟用此廣告</label>
             </div>
-            <p className="text-sm opacity-60 ml-12">
+            <p className="text-sm text-base-content/60 ml-12">
               啟用後，此廣告將會在訪客瀏覽網站時彈出顯示。您可以隨時更改此設定。
             </p>
           </ModalSection>
@@ -396,7 +408,7 @@ const PopupAdManager = () => {
         icon={<FaTrash size={18} />}
         footer={
           <div className="w-full flex justify-end gap-2">
-            <Button variant="ghost" onClick={() => setShowDeleteConfirm(false)}>
+            <Button variant="outline" onClick={() => setShowDeleteConfirm(false)}>
               取消
             </Button>
             <Button
@@ -434,11 +446,12 @@ const PopupAdManager = () => {
         show={!!previewImage}
         onHide={() => setPreviewImage(null)}
         size="lg"
+        variant="showcase"
         title="廣告圖片預覽"
         icon={<FaEye size={18} />}
         footer={
           <div className="w-full flex justify-end gap-2">
-            <Button variant="ghost" onClick={() => setPreviewImage(null)}>
+            <Button variant="secondary" onClick={() => setPreviewImage(null)}>
               關閉
             </Button>
             {previewImage && (

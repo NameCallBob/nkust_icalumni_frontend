@@ -8,7 +8,7 @@
 
 /* 頭部區塊 */
 .header-section {
-  background: #1e3a8a;
+  background: #1d4ed8;
   padding: 3.5rem 2rem 3rem;
   margin-bottom: 2rem;
   text-align: center;
@@ -27,7 +27,7 @@
 .header-divider {
   height: 3px;
   width: 60px;
-  background: #a0781c;
+  background: #2563eb;
   margin: 1.25rem auto 0;
   border-radius: 2px;
 }
@@ -74,13 +74,13 @@
 }
 
 .parent-tabs .nav-link.active {
-  color: #1e3a8a;
+  color: #1d4ed8;
   background-color: transparent;
   border-bottom-color: #2563eb;
 }
 
 .parent-tabs .nav-link:hover:not(.active) {
-  color: #1e3a8a;
+  color: #1d4ed8;
   background-color: #f8fafc;
   border-bottom-color: #e2e8f0;
 }
@@ -107,15 +107,15 @@
 }
 
 .child-tabs .nav-link.active {
-  background-color: #1e3a8a;
+  background-color: #1d4ed8;
   color: white;
-  border-color: #1e3a8a;
+  border-color: #1d4ed8;
 }
 
 .child-tabs .nav-link:hover:not(.active) {
   background-color: #eff6ff;
   border-color: #bfdbfe;
-  color: #1e3a8a;
+  color: #1d4ed8;
 }
 
 /* 系友卡片 */
@@ -237,7 +237,7 @@
 .pagination .page-link:hover {
   background: #eff6ff;
   border-color: #bfdbfe;
-  color: #1e3a8a;
+  color: #1d4ed8;
 }
 
 .pagination .page-item.active .page-link {

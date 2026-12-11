@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import Axios from 'common/Axios';
+import { saveSession, clearSession, purgeLegacyToken } from 'common/auth';
+import { getErrorMessage } from 'utils/errorMessage';
 import { useNavigate } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { GraduationCap, Mail, Lock, Eye, EyeOff, UserCircle2, ShieldAlert, ArrowLeft } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import SEO from 'SEO';
 
 const BLOCK_TIME_SECONDS = 300; // 封鎖持續時間：5分鐘
@@ -44,23 +46,20 @@ const Login = () => {
       }
     }
 
-    // 檢查是否已登入
-    if (window.localStorage.getItem('jwt') != "None"){
-      Axios().post("api/token/verify/",{
-        "token":window.localStorage.getItem('jwt')
-      })
+    // 檢查是否已登入：憑證在 HttpOnly cookie，前端看不到，改問後端 whoami
+    purgeLegacyToken();
+    Axios().get("basic/whoami")
       .then((res) => {
+        saveSession({ isSuper: res.data.is_super, csrf: res.data.csrf });
         toast.success('已登入，自動跳轉');
         setTimeout(() => {
           navigator('/alumni/manage/');
         }, 600);
       })
-      .catch((err) => {
-        // console.log(err);
-        // 清除失效的 token
-        window.localStorage.removeItem('jwt');
+      .catch(() => {
+        // 未登入或 cookie 已過期：留在登入頁
+        clearSession();
       });
-    }
   }, []);
 
   useEffect(() => {
@@ -109,15 +108,8 @@ const Login = () => {
         
         localStorage.removeItem('loginAttempts');
         localStorage.removeItem('lastAttemptTime');
-        window.localStorage.setItem('jwt', res.data.token);
-        window.localStorage.setItem('super', res.data.is_super);
-
-        const issuedAt = Math.floor(Date.now() / 1000);
-        const validityDuration = 14400;
-        const expiry = issuedAt + validityDuration;
-
-        localStorage.setItem('issuedAt', issuedAt);
-        localStorage.setItem('expiry', expiry);
+        // token 由後端以 HttpOnly cookie 交付，這裡只保存 UI 狀態與 CSRF token
+        saveSession({ isSuper: res.data.is_super, csrf: res.data.csrf });
 
         // 使用優雅的成功訊息
         toast.success('歡迎回到系友平台，尊榮系友！', {
@@ -153,7 +145,7 @@ const Login = () => {
         if (err.response && err.response.status === 403) {
           toast.warn("此帳號未啟用或您未繳費");
         } else {
-          toast.error('帳號密碼不匹配，請再試一次。');
+          toast.error(getErrorMessage(err, '帳號密碼不匹配，請再試一次。'));
         }
 
         // 更新登入嘗試次數與封鎖時間（前端額外的本地保護）
@@ -179,21 +171,18 @@ const Login = () => {
 
       {/* 全頁分割版面：左側品牌、右側表單；手機自動堆疊 */}
       <div className="min-h-screen w-full flex flex-col lg:flex-row bg-base-100">
-        {/* 左側品牌面板（深藍漸層 + 金色細節） */}
-        <div className="relative lg:w-5/12 overflow-hidden bg-gradient-to-br from-[#1e3a8a] via-[#1e2f6e] to-[#0f172a] text-white px-8 py-12 lg:px-12 lg:py-0 flex flex-col justify-center">
-          {/* 裝飾光暈 */}
-          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-400/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-amber-300/10 blur-3xl" />
+        {/* 左側品牌面板（白底 + 淡藍光暈 + 藍色重點） */}
+        <div className="hero-light relative lg:w-5/12 overflow-hidden border-b lg:border-b-0 lg:border-r border-base-300/70 px-8 py-12 lg:px-12 lg:py-0 flex flex-col justify-center">
+          <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl animate-floaty" aria-hidden="true" />
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-sky-200/70 blur-3xl animate-floaty [animation-delay:-3s]" aria-hidden="true" />
           <div className="relative max-w-md mx-auto lg:mx-0">
-            <div className="inline-flex items-center justify-center h-14 w-14 rounded-2xl bg-white/10 ring-1 ring-white/20 backdrop-blur mb-6">
-              <GraduationCap className="h-7 w-7 text-amber-300" />
-            </div>
-            <p className="tracking-[0.3em] text-xs text-white/60 mb-3">NKUST&nbsp;ICALUMNI</p>
-            <h1 className="font-serif text-3xl lg:text-4xl font-bold leading-tight">
+            <p className="text-sm font-medium text-primary mb-3">NKUST 智慧商務系系友會</p>
+            <h1 className="font-serif text-3xl lg:text-4xl font-bold leading-tight text-base-content">
               國立高雄科技大學<br />智慧商務系系友會
             </h1>
-            <div className="mt-5 h-px w-20 bg-gradient-to-r from-amber-300 to-transparent" />
-            <p className="mt-5 text-white/70 leading-relaxed max-w-sm">
+            <div className="mt-5 h-1 w-16 rounded-full bg-primary" />
+            <p className="mt-5 text-base-content/70 leading-relaxed max-w-sm">
               連結系友、共享商務資源，登入以管理您的個人資料、發布消息與職缺。
             </p>
           </div>
@@ -215,7 +204,6 @@ const Login = () => {
 
             {blockTimeLeft > 0 && (
               <div className="alert alert-warning mb-4">
-                <ShieldAlert className="h-5 w-5 shrink-0" />
                 <div className="text-sm">
                   <strong>基於安全考量，登入暫時受限。</strong>
                   <div className="mt-1">
@@ -237,7 +225,6 @@ const Login = () => {
                       <span className="label-text font-medium">電子郵件 <span className="text-error">*</span></span>
                     </label>
                     <label className="input input-bordered flex items-center gap-2 focus-within:border-primary">
-                      <Mail className="h-4 w-4 text-base-content/40" />
                       <input
                         id="formBasicEmail"
                         type="email"
@@ -269,11 +256,10 @@ const Login = () => {
                     onClick={handleBackToEmail}
                     className="w-full flex items-center gap-3 rounded-xl border border-base-300 bg-base-200/50 px-4 py-3 text-left hover:border-primary transition-colors"
                   >
-                    <UserCircle2 className="h-9 w-9 text-primary/70 shrink-0" />
                     <div className="min-w-0">
                       <div className="truncate font-medium text-base-content">{email}</div>
                       <div className="flex items-center gap-1 text-xs text-primary">
-                        <ArrowLeft className="h-3 w-3" /> 更換帳號
+                        更換帳號
                       </div>
                     </div>
                   </button>
@@ -283,7 +269,6 @@ const Login = () => {
                       <span className="label-text font-medium">密碼 <span className="text-error">*</span></span>
                     </label>
                     <label className="input input-bordered flex items-center gap-2 focus-within:border-primary">
-                      <Lock className="h-4 w-4 text-base-content/40" />
                       <input
                         id="formBasicPassword"
                         type={passwordVisible ? 'text' : 'password'}

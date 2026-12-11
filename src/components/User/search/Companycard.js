@@ -53,7 +53,7 @@ const CompanyCard = ({ company, onClick }) => {
               right: '10px',
               padding: '3px 8px',
               background: '#eff6ff',
-              color: '#1e3a8a',
+              color: '#1d4ed8',
               border: '1px solid #bfdbfe',
               borderRadius: '4px',
               fontSize: '0.75rem',
@@ -79,7 +79,7 @@ const CompanyCard = ({ company, onClick }) => {
             gap: '6px',
           }}
         >
-          <BsBuilding style={{ color: '#1e3a8a', flexShrink: 0 }} />
+          <BsBuilding style={{ color: '#1d4ed8', flexShrink: 0 }} />
           {company.name}
         </h5>
 

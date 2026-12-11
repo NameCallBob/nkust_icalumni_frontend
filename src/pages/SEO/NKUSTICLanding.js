@@ -24,6 +24,8 @@ import {
   BsDiagram3
 } from 'react-icons/bs';
 import { Section, Card } from 'components/common/ui';
+import PageHero from 'components/common/PageHero';
+import Reveal, { Stagger, StaggerItem } from 'components/common/Reveal';
 
 const NKUSTICLanding = () => {
   return (
@@ -76,69 +78,53 @@ const NKUSTICLanding = () => {
 
       <div className="w-full bg-base-100">
         {/* Hero Section with NKUST Branding */}
-        <section className="relative overflow-hidden bg-[#0f172a]">
-          {/* 背景裝飾 */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#0f172a] via-[#1e3a8a] to-[#0f172a]" />
-          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#1e3a8a]/40 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-[#a0781c]/20 blur-3xl" />
-
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-20 sm:py-28 lg:py-32">
-            <div className="max-w-3xl text-white">
-              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs sm:text-sm font-medium tracking-wide text-white/90 backdrop-blur">
-                National Kaohsiung University of Science and Technology
-              </span>
-              <h1 className="mt-6 font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-                NKUST智慧商務系
-                <span className="mt-3 block text-[#d4a83c]">引領數位商務革命</span>
-              </h1>
-              <p className="mt-6 text-base sm:text-lg leading-relaxed text-white/80 max-w-2xl">
-                國立高雄科技大學智慧商務系（NKUST智慧商務系）是台灣南部培育智慧商務人才的領航者。
-                我們結合扎實的商業理論與前瞻的科技應用，培養具備國際競爭力的數位商務專業人才，
-                為學生在全球化的數位經濟中創造無限可能。
-              </p>
-              <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
-                <Link
-                  to="/IC/joinUs"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#a0781c] px-6 py-3 font-semibold text-white shadow-lg shadow-[#a0781c]/30 transition hover:bg-[#b88a26] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a83c]"
-                >
-                  <BsStarFill aria-hidden="true" />
-                  加入NKUST智慧商務系友會
-                </Link>
-                <Link
-                  to="/IC/intro"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-                >
-                  <BsArrowRightCircle aria-hidden="true" />
-                  探索NKUST智慧商務系
-                </Link>
-              </div>
-              <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-white/75">
-                <div className="flex items-center gap-2">
-                  <BsAward className="text-[#d4a83c]" aria-hidden="true" />
-                  <span>教育部認證優質科系</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <BsGlobe className="text-[#d4a83c]" aria-hidden="true" />
-                  <span>國際產學合作</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <BsPeople className="text-[#d4a83c]" aria-hidden="true" />
-                  <span>500+ 活躍系友</span>
-                </div>
-              </div>
+        <PageHero
+          align="left"
+          size="lg"
+          eyebrow="National Kaohsiung University of Science and Technology"
+          title={<>NKUST智慧商務系<span className="mt-3 block text-gradient-blue">引領數位商務革命</span></>}
+          subtitle="國立高雄科技大學智慧商務系（NKUST智慧商務系）是台灣南部培育智慧商務人才的領航者。我們結合扎實的商業理論與前瞻的科技應用，培養具備國際競爭力的數位商務專業人才，為學生在全球化的數位經濟中創造無限可能。"
+        >
+          <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+            <Link
+              to="/IC/joinUs"
+              className="btn-shine inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-white shadow-lg shadow-primary/20 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              <BsStarFill aria-hidden="true" />
+              加入NKUST智慧商務系友會
+            </Link>
+            <Link
+              to="/IC/intro"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary/40 bg-white px-6 py-3 font-semibold text-primary transition hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              <BsArrowRightCircle aria-hidden="true" />
+              探索NKUST智慧商務系
+            </Link>
+          </div>
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-base-content/70">
+            <div className="flex items-center gap-2">
+              <BsAward className="text-primary" aria-hidden="true" />
+              <span>教育部認證優質科系</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <BsGlobe className="text-primary" aria-hidden="true" />
+              <span>國際產學合作</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <BsPeople className="text-primary" aria-hidden="true" />
+              <span>500+ 活躍系友</span>
             </div>
           </div>
-        </section>
+        </PageHero>
 
         {/* NKUST智慧商務系介紹 Section */}
         <Section width="wide">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
             <div>
-              <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">About</p>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-base-content">
                 關於NKUST智慧商務系
               </h2>
-              <div className="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-secondary to-primary" />
+              <div className="mt-3 h-1 w-16 rounded-full bg-primary" />
               <p className="mt-6 text-base sm:text-lg text-base-content/70 leading-relaxed">
                 國立高雄科技大學智慧商務系（NKUST智慧商務系）成立於數位轉型的關鍵時刻，
                 致力於培育具備創新思維與實務能力的智慧商務專業人才。
@@ -277,7 +263,7 @@ const NKUSTICLanding = () => {
               { value: '25%', title: '創業比例', desc: 'NKUST智慧商務系系友自主創業比例' },
             ].map((s) => (
               <div key={s.title} className="text-center">
-                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-primary to-[#0f172a] shadow-lg shadow-primary/20">
+                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-primary to-secondary shadow-lg shadow-primary/20">
                   <span className="font-serif text-2xl font-bold text-white">{s.value}</span>
                 </div>
                 <h3 className="mt-4 font-semibold text-base-content">{s.title}</h3>
@@ -316,56 +302,55 @@ const NKUSTICLanding = () => {
         </Section>
 
         {/* NKUST智慧商務系友會 Section */}
-        <section className="relative overflow-hidden bg-[#0f172a] text-white">
-          <div className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#1e3a8a]/40 blur-3xl" />
-          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
+        <section className="bg-base-200">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-2">
-                <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-[#d4a83c] uppercase">Alumni Network</p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold">NKUST智慧商務系友會</h2>
-                <div className="mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-[#a0781c] to-[#1e3a8a]" />
-                <p className="mt-6 text-base sm:text-lg text-white/80 leading-relaxed">
+                <p className="mb-2 text-sm font-medium text-primary">系友網絡</p>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-base-content">NKUST智慧商務系友會</h2>
+                <div className="mt-3 h-1 w-16 rounded-full bg-primary" />
+                <p className="mt-6 text-base sm:text-lg text-base-content/70 leading-relaxed">
                   國立高雄科技大學智慧商務系系友會是連結所有NKUST智慧商務系學生與系友的重要平台。
                   我們致力於促進系友間的交流合作，提供職涯發展資源，並支持母系的持續發展。
                 </p>
-                <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <Stagger className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {[
                     { Icon: BsPeopleFill, title: '強大系友網絡', desc: 'NKUST智慧商務系友遍布各行各業，提供豐富的人脈資源' },
                     { Icon: BsBriefcaseFill, title: '職涯發展支援', desc: '提供就業機會、職涯諮詢與專業成長資源' },
                     { Icon: BsLightbulbFill, title: '創業資源媒合', desc: '協助NKUST智慧商務系友創業，提供資金與技術支援' },
                     { Icon: BsCalendarEventFill, title: '定期交流活動', desc: '舉辦產業講座、聚會活動促進系友交流' },
                   ].map(({ Icon, title, desc }) => (
-                    <div key={title} className="flex items-start gap-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#d4a83c]">
+                    <StaggerItem key={title} className="card-lift flex items-start gap-4 rounded-xl border border-base-300/70 bg-white p-4">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                         <Icon className="text-lg" aria-hidden="true" />
                       </div>
                       <div>
-                        <h3 className="font-semibold">{title}</h3>
-                        <p className="mt-1 text-sm text-white/70 leading-relaxed">{desc}</p>
+                        <h3 className="font-semibold text-base-content">{title}</h3>
+                        <p className="mt-1 text-sm text-base-content/70 leading-relaxed">{desc}</p>
                       </div>
-                    </div>
+                    </StaggerItem>
                   ))}
-                </div>
+                </Stagger>
               </div>
 
-              <div className="rounded-2xl border border-white/15 bg-white/5 p-8 text-center backdrop-blur">
-                <h3 className="font-serif text-2xl font-bold text-[#d4a83c]">立即加入我們</h3>
-                <p className="mt-3 text-white/80">
+              <Reveal className="rounded-2xl bg-primary p-8 text-center text-white shadow-xl">
+                <h3 className="font-serif text-2xl font-bold">立即加入我們</h3>
+                <p className="mt-3 text-white/90">
                   成為NKUST智慧商務系友會的一員，與優秀系友共同成長！
                 </p>
                 <Link
                   to="/IC/joinUs"
-                  className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-[#a0781c] px-6 py-3 font-semibold text-white shadow-lg shadow-[#a0781c]/30 transition hover:bg-[#b88a26] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4a83c]"
+                  className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-white px-6 py-3 font-semibold text-primary shadow-lg transition hover:bg-base-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
                 >
                   加入系友會
                 </Link>
                 <Link
                   to="/IC/contactUs"
-                  className="mt-3 inline-flex w-full items-center justify-center rounded-xl border border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                  className="mt-3 inline-flex w-full items-center justify-center rounded-xl border border-white/60 px-6 py-3 font-semibold text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   聯繫我們
                 </Link>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>

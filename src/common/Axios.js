@@ -1,21 +1,45 @@
 import axios from "axios";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { getErrorMessage } from "../utils/errorMessage";
 
+import { getCsrf, updateCsrf, clearSession, isSafeMethod } from "./auth";
+
+/**
+ * 憑證由後端 HttpOnly cookie 交付，瀏覽器透過 withCredentials 自動帶上，
+ * 前端不再讀寫 token、也不送 Authorization header。
+ * 寫入類請求（POST/PUT/PATCH/DELETE）需帶 X-CSRFToken。
+ */
 function Axios() {
-  const token = window.localStorage.getItem("jwt");
-
-  // If no token is found, we use 'None' (can adjust based on API behavior)
-  const jwt = token ? `Bearer ${token}` : "None";
-
   const res = axios.create({
     baseURL: process.env.REACT_APP_BASE_URL,
     timeout: 10000, // Timeout set to 10 seconds
+    withCredentials: true,
     headers: {
-      Authorization: jwt,
       "Content-Type": "application/json",
       Accept: "*/*",
     },
+  });
+
+  // 寫入請求附上 CSRF token；開新分頁時 sessionStorage 是空的，先向 whoami 補一份。
+  res.interceptors.request.use(async (config) => {
+    if (isSafeMethod(config.method)) return config;
+    let csrf = getCsrf();
+    if (!csrf) {
+      try {
+        const r = await axios.get("basic/whoami", {
+          baseURL: process.env.REACT_APP_BASE_URL,
+          withCredentials: true,
+          timeout: 10000,
+        });
+        csrf = r.data && r.data.csrf;
+        updateCsrf(csrf);
+      } catch (e) {
+        /* 未登入或網路問題：照常送出，由後端回應決定 */
+      }
+    }
+    if (csrf) config.headers["X-CSRFToken"] = csrf;
+    return config;
   });
 
   // Interceptor for handling token expiration and other status codes
@@ -30,6 +54,11 @@ function Axios() {
       return response; // If the response is successful, just return it
     },
     function (err) {
+      try {
+        err.userMessage = getErrorMessage(err);
+      } catch (e) {
+        // 忽略
+      }
       if (axios.isCancel(err)) {
         // Handle cancellation explicitly if needed
         toast.warning("請求已被取消，別擔心，這不會影響您的操作。");
@@ -44,11 +73,14 @@ function Axios() {
           // case 400:
           //   toast.warning("您提交的資料格式可能有誤，請重新檢查後再試。我們很樂意協助您！");
           //   break;
-          // case 401:
-          //   toast.info("您的登入狀態已過期，請重新登入以繼續使用服務。");
-          //   window.localStorage.removeItem("jwt"); // Clear the invalid token
-          //   window.location.href = "/login"; // Redirect to login page
-          //   break;
+          case 401:
+            // 僅管理端頁面才強制回登入頁；公開頁面遇到過期 cookie 不應被踢走。
+            if (window.location.pathname.startsWith("/alumni/manage")) {
+              clearSession();
+              toast.info("您的登入狀態已過期，請重新登入以繼續使用服務。");
+              window.location.href = "/login";
+            }
+            break;
           case 403:
             toast.warning("此功能需要特定權限，我們將帶您回到首頁。如有疑問，請聯繫客服。");
             window.location.href = "/"; // Redirect to the homepage
@@ -95,7 +127,7 @@ function Axios() {
         toast.error("無法連接到伺服器，可能是網路波動造成的。請確認您的網路連線後再試一次，我們隨時都在這裡等您！");
       } else {
         // Handle other unexpected errors
-        toast.error(`發生了一點小插曲: ${err.message}。別擔心，休息一下再試試看吧！`);
+        toast.error(`發生了一點小插曲：${err.userMessage}。別擔心，休息一下再試試看吧！`);
       }
 
       return Promise.reject(err); // Always return a rejected promise to handle the error in the calling code

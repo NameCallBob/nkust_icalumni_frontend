@@ -1,4 +1,5 @@
 import React from 'react';
+import Reveal from '../Reveal';
 
 /**
  * Section — 前台內容區塊：置中容器 + 區塊標題（深藍標題 + 金色短線）。
@@ -13,18 +14,13 @@ const WIDTH = {
 
 export function SectionTitle({ title, subtitle, eyebrow, center = false }) {
   return (
-    <div className={`mb-8 ${center ? 'text-center' : ''}`}>
-      {eyebrow && (
-        <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">
-          {eyebrow}
-        </p>
-      )}
-      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-base-content inline-block">
+    <Reveal className={`mb-8 ${center ? 'text-center' : ''}`}>
+      <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-base-content">
         {title}
       </h2>
-      <div className={`mt-3 h-1 w-16 rounded-full bg-gradient-to-r from-secondary to-primary ${center ? 'mx-auto' : ''}`} />
-      {subtitle && <p className="mt-4 text-base-content/60 max-w-2xl mx-auto">{subtitle}</p>}
-    </div>
+      <div className={`mt-3 h-1 w-12 rounded-full bg-primary ${center ? 'mx-auto' : ''}`} />
+      {subtitle && <p className={`mt-4 text-base-content/60 max-w-2xl ${center ? 'mx-auto' : ''}`}>{subtitle}</p>}
+    </Reveal>
   );
 }
 

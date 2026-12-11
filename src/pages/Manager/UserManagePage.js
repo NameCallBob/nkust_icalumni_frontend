@@ -4,7 +4,8 @@ import UserTable from 'components/Manage/UserManage/UserTable';
 import NewUserModal from 'components/Manage/UserManage/NewUserModal';
 import ChangePasswordModal from 'components/Manage/UserManage/PasswordUpdateModal';
 import Axios from 'common/Axios';
-import LoadingSpinner from 'components/LoadingSpinner';
+import { getErrorMessage } from 'utils/errorMessage';
+import { SkeletonTable } from 'components/common/skeleton';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import AccountManageModal from 'components/Manage/UserManage/AccountModal';
@@ -59,59 +60,7 @@ function UserManagement() {
   };
 
   const handleAxiosError = (error) => {
-    if (error.response) {
-      const { status, data } = error.response;
-      let errorDetails = "";
-
-      // 計算錯誤訊息數量
-      const countErrors = (obj) =>
-        Object.values(obj).reduce((sum, val) => {
-          if (Array.isArray(val)) return sum + val.length; // 如果是陣列，累加長度
-          if (typeof val === "object" && val !== null) return sum + countErrors(val); // 如果是物件，遞迴計算
-          if (typeof val === "string") return sum + 1; // 如果是字串，計算為 1 條錯誤
-          return sum;
-        }, 0);
-
-      // 提取錯誤訊息（新增對字串型別的支援）
-      const extractErrors = (obj) =>
-        Object.entries(obj)
-          .flatMap(([key, val]) => {
-            if (Array.isArray(val)) return val.map((message) => `${key}: ${message}`);
-            if (typeof val === "object" && val !== null) return extractErrors(val);
-            if (typeof val === "string") return `${key}: ${val}`;
-            return [];
-          })
-          .join("\n");
-
-      // 計算錯誤訊息數量
-      const errorCount = data && typeof data === "object" ? countErrors(data) : 0;
-
-      // 提取少量錯誤詳細資訊
-      if (errorCount > 0 && errorCount <= 3) {
-        errorDetails = extractErrors(data);
-      }
-
-      // 根據 HTTP 狀態碼處理
-      switch (status) {
-        case 400:
-          toast.error(
-            errorDetails || "請求錯誤，請檢查輸入的資料"
-          );
-          break;
-        case 401:
-          toast.error("未授權，請重新登入");
-          break;
-        case 403:
-          toast.error("無權限執行此操作");
-          break;
-        default:
-          toast.error(
-            errorDetails || "發生未知錯誤，請稍後再試"
-          );
-      }
-    } else {
-      toast.error("伺服器無回應，請稍後再試");
-    }
+    toast.error(getErrorMessage(error, "發生未知錯誤，請稍後再試"));
   };
 
 
@@ -282,17 +231,15 @@ function UserManagement() {
           <Card padding={rwd.isMobile ? 'sm' : 'md'}>
             {/* 載入中不可卸載 UserTable，否則其內部的 currentPage 會被重置回第 1 頁 */}
             {loading && users.length === 0 && (
-              <div className="flex min-h-[240px] items-center justify-center">
-                <LoadingSpinner></LoadingSpinner>
-              </div>
+              <SkeletonTable rows={8} cols={5} />
             )}
             <div
               className={`relative w-full min-w-0 ${loading && users.length === 0 ? 'hidden' : ''}`}
               aria-busy={loading}
             >
               {loading && users.length > 0 && (
-                <div className="absolute inset-0 z-10 flex items-start justify-center bg-base-100/60 pt-16">
-                  <LoadingSpinner></LoadingSpinner>
+                <div className="absolute inset-0 z-10 bg-base-100/60 p-2">
+                  <SkeletonTable rows={8} cols={5} />
                 </div>
               )}
               <UserTable

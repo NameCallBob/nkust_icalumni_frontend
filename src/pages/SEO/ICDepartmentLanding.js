@@ -22,6 +22,8 @@ import {
   BsPersonBadgeFill,
 } from 'react-icons/bs';
 import { Section, Card, StatCard, Badge } from 'components/common/ui';
+import PageHero from 'components/common/PageHero';
+import { Stagger, StaggerItem } from 'components/common/Reveal';
 
 const ICDepartmentLanding = () => {
   return (
@@ -67,47 +69,32 @@ const ICDepartmentLanding = () => {
         <link rel="canonical" href="https://nkusticalumni.org/ic-department" />
       </Helmet>
 
-      <div className="w-full bg-base-200/40">
+      <div className="w-full bg-white">
         {/* Hero Section */}
-        <section
-          className="relative overflow-hidden text-white"
-          style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)' }}
+        <PageHero
+          align="left"
+          size="lg"
+          eyebrow="NKUST 智慧商務系系友會"
+          title="智商系 — 開創智慧商務新紀元"
+          subtitle="高科大智商系（智慧商務系）是南台灣培育數位商務領袖的重要基地。我們致力於培養具備創新思維、科技應用與商業洞察力的新世代人才，讓智商系學生在瞬息萬變的數位經濟中脫穎而出。"
         >
-          {/* 裝飾光暈 */}
-          <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-primary/30 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-secondary/20 blur-3xl" />
-          <div className="relative mx-auto max-w-6xl px-4 sm:px-6 py-20 sm:py-28">
-            <div className="max-w-3xl">
-              <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold tracking-[0.2em] text-secondary uppercase backdrop-blur">
-                NKUST 智慧商務系系友會
-              </p>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                智商系 — 開創智慧商務新紀元
-              </h1>
-              <p className="text-base sm:text-lg leading-relaxed text-white/80 mb-8">
-                高科大智商系（智慧商務系）是南台灣培育數位商務領袖的重要基地。
-                我們致力於培養具備創新思維、科技應用與商業洞察力的新世代人才，
-                讓智商系學生在瞬息萬變的數位經濟中脫穎而出。
-              </p>
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3">
-                <Link
-                  to="/IC/joinUs"
-                  className="btn btn-lg bg-secondary border-secondary text-white hover:brightness-110 rounded-xl shadow-lg"
-                >
-                  <BsPersonPlus className="mr-2 text-lg" />
-                  加入智商系友會
-                </Link>
-                <Link
-                  to="/IC/intro"
-                  className="btn btn-lg btn-outline text-white border-white/40 hover:bg-white/10 hover:border-white rounded-xl"
-                >
-                  <BsInfoCircle className="mr-2 text-lg" />
-                  認識智商系
-                </Link>
-              </div>
-            </div>
+          <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+            <Link
+              to="/IC/joinUs"
+              className="btn btn-lg btn-primary rounded-xl border-0 text-white shadow-lg shadow-primary/20"
+            >
+              <BsPersonPlus className="mr-2 text-lg" />
+              加入智商系友會
+            </Link>
+            <Link
+              to="/IC/intro"
+              className="btn btn-lg btn-outline btn-primary rounded-xl"
+            >
+              <BsInfoCircle className="mr-2 text-lg" />
+              認識智商系
+            </Link>
           </div>
-        </section>
+        </PageHero>
 
         {/* 智商系簡介 Section */}
         <Section
@@ -150,27 +137,24 @@ const ICDepartmentLanding = () => {
               </div>
             </div>
 
-            <div
-              className="relative overflow-hidden rounded-2xl p-7 sm:p-9 text-white shadow-xl"
-              style={{ background: 'linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%)' }}
-            >
-              <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-secondary/20 blur-2xl" />
+            <div className="relative overflow-hidden rounded-2xl bg-primary p-7 sm:p-9 text-white shadow-xl">
+              <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
               <h3 className="relative font-serif text-2xl font-bold mb-6">智商系核心價值</h3>
               <ul className="relative space-y-4">
                 <li className="flex gap-3">
-                  <BsCheckCircleFill className="mt-1 shrink-0 text-secondary" />
+                  <BsCheckCircleFill className="mt-1 shrink-0 text-white" />
                   <span><strong>創新思維：</strong>培養智商系學生具備創新創業精神</span>
                 </li>
                 <li className="flex gap-3">
-                  <BsCheckCircleFill className="mt-1 shrink-0 text-secondary" />
+                  <BsCheckCircleFill className="mt-1 shrink-0 text-white" />
                   <span><strong>科技整合：</strong>結合最新科技與商業應用</span>
                 </li>
                 <li className="flex gap-3">
-                  <BsCheckCircleFill className="mt-1 shrink-0 text-secondary" />
+                  <BsCheckCircleFill className="mt-1 shrink-0 text-white" />
                   <span><strong>實務導向：</strong>強調理論與實作並重的學習模式</span>
                 </li>
                 <li className="flex gap-3">
-                  <BsCheckCircleFill className="mt-1 shrink-0 text-secondary" />
+                  <BsCheckCircleFill className="mt-1 shrink-0 text-white" />
                   <span><strong>國際視野：</strong>拓展智商系學生全球競爭力</span>
                 </li>
               </ul>
@@ -274,37 +258,34 @@ const ICDepartmentLanding = () => {
         </Section>
 
         {/* 智商系學習資源 Section */}
-        <section
-          className="px-4 sm:px-6 py-14 sm:py-20 text-white"
-          style={{ background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)' }}
-        >
+        <section className="bg-base-200 px-4 sm:px-6 py-14 sm:py-20">
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
               <div>
-                <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-secondary uppercase">Resources</p>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-3">智商系學習資源</h2>
-                <div className="mb-6 h-1 w-16 rounded-full bg-gradient-to-r from-secondary to-primary" />
-                <p className="text-base sm:text-lg text-white/80 leading-relaxed mb-8">
+                <p className="mb-2 text-sm font-medium text-primary">學習資源</p>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-3 text-base-content">智商系學習資源</h2>
+                <div className="mb-6 h-1 w-16 rounded-full bg-primary" />
+                <p className="text-base sm:text-lg text-base-content/70 leading-relaxed mb-8">
                   高科大智商系提供豐富的學習資源與設施，讓學生在優質的環境中學習成長。
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Stagger className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {[
                     { icon: <BsLaptop className="text-xl" />, title: '智慧商務實驗室', desc: '最新設備與軟體' },
                     { icon: <BsBuilding className="text-xl" />, title: '產學合作中心', desc: '企業實習機會' },
                     { icon: <BsBook className="text-xl" />, title: '專業圖書館', desc: '豐富的學術資源' },
                     { icon: <BsPeople className="text-xl" />, title: '師生交流空間', desc: '促進學習互動' },
                   ].map((r) => (
-                    <div key={r.title} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-secondary/20 text-secondary">
+                    <StaggerItem key={r.title} className="card-lift flex items-center gap-3 rounded-xl border border-base-300/70 bg-white p-4">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                         {r.icon}
                       </span>
                       <div className="min-w-0">
-                        <h5 className="font-semibold leading-tight">{r.title}</h5>
-                        <small className="text-white/70">{r.desc}</small>
+                        <h5 className="font-semibold leading-tight text-base-content">{r.title}</h5>
+                        <small className="text-base-content/70">{r.desc}</small>
                       </div>
-                    </div>
+                    </StaggerItem>
                   ))}
-                </div>
+                </Stagger>
               </div>
 
               <Card padding="lg" className="text-base-content">
@@ -406,7 +387,7 @@ const ICDepartmentLanding = () => {
             <h2 className="mt-4 font-serif text-2xl sm:text-3xl font-bold text-base-content">
               開啟您的智商系之路
             </h2>
-            <div className="mt-3 mx-auto h-1 w-16 rounded-full bg-gradient-to-r from-secondary to-primary" />
+            <div className="mt-3 mx-auto h-1 w-16 rounded-full bg-primary" />
             <p className="mt-5 mx-auto max-w-2xl text-base sm:text-lg text-base-content/70 leading-relaxed">
               無論您是準備加入智商系的高中生、在學中的智商系學生，
               或是已經畢業的智商系系友，我們都歡迎您與我們聯繫！

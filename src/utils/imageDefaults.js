@@ -50,6 +50,11 @@ export const getImageSrc = (src, type = 'default') => {
   if (!src || src === '' || src === 'null' || src === 'undefined') {
     return DEFAULT_IMAGES[type] || DEFAULT_IMAGES.default;
   }
+  // API 回傳的相對媒體路徑（/media/...）要指向 API 主機，否則會落到前端網域（SPA）而破圖
+  if (typeof src === 'string' && /^\/media\//.test(src)) {
+    const base = (process.env.REACT_APP_BASE_URL || '').replace(/\/+$/, '');
+    return base + src;
+  }
   return src;
 };
 
