@@ -38,28 +38,28 @@
 }
 
 /* RWD View: Card List */
-.card-list {
+.rwd-card-list {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.card {
+.rwd-card {
   border-bottom: 1px solid #e0e0e0;
   padding: 15px;
 }
 
-.card:last-child {
+.rwd-card:last-child {
   border-bottom: none;
 }
 
-.card-item {
+.rwd-card-item {
   display: flex;
   align-items: center;
   padding: 8px 0;
 }
 
-.card-item-label {
+.rwd-card-item-label {
   font-weight: 600;
   color: #555;
   width: 100px; /* Fixed width for labels */
@@ -67,18 +67,18 @@
   margin-right: 15px;
 }
 
-.card-item-value {
+.rwd-card-item-value {
   font-size: 1rem;
   color: #333;
   flex-grow: 1;
   word-break: break-word;
 }
 
-.actions-cell {
+.rwd-table-container .actions-cell {
   text-align: right;
 }
 
-.action-button {
+.rwd-table-container .action-button {
   background: none;
   border: 1px solid #ccc;
   border-radius: 4px;
@@ -88,7 +88,7 @@
   transition: all 0.2s ease;
 }
 
-.action-button:hover {
+.rwd-table-container .action-button:hover {
   background-color: #f0f0f0;
   border-color: #aaa;
 }

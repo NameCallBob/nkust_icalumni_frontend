@@ -502,8 +502,7 @@ const AlumniListPage = () => {
                                                         <img
                                                             src={getImageSrc(alumni.photo ? process.env.REACT_APP_BASE_URL + alumni.photo : null, 'avatar')}
                                                             alt={alumni.name}
-                                                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                                            style={{ backgroundColor: '#f8fafc' }}
+                                                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 bg-[#f8fafc]"
                                                             onError={(e) => handleImageError(e, 'avatar')}
                                                         />
                                                     </div>

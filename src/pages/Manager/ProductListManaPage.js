@@ -228,7 +228,7 @@ const ProductManagement = () => {
             }
         </div>,
         // 平板設備：表格佈局（橫向滾動）
-        <div style={{ overflowX: 'auto' }}>
+        <div className="overflow-x-auto">
             <ProductList
                 products={Array.isArray(filteredProducts)
                     ? filteredProducts.slice(

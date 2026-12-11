@@ -128,9 +128,8 @@ const LeaderPage = () => {
       <Section width="narrow" className="pt-10 sm:pt-14 pb-4">
         <Reveal className="rounded-2xl bg-white p-6 sm:p-10 shadow-sm ring-1 ring-base-200">
           <div
-            className="prose prose-slate max-w-none break-words leading-relaxed text-base-content/90 prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-img:rounded-xl"
+            className="prose prose-slate max-w-none break-words leading-[1.8] text-base-content/90 prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-img:rounded-xl"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyContent) }}
-            style={{ lineHeight: '1.8' }}
           />
         </Reveal>
       </Section>

@@ -101,8 +101,7 @@ function MemberCenter() {
             {/* 深藍封面 */}
             <div className="relative">
                 <div
-                    className="bg-gradient-to-br from-[#1d4ed8] to-[#0f172a]"
-                    style={{ height: '120px' }}
+                    className="bg-gradient-to-br from-[#1d4ed8] to-[#0f172a] h-[120px]"
                 ></div>
                 <div className="absolute inset-x-0 -bottom-12 flex justify-center">
                     <img
@@ -250,4 +249,4 @@ function MemberCenter() {
     );
 }
 
-export default MemberCenter;
+export default MemberCenter;

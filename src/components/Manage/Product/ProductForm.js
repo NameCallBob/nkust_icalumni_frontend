@@ -350,8 +350,8 @@ const ProductForm = ({
                             <div className="flex flex-wrap gap-3 p-4">
                                 {imagePreviews.map((image, index) => (
                                     <div key={index} className="relative">
-                                        <div className="overflow-hidden rounded-lg border border-base-300 bg-base-100 shadow-sm" style={{ width: '150px' }}>
-                                            <div style={{ height: '150px', overflow: 'hidden' }}>
+                                        <div className="overflow-hidden rounded-lg border border-base-300 bg-base-100 shadow-sm w-[150px]">
+                                            <div className="h-[150px] overflow-hidden">
                                                 <img
                                                     src={image}
                                                     alt={`預覽圖片 ${index + 1}`}

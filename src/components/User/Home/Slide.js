@@ -248,7 +248,7 @@ function Slide() {
   }, [showModal, showAllPhotosModal]);
 
   return (
-    <div style={{ width: "100%" }} className="enhanced-slide-container">
+    <div className="w-full enhanced-slide-container">
       {loading ? (
         <SkeletonImage ratio="16 / 9" className="max-h-[70vh]" />
       ) : (

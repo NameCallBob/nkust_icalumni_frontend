@@ -528,10 +528,9 @@ const ProfilePage = () => {
                             )}&t=&z=13&ie=UTF8&iwloc=&output=embed`}
                             width="100%"
                             height="400"
-                            style={{ border: 0 }}
                             allowFullScreen=""
                             loading="lazy"
-                            className="block w-full"
+                            className="block w-full border-0"
                           ></iframe>
                         </div>
                       </div>

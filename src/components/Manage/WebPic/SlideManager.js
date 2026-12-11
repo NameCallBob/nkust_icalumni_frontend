@@ -417,8 +417,7 @@ const SlideManager = () => {
                   <img
                     src={formData.image || (process.env.REACT_APP_BASE_URL + currentSlide.image)}
                     alt="預覽"
-                    className="mb-3 rounded mx-auto"
-                    style={{ maxHeight: '300px' }}
+                    className="mb-3 rounded mx-auto max-h-[300px]"
                   />
                   <div className="absolute top-0 right-0 m-2">
                     <button
@@ -521,8 +520,7 @@ const SlideManager = () => {
               <img
                 src={process.env.REACT_APP_BASE_URL + slideToDelete.image}
                 alt={slideToDelete.title}
-                className="rounded mt-2 mx-auto"
-                style={{ maxHeight: '150px' }}
+                className="rounded mt-2 mx-auto max-h-[150px]"
               />
             </div>
           )}
@@ -555,8 +553,7 @@ const SlideManager = () => {
               <img
                 src={process.env.REACT_APP_BASE_URL + previewImage.image}
                 alt={previewImage.title}
-                className="rounded mx-auto"
-                style={{ maxHeight: '60vh' }}
+                className="rounded mx-auto max-h-[60vh]"
               />
               {previewImage.description && (
                 <div className="mt-3 text-base-content/60">

@@ -33,7 +33,8 @@ body {
   flex-direction: column;
 }
 
-/* Toast 層級提升，避免被 Nav 遮擋 */
+/* Toast 層級提升，避免被 Nav 遮擋
+   !important 保留：需覆蓋 react-toastify 函式庫內建 z-index（第三方） */
 .Toastify__toast-container {
   z-index: 10000 !important;
 }

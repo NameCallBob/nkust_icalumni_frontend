@@ -45,19 +45,19 @@ const RWDTable = ({ columns, data, renderActions }) => {
 
   const renderCardList = () => {
     return (
-      <ul className="card-list">
+      <ul className="rwd-card-list">
         {data.map((row, rowIndex) => (
-          <li key={rowIndex} className="card">
+          <li key={rowIndex} className="rwd-card">
             {columns.map((col) => (
-              <div key={col.key} className="card-item">
-                <span className="card-item-label">{col.label}</span>
-                <span className="card-item-value">{row[col.key]}</span>
+              <div key={col.key} className="rwd-card-item">
+                <span className="rwd-card-item-label">{col.label}</span>
+                <span className="rwd-card-item-value">{row[col.key]}</span>
               </div>
             ))}
             {renderActions && (
-              <div className="card-item">
-                <span className="card-item-label">Actions</span>
-                <span className="card-item-value">{renderActions(row)}</span>
+              <div className="rwd-card-item">
+                <span className="rwd-card-item-label">Actions</span>
+                <span className="rwd-card-item-value">{renderActions(row)}</span>
               </div>
             )}
           </li>

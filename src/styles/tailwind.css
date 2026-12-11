@@ -21,7 +21,7 @@ textarea {
 }
 
 
-body { background: #ffffff; color: #0f172a; }
+body { background: #ffffff; color: var(--color-text-primary, #0f172a); }
 
 /* 鍵盤焦點：全站一致的藍色外框 */
 :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
@@ -44,7 +44,7 @@ body { background: #ffffff; color: #0f172a; }
 }
 /* 藍色漸層文字（僅用於大標題的整句強調，不做單字點綴） */
 .text-gradient-blue {
-  background: linear-gradient(100deg, #1d4ed8 0%, #3b82f6 100%);
+  background: linear-gradient(100deg, var(--color-primary, #1d4ed8) 0%, var(--color-primary-light, #3b82f6) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -67,6 +67,7 @@ body { background: #ffffff; color: #0f172a; }
 }
 .btn-shine:hover::after { transform: translateX(120%); }
 
+/* !important 保留：reduced-motion 需覆蓋任何元件/行內動畫設定 */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -76,9 +77,8 @@ body { background: #ffffff; color: #0f172a; }
   }
 }
 
-/* 一律以繁體中文字形顯示（避免系統退回簡體字形） */
-
 /* 預設圖（橫幅 logo）：完整顯示，不要被 object-cover 裁成巨大的局部字 */
+/* !important 保留：需覆蓋 Tailwind object-cover 等 utility（特異性/順序相同） */
 img[src*="/static/media/logo."],
 img[src^="data:image/png"][alt*="logo"] {
   object-fit: contain !important;

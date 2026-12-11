@@ -31,7 +31,7 @@
 
 /* ===== 學校名稱（上方小字）===== */
 .page-loader__subtitle {
-  color: #64748b;
+  color: var(--color-gray-500);
   font-family: 'Noto Serif TC', 'Noto Sans TC', serif;
   font-size: 0.85rem;
   font-weight: 300;
@@ -39,7 +39,7 @@
   margin-bottom: 0.75rem;
   opacity: 0;
   transform: translateY(16px);
-  animation: loaderReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+  animation: page-loader-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
 }
 
 /* ===== 主標題 ===== */
@@ -53,7 +53,7 @@
 }
 
 .page-loader__title-part {
-  color: #1d4ed8;
+  color: var(--color-primary);
   font-family: 'Noto Serif TC', serif;
   font-weight: 700;
   font-size: clamp(2rem, 5vw, 2.75rem);
@@ -64,21 +64,21 @@
 }
 
 .page-loader__title-part:nth-child(1) {
-  animation: loaderReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+  animation: page-loader-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
 }
 
 .page-loader__title-part:nth-child(2) {
-  animation: loaderReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
+  animation: page-loader-reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.65s forwards;
 }
 
 /* ===== 金色底線 ===== */
 .page-loader__line {
   height: 2px;
-  background: #2563eb;
+  background: var(--color-secondary);
   width: 0;
   margin: 0 auto;
   border-radius: 1px;
-  animation: loaderLine 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+  animation: page-loader-line 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
 }
 
 /* ===== 底部進度點 ===== */
@@ -90,7 +90,7 @@
   display: flex;
   gap: 8px;
   opacity: 0;
-  animation: loaderReveal 0.4s ease 1.1s forwards;
+  animation: page-loader-reveal 0.4s ease 1.1s forwards;
 }
 
 .page-loader__dot {
@@ -102,19 +102,19 @@
 
 .page-loader__dot:nth-child(1) {
   background: rgba(29, 78, 216, 0.9);
-  animation: dotPulse 0.6s ease 1.2s both;
+  animation: page-loader-dot-pulse 0.6s ease 1.2s both;
 }
 
 .page-loader__dot:nth-child(2) {
-  animation: dotPulse 0.6s ease 1.35s both;
+  animation: page-loader-dot-pulse 0.6s ease 1.35s both;
 }
 
 .page-loader__dot:nth-child(3) {
-  animation: dotPulse 0.6s ease 1.5s both;
+  animation: page-loader-dot-pulse 0.6s ease 1.5s both;
 }
 
 /* ===== Keyframes ===== */
-@keyframes loaderReveal {
+@keyframes page-loader-reveal {
   from {
     opacity: 0;
     transform: translateY(24px);
@@ -125,7 +125,7 @@
   }
 }
 
-@keyframes loaderLine {
+@keyframes page-loader-line {
   from {
     width: 0;
     opacity: 0;
@@ -136,7 +136,7 @@
   }
 }
 
-@keyframes dotPulse {
+@keyframes page-loader-dot-pulse {
   0% { background: rgba(29, 78, 216, 0.2); }
   50% { background: rgba(37, 99, 235, 0.9); }
   100% { background: rgba(29, 78, 216, 0.4); }

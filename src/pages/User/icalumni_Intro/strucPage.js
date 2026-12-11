@@ -142,8 +142,7 @@ const StructurePage = () => {
           <Reveal>
           <Card padding="lg">
             <div
-              className="prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-img:rounded-xl break-words"
-              style={{ lineHeight: '1.8' }}
+              className="prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-img:rounded-xl break-words leading-[1.8]"
               dangerouslySetInnerHTML={{ __html: bodyContent }}
             />
           </Card>
