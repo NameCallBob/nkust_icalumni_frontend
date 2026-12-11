@@ -29,14 +29,7 @@ const RESOLVE_EXTENSIONS = ['', '.js', '.jsx', '.json', '/index.js', '/index.jsx
  *
  * 這份清單只能變短。補齊檔案後請一併把它從這裡移除。
  */
-const KNOWN_MISSING_MODULES = new Set([
-  '@/components/ui',
-  '@/services',
-  '@/lib/utils',
-  '@/hooks/useMediaQuery',
-  // 這支用的是 jsconfig baseUrl 的絕對路徑寫法（不是 @/ 別名），同樣未進版控。
-  'utils/validatePassword',
-]);
+const KNOWN_MISSING_MODULES = new Set([]);
 
 /** 遞迴列出 src/ 底下所有原始碼檔案（略過測試與靜態資源）。 */
 function collectSourceFiles(dir, collected = []) {

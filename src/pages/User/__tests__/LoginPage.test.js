@@ -190,8 +190,8 @@ describe('憑證處理', () => {
     fireEvent.click(submitButtons[submitButtons.length - 1]);
 
     await waitFor(() => {
-      expect(window.localStorage.getItem('jwt')).toBeNull();
       expect(window.localStorage.getItem('super')).toBe('false');
     });
+    expect(window.localStorage.getItem('jwt')).toBeNull();
   });
 });
