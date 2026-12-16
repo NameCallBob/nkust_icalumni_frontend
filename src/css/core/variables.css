@@ -30,7 +30,7 @@
   --color-gray-900: #0f172a;       /* navy-900 */
 
   /* 字型 */
-  --font-primary: 'Noto Serif TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  --font-primary: 'Noto Serif TC', 'Noto Sans TC', 'Noto Sans CJK TC', sans-serif;
 
   /* 間距 */
   --spacing-md: 1rem;

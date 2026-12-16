@@ -10,20 +10,11 @@
 @import './css/core/variables.css';
 @import './css/core/animations.css';
 
-/* 自定義字型（保留供特殊用途，但全站預設為 Noto Sans TC） */
-@font-face {
-  font-family: 'MyCustomFont';
-  src: url('/src/css/YuPearl-Medium.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* App 結構基礎 */
 html,
 body {
   height: 100%;
-  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  font-family: 'Noto Sans TC', 'Noto Sans CJK TC', sans-serif;
   scroll-behavior: smooth;
 }
 

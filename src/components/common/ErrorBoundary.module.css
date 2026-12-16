@@ -175,7 +175,7 @@
 .debugPre {
   color: #1e293b;
   white-space: pre-wrap;
-  font-family: 'Courier New', monospace;
+  font-family: ui-monospace, 'Noto Sans Mono', monospace;
   font-size: 0.75rem;
   background: #ffffff;
   border: 1px solid #dbe6f7;
@@ -187,7 +187,7 @@
 .debugStackPre {
   color: #1e293b;
   white-space: pre-wrap;
-  font-family: 'Courier New', monospace;
+  font-family: ui-monospace, 'Noto Sans Mono', monospace;
   font-size: 0.75rem;
   background: #ffffff;
   border: 1px solid #dbe6f7;

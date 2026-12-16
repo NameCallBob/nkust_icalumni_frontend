@@ -308,7 +308,7 @@ const TechBackground = () => {
         .matrix-rain {
           position: absolute;
           color: #4caf50;
-          font-family: 'Courier New', monospace;
+          font-family: ui-monospace, 'Noto Sans Mono', monospace;
           font-size: 12px;
           line-height: 1.2;
           animation: matrixDrop 1.2s linear infinite;

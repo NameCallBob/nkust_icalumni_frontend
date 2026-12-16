@@ -9,7 +9,7 @@
   color: var(--color-text-secondary);
   border-top: 1px solid var(--footer-border);
   padding: 4rem 0 0;
-  font-family: "微軟正黑體", "Microsoft JhengHei", 'Noto Sans TC', sans-serif;
+  font-family: 'Noto Sans TC', sans-serif;
   overflow: hidden;
   z-index: 100;
   width: 100%;

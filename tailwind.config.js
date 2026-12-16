@@ -10,8 +10,8 @@ module.exports = {
     extend: {
       fontFamily: {
         // 全站統一使用 Noto Sans TC（含原本用 font-serif 的標題）
-        sans: ['Noto Sans TC', 'Noto Sans CJK TC', 'Source Han Sans TC', 'PingFang TC', 'Microsoft JhengHei', '微軟正黑體', 'sans-serif'],
-        serif: ['Noto Sans TC', 'Noto Sans CJK TC', 'Source Han Sans TC', 'PingFang TC', 'Microsoft JhengHei', '微軟正黑體', 'sans-serif'],
+        sans: ['Noto Sans TC', 'Noto Sans CJK TC', 'Source Han Sans TC', 'sans-serif'],
+        serif: ['Noto Sans TC', 'Noto Sans CJK TC', 'Source Han Sans TC', 'sans-serif'],
       },
       colors: {
         navy: {
