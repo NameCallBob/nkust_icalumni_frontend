@@ -4,9 +4,8 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
-import { Section, EmptyState } from 'components/common/ui';
+import { Section } from 'components/common/ui';
 import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
-import { ImageOff } from 'lucide-react';
 import Axios from 'common/Axios';
 import { getImageSrc } from 'utils/imageDefaults';
 import React, { useState, useEffect } from 'react';
@@ -88,8 +87,8 @@ const JoinUsPage = () => {
       />
 
       {/* 幻燈片元件 */}
+      {slides.largeImages.length > 0 && (
       <Section width="wide" className="!py-10 sm:!py-12">
-        {slides.largeImages.length > 0 ? (
           <Swiper
             modules={[Navigation, Pagination, Autoplay]}
             navigation
@@ -115,12 +114,8 @@ const JoinUsPage = () => {
               </SwiperSlide>
             ))}
           </Swiper>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-base-300 bg-base-100">
-            <EmptyState icon={<ImageOff className="h-8 w-8" />} title="無展示圖片" />
-          </div>
-        )}
       </Section>
+      )}
 
       {/* 內容說明（後端 HTML） */}
       <Section title="加入須知" eyebrow="Membership" center width="narrow" className="!pt-2">
@@ -133,8 +128,8 @@ const JoinUsPage = () => {
       </Section>
 
       {/* 小圖展示 */}
+      {slides.smallImages.length > 0 && (
       <Section title="相關圖片" eyebrow="Gallery" center width="wide" className="!pt-0 pb-16">
-        {slides.smallImages.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {slides.smallImages.map((image, index) => (
               <div
@@ -149,12 +144,8 @@ const JoinUsPage = () => {
               </div>
             ))}
           </div>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-base-300 bg-base-100">
-            <EmptyState icon={<ImageOff className="h-8 w-8" />} title="無相關圖片" />
-          </div>
-        )}
       </Section>
+      )}
     </div>
   );
 };

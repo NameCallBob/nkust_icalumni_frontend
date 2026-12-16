@@ -7,9 +7,9 @@ import DOMPurify from 'dompurify';
 import Axios from 'common/Axios';
 import { getImageSrc } from 'utils/imageDefaults';
 import React, { useState, useEffect } from 'react';
-import { Section, Card, EmptyState } from 'components/common/ui';
+import { Section, Card } from 'components/common/ui';
 import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
-import { Images, AlertCircle } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import SEO from 'SEO';
 import PageHero from 'components/common/PageHero';
 import Reveal from 'components/common/Reveal';
@@ -91,9 +91,9 @@ const StructurePage = () => {
         subtitle="智慧商務系友會的組織架構介紹，包括核心成員與運作模式。"
       />
 
-      {/* 主視覺輪播 */}
-      <Section width="wide" className="!pb-4">
-        {slides.largeImages.length > 0 ? (
+      {/* 主視覺輪播（未上傳時不顯示此區塊） */}
+      {slides.largeImages.length > 0 && (
+        <Section width="wide" className="!pb-4">
           <Card padding="none" className="overflow-hidden">
             <Swiper
               modules={[Navigation, Pagination, Autoplay]}
@@ -125,16 +125,8 @@ const StructurePage = () => {
               ))}
             </Swiper>
           </Card>
-        ) : (
-          <Card padding="lg">
-            <EmptyState
-              icon={<Images className="h-8 w-8" />}
-              title="無展示圖片"
-              description="目前尚未上傳組織架構主視覺。"
-            />
-          </Card>
-        )}
-      </Section>
+        </Section>
+      )}
 
       {/* 內文 */}
       {bodyContent && (
@@ -151,8 +143,8 @@ const StructurePage = () => {
       )}
 
       {/* 相關圖片 */}
+      {slides.smallImages.length > 0 && (
       <Section title="相關圖片" eyebrow="Gallery" center width="wide">
-        {slides.smallImages.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {slides.smallImages.map((image, index) => (
               <Card key={`small-${index}`} hover padding="none" className="overflow-hidden">
@@ -166,14 +158,8 @@ const StructurePage = () => {
               </Card>
             ))}
           </div>
-        ) : (
-          <EmptyState
-            icon={<Images className="h-8 w-8" />}
-            title="無相關圖片"
-            description="目前尚未提供相關圖片。"
-          />
-        )}
       </Section>
+      )}
     </div>
   );
 };

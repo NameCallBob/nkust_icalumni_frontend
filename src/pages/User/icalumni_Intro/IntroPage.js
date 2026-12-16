@@ -6,9 +6,9 @@ import 'swiper/css/pagination';
 import Axios from 'common/Axios';
 import { getImageSrc } from 'utils/imageDefaults';
 import React, { useState, useEffect } from 'react';
-import { Section, EmptyState } from 'components/common/ui';
+import { Section } from 'components/common/ui';
 import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
-import { ImageOff, AlertTriangle } from 'lucide-react';
+import { AlertTriangle } from 'lucide-react';
 import SEO from "SEO";
 import PageHero from "components/common/PageHero";
 import Reveal from "components/common/Reveal";
@@ -87,9 +87,9 @@ const IntroPage = () => {
       />
 
       {/* Hero 幻燈片 */}
+      {slides.largeImages.length > 0 && (
       <section className="px-4 sm:px-6 pt-8 sm:pt-12">
         <div className="mx-auto max-w-6xl">
-          {slides.largeImages.length > 0 ? (
             <Swiper
               modules={[Pagination, Autoplay]}
               pagination={{ clickable: true }}
@@ -116,13 +116,9 @@ const IntroPage = () => {
                 </SwiperSlide>
               ))}
             </Swiper>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-primary/20 bg-base-100">
-              <EmptyState title="無展示圖片" description="尚未上傳輪播圖片" />
-            </div>
-          )}
         </div>
       </section>
+      )}
 
       {/* 簡介內文 */}
       <Section width="default">
@@ -135,8 +131,8 @@ const IntroPage = () => {
       </Section>
 
       {/* 相關圖片 */}
+      {slides.smallImages.length > 0 && (
       <Section title="相關圖片" eyebrow="活動剪影" center width="wide" className="pt-0">
-        {slides.smallImages.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {slides.smallImages.map((image, index) => (
               <div
@@ -153,16 +149,8 @@ const IntroPage = () => {
               </div>
             ))}
           </div>
-        ) : (
-          <div className="rounded-2xl border border-dashed border-primary/20 bg-base-100">
-            <EmptyState
-              icon={<ImageOff className="h-10 w-10 text-base-content/30" />}
-              title="無相關圖片"
-              description="目前沒有相關圖片可供展示"
-            />
-          </div>
-        )}
       </Section>
+      )}
     </div>
   );
 };
