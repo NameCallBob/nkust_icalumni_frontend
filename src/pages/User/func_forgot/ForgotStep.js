@@ -4,7 +4,7 @@ import ForgotPassword from 'pages/User/func_forgot/ForgotPassPage';
 import ResetPassword from 'pages/User/func_forgot/ResetPassPage';
 import Axios from 'common/Axios';
 import { getErrorMessage } from 'utils/errorMessage';
-import { Card } from 'components/common/ui';
+import { Card, Alert } from 'ui';
 
 const ForgotPasswordFlow = () => {
   // 基本狀態管理
@@ -84,11 +84,11 @@ const ForgotPasswordFlow = () => {
   };
   
   return (
-    <div className="min-h-[70vh] bg-base-200 px-4 py-12 sm:py-16">
+    <div className="min-h-[70vh] bg-surface px-4 py-12 sm:py-16">
       <div className="mx-auto w-full max-w-2xl">
         {/* 標題區 */}
         <div className="mb-8 text-center">
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-[#0f172a] sm:text-4xl">
+          <h1 className="font-serif text-3xl font-bold tracking-tight text-fg sm:text-4xl">
             重設密碼
           </h1>
                   </div>
@@ -97,15 +97,15 @@ const ForgotPasswordFlow = () => {
           {/* 步驟標頭 */}
           <div className="mb-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-[#1d4ed8] sm:text-xl">
+              <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-brand sm:text-xl">
                 {getStepTitle()}
               </h2>
             </div>
 
             {/* 進度條 */}
-            <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+            <div className="mt-4 h-2 w-full overflow-hidden rounded-chip bg-surface-sunken">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-primary to-secondary transition-all duration-500 ease-out"
+                className="h-full rounded-chip bg-brand transition-all duration-slow ease-soft"
                 style={{ width: `${getProgressPercentage()}%` }}
               />
             </div>
@@ -113,23 +113,22 @@ const ForgotPasswordFlow = () => {
 
           {/* 提示訊息 */}
           {notification.show && (
-            <div
-              className={`mb-6 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm shadow-sm ${
-                notification.variant === 'success'
-                  ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                  : 'border-red-200 bg-red-50 text-red-800'
-              }`}
+            <Alert
+              variant={notification.variant === 'success' ? 'success' : 'error'}
+              className="mb-6"
               role="alert"
             >
+            <div className="flex items-start gap-3">
               <span className="flex-1 break-words leading-relaxed">{notification.message}</span>
               <button
                 type="button"
-                className="shrink-0 rounded-lg px-2 py-0.5 text-xs transition hover:bg-black/5"
+                className="shrink-0 rounded-control px-2 py-0.5 text-xs transition hover:bg-surface-muted"
                 onClick={clearNotification}
               >
                 關閉
               </button>
             </div>
+            </Alert>
           )}
 
           {/* 步驟內容 */}
@@ -146,8 +145,8 @@ const ForgotPasswordFlow = () => {
           </div>
 
           {/* 底部說明 */}
-          <div className="mt-6 border-t border-slate-100 pt-5 text-center">
-            <p className="text-xs leading-relaxed text-slate-500">
+          <div className="mt-6 border-t border-line pt-5 text-center">
+            <p className="text-xs leading-relaxed text-fg-muted">
               {step === 1
                 ? '輸入您的電子郵件後，我們將發送一封含有驗證碼的郵件給您'
                 : '請檢查您的信箱並輸入收到的驗證碼，然後設定新密碼'}

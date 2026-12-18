@@ -1,9 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import AppModal from 'components/common/AppModal';
-import { Button, Field, Card, Badge } from 'components/common/ui';
+import { Modal, Button, Field, Card, Badge, Switch } from 'ui';
 import { FaCamera, FaTrash, FaStar, FaRegStar, FaInfoCircle, FaCheck, FaTimes } from 'react-icons/fa';
 import Tippy from '@tippyjs/react';
-import 'tippy.js/dist/tippy.css';
 import { toast } from 'react-toastify';
 import { getErrorMessage } from "../../../utils/errorMessage";
 
@@ -177,7 +175,7 @@ const ProductForm = ({
     );
 
     return (
-        <AppModal
+        <Modal
             show={show}
             onHide={onClose}
             title={productData.id ? '編輯產品' : '新增產品'}
@@ -190,7 +188,7 @@ const ProductForm = ({
                 <Button
                     variant="ghost"
                     size="sm"
-                    className="gap-1.5 text-[#1d4ed8] hover:bg-[#1d4ed8]/5"
+                    className="gap-1.5 text-brand hover:bg-brand/5"
                     onClick={() => setShowHelp(!showHelp)}
                 >
                     <FaInfoCircle />
@@ -199,11 +197,11 @@ const ProductForm = ({
             </div>
 
             {showHelp && (
-                <div className="mb-6 rounded-xl border border-[#1d4ed8]/15 bg-[#1d4ed8]/5 p-4">
-                    <h5 className="mb-3 flex items-center gap-2 font-bold text-[#1d4ed8]">
+                <div className="mb-6 rounded-control border border-brand/15 bg-brand/5 p-4">
+                    <h5 className="mb-3 flex items-center gap-2 font-bold text-brand">
                         <FaInfoCircle /> 產品資料填寫說明
                     </h5>
-                    <ul className="m-0 list-disc space-y-1.5 pl-5 text-sm text-base-content/80">
+                    <ul className="m-0 list-disc space-y-1.5 pl-5 text-sm text-fg-muted">
                         <li><strong>產品名稱</strong>：應簡潔明確，避免過長或難以理解的名稱，建議在30字以內。</li>
                         <li><strong>產品簡介</strong>：詳細描述產品特點與用途，可包含規格、特性等重要資訊。</li>
                         <li><strong>分類</strong>：選擇最符合產品的分類，以便客戶快速尋找。</li>
@@ -215,8 +213,8 @@ const ProductForm = ({
 
             <form>
                 <Card padding="md" className="mb-5">
-                    <h6 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#1d4ed8]">
-                        <span className="h-4 w-1 rounded-full bg-[#2563eb]" />
+                    <h6 className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-brand">
+                        <span className="h-4 w-1 rounded-chip bg-brand" />
                         基本資料
                     </h6>
                     <div className="grid grid-cols-1 gap-x-6 gap-y-1 md:grid-cols-2">
@@ -229,7 +227,6 @@ const ProductForm = ({
                                 value={productData.name}
                                 onChange={handleChange}
                                 placeholder="輸入產品名稱..."
-                                className={validationErrors.name ? 'is-invalid' : ''}
                                 maxLength={100}
                                 error={validationErrors.name}
                                 help={`建議30字以內，目前已輸入 ${productData.name.length} 字`}
@@ -242,7 +239,6 @@ const ProductForm = ({
                                 name="category"
                                 value={productData.category}
                                 onChange={handleChange}
-                                className={validationErrors.category ? 'is-invalid' : ''}
                                 error={validationErrors.category}
                             >
                                 <option value="">-- 選擇分類 --</option>
@@ -253,18 +249,17 @@ const ProductForm = ({
                                 ))}
                             </Field>
 
-                            <div className="form-control mb-4 w-full">
-                                <label className="label pb-1">
-                                    <span className="label-text font-medium text-base-content">狀態</span>
+                            <div className="mb-4 flex w-full flex-col">
+                                <label className="flex pb-1 text-sm font-medium text-fg">
+                                    <span className="font-medium text-fg">狀態</span>
                                 </label>
-                                <div className="flex items-center gap-3 rounded-lg border border-base-300 bg-base-100 p-3">
-                                    <input
+                                <div className="flex items-center gap-3 rounded-control border border-line bg-surface p-3">
+                                    <Switch
                                         type="checkbox"
                                         id="product-status-switch"
                                         name="is_active"
                                         checked={productData.is_active}
                                         onChange={handleChange}
-                                        className="toggle toggle-primary"
                                     />
                                     {productData.is_active ? (
                                         <Badge variant="success">
@@ -276,7 +271,7 @@ const ProductForm = ({
                                         </Badge>
                                     )}
                                 </div>
-                                <span className="label-text-alt mt-1 text-base-content/60">
+                                <span className="mt-1 text-xs text-fg-muted">
                                     啟用的產品將顯示在前台，未啟用則不會顯示。
                                 </span>
                             </div>
@@ -291,7 +286,6 @@ const ProductForm = ({
                                 value={productData.description}
                                 onChange={handleChange}
                                 placeholder="詳細描述產品的特點、用途、規格等..."
-                                className={validationErrors.description ? 'is-invalid' : ''}
                                 style={{ height: '172px' }}
                                 error={validationErrors.description}
                             />
@@ -301,9 +295,9 @@ const ProductForm = ({
 
                 <Card padding="md">
                     <div className="mb-4 flex items-center justify-between">
-                        <h6 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-[#1d4ed8]">
-                            <span className="h-4 w-1 rounded-full bg-[#2563eb]" />
-                            產品圖片<span className="text-error">*</span>
+                        <h6 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-brand">
+                            <span className="h-4 w-1 rounded-chip bg-brand" />
+                            產品圖片<span className="text-danger">*</span>
                         </h6>
                         {imagePreviews.length > 0 && (
                             <Badge variant="primary">已上傳 {imagePreviews.length} 張</Badge>
@@ -311,7 +305,7 @@ const ProductForm = ({
                     </div>
 
                     <div
-                        className={`mb-3 cursor-pointer rounded-xl border-2 border-dashed p-8 text-center transition-colors ${isDragging ? 'border-[#1d4ed8] bg-[#1d4ed8]/5' : 'border-base-300 hover:border-[#1d4ed8]/50 hover:bg-base-200/50'} ${validationErrors.images ? 'border-error' : ''}`}
+                        className={`mb-3 cursor-pointer rounded-control border-2 border-dashed p-8 text-center transition-colors ${isDragging ? 'border-brand bg-brand/5' : 'border-line hover:border-brand/50 hover:bg-surface-muted'} ${validationErrors.images ? 'border-danger' : ''}`}
                         onDragOver={(e) => {
                             e.preventDefault();
                             setIsDragging(true);
@@ -320,9 +314,9 @@ const ProductForm = ({
                         onDrop={handleDrop}
                         onClick={() => fileInputRef.current?.click()}
                     >
-                        <FaCamera size={40} className="mx-auto mb-3 text-[#1d4ed8]" />
-                        <h6 className="font-semibold text-base-content">點擊或拖放圖片至此處上傳</h6>
-                        <p className="m-0 text-sm text-base-content/60">支援 JPG、PNG 格式，每張圖片最大 5MB</p>
+                        <FaCamera size={40} className="mx-auto mb-3 text-brand" />
+                        <h6 className="font-semibold text-fg">點擊或拖放圖片至此處上傳</h6>
+                        <p className="m-0 text-sm text-fg-muted">支援 JPG、PNG 格式，每張圖片最大 5MB</p>
                         <input
                             ref={fileInputRef}
                             type="file"
@@ -334,23 +328,23 @@ const ProductForm = ({
                     </div>
 
                     {validationErrors.images && (
-                        <div className="mb-3 text-sm text-error">{validationErrors.images}</div>
+                        <div className="mb-3 text-sm text-danger">{validationErrors.images}</div>
                     )}
 
                     {imagePreviews.length > 0 && (
-                        <div className="rounded-xl border border-base-300 bg-base-100">
-                            <div className="flex items-center justify-between border-b border-base-300 bg-base-200/60 px-4 py-3">
-                                <span className="font-bold text-base-content">已上傳圖片 ({imagePreviews.length})</span>
+                        <div className="rounded-control border border-line bg-surface">
+                            <div className="flex items-center justify-between border-b border-line bg-surface-muted px-4 py-3">
+                                <span className="font-bold text-fg">已上傳圖片 ({imagePreviews.length})</span>
                                 <Tippy content="第一張圖片將作為主圖顯示">
-                                    <span className="flex items-center gap-1 text-sm text-base-content/60">
-                                        <FaInfoCircle /> 主圖標示為 <FaStar className="text-warning" />
+                                    <span className="flex items-center gap-1 text-sm text-fg-muted">
+                                        <FaInfoCircle /> 主圖標示為 <FaStar className="text-warn" />
                                     </span>
                                 </Tippy>
                             </div>
                             <div className="flex flex-wrap gap-3 p-4">
                                 {imagePreviews.map((image, index) => (
                                     <div key={index} className="relative">
-                                        <div className="overflow-hidden rounded-lg border border-base-300 bg-base-100 shadow-sm w-[150px]">
+                                        <div className="overflow-hidden rounded-control border border-line bg-surface shadow-soft w-[150px]">
                                             <div className="h-[150px] overflow-hidden">
                                                 <img
                                                     src={image}
@@ -358,32 +352,34 @@ const ProductForm = ({
                                                     className="h-full w-full object-cover"
                                                 />
                                             </div>
-                                            <div className="flex justify-between border-t border-base-300 p-2">
+                                            <div className="flex justify-between border-t border-line p-2">
                                                 <Tippy content={index === 0 ? "目前為主圖" : "設為主圖"}>
-                                                    <button
+                                                    <Button
                                                         type="button"
-                                                        className={`btn btn-sm ${index === 0 ? 'btn-warning' : 'btn-outline btn-warning'}`}
+                                                        size="sm"
+                                                        variant={index === 0 ? 'soft' : 'outline'}
                                                         onClick={() => index !== 0 && handleSetMainImage(index)}
                                                         disabled={index === 0}
                                                     >
                                                         {index === 0 ? <FaStar /> : <FaRegStar />}
-                                                    </button>
+                                                    </Button>
                                                 </Tippy>
                                                 <Tippy content="刪除圖片">
-                                                    <button
+                                                    <Button
                                                         type="button"
-                                                        className="btn btn-sm btn-outline btn-error"
+                                                        size="sm"
+                                                        variant="danger"
                                                         onClick={() => handleDeleteImage(index)}
                                                     >
                                                         <FaTrash />
-                                                    </button>
+                                                    </Button>
                                                 </Tippy>
                                             </div>
                                         </div>
                                         {index === 0 && (
-                                            <span className="absolute left-1 top-1 badge badge-warning gap-1">
+                                            <Badge variant="warning" className="absolute left-1 top-1">
                                                 <FaStar size={10} /> 主圖
-                                            </span>
+                                            </Badge>
                                         )}
                                     </div>
                                 ))}
@@ -392,7 +388,7 @@ const ProductForm = ({
                     )}
                 </Card>
             </form>
-        </AppModal>
+        </Modal>
     );
 };
 

@@ -1,16 +1,11 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import DOMPurify from 'dompurify';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import { Section } from 'components/common/ui';
-import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
+import { Section, Card, Prose, PageHero, SkeletonImage, SkeletonText } from 'ui';
 import Axios from 'common/Axios';
 import { getImageSrc } from 'utils/imageDefaults';
 import React, { useState, useEffect } from 'react';
 import SEO from "SEO";
-import PageHero from "components/common/PageHero";
 import Reveal from "components/common/Reveal";
 
 const JoinUsPage = () => {
@@ -63,15 +58,15 @@ const JoinUsPage = () => {
   if (error) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4">
-        <div className="w-full max-w-md rounded-2xl border border-error/20 bg-error/5 px-6 py-8 text-center">
-          <p className="font-serif text-lg font-bold text-error">{error}</p>
+        <div className="w-full max-w-md rounded-card border border-danger/20 bg-danger-soft px-6 py-8 text-center">
+          <p className="font-serif text-lg font-bold text-danger">{error}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-base-100">
+    <div className="bg-surface">
       <SEO
         main={false}
         title="加入我們"
@@ -95,18 +90,18 @@ const JoinUsPage = () => {
             pagination={{ clickable: true }}
             autoplay={{ delay: 5000 }}
             loop={slides.largeImages.length > 1}
-            className="rounded-2xl overflow-hidden shadow-xl ring-1 ring-base-200"
+            className="rounded-card overflow-hidden shadow-lift ring-1 ring-line"
           >
             {slides.largeImages.map((image, index) => (
               <SwiperSlide key={`large-${index}`}>
-                <div className="relative aspect-[16/7] w-full bg-base-200">
+                <div className="relative aspect-[16/7] w-full bg-surface-muted">
                   <img
                     className="absolute inset-0 h-full w-full object-cover"
                     src={getImageSrc(image.file)}
                     alt={image.alt || `Slide ${index + 1}`}
                   />
                   {image.caption && (
-                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/85 via-slate-900/40 to-transparent text-white text-center px-4 py-6 sm:py-8">
+                    <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-fg/85 via-fg/40 to-transparent text-fg-on-brand text-center px-4 py-6 sm:py-8">
                       <h3 className="font-serif text-lg sm:text-2xl font-semibold break-words">{image.caption}</h3>
                     </div>
                   )}
@@ -120,8 +115,9 @@ const JoinUsPage = () => {
       {/* 內容說明（後端 HTML） */}
       <Section title="加入須知" eyebrow="Membership" center width="narrow" className="!pt-2">
         <Reveal>
-        <article
-          className="prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-img:rounded-xl text-base-content/80 leading-[1.9] break-words"
+        <Prose
+          as="article"
+          className="max-w-none leading-[1.9]"
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyContent) }}
         />
         </Reveal>
@@ -132,16 +128,18 @@ const JoinUsPage = () => {
       <Section title="相關圖片" eyebrow="Gallery" center width="wide" className="!pt-0 pb-16">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {slides.smallImages.map((image, index) => (
-              <div
+              <Card
                 key={`small-${index}`}
-                className="overflow-hidden rounded-2xl bg-base-100 shadow-md ring-1 ring-base-200 card-lift"
+                padding="none"
+                hover
+                className="overflow-hidden"
               >
                 <img
                   className="block w-full h-full object-contain"
                   src={getImageSrc(image.file)}
                   alt={image.alt || `Small Image ${index + 1}`}
                 />
-              </div>
+              </Card>
             ))}
           </div>
       </Section>

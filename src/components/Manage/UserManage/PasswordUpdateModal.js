@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { getErrorMessage } from "../../../utils/errorMessage";
 import { KeyRound } from 'lucide-react';
-import AppModal from 'components/common/AppModal';
-import { Button, Field, ModalSection, ModalGrid } from 'components/common/ui';
+import { Modal, Button, Field, ModalSection, ModalGrid, Alert } from 'ui';
 
 function ChangePasswordModal({ showModal, handleClose, handleChangePassword }) {
   const [newPassword, setNewPassword] = useState('');
@@ -36,7 +35,7 @@ function ChangePasswordModal({ showModal, handleClose, handleChangePassword }) {
   };
 
   return (
-    <AppModal
+    <Modal
       show={showModal}
       onHide={handleClose}
       title="修改密碼"
@@ -61,7 +60,7 @@ function ChangePasswordModal({ showModal, handleClose, handleChangePassword }) {
       }
     >
       {errorMessage && (
-        <div className="alert alert-error mb-4">{errorMessage}</div>
+        <Alert variant="error" className="mb-4">{errorMessage}</Alert>
       )}
       <form id="passwordUpdateForm" onSubmit={handleSubmit}>
         <ModalSection title="密碼設定" icon={<KeyRound size={18} />}>
@@ -88,7 +87,7 @@ function ChangePasswordModal({ showModal, handleClose, handleChangePassword }) {
           </ModalGrid>
         </ModalSection>
       </form>
-    </AppModal>
+    </Modal>
   );
 }
 

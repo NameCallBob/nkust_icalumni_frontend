@@ -2,18 +2,6 @@ import Axios from 'common/Axios';
 import { getErrorMessage } from "../../../utils/errorMessage";
 import React, { useState, useEffect } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import AppModal from 'components/common/AppModal';
-import {
-  Button,
-  Field,
-  Badge,
-  Card,
-  PageHeader,
-  Toolbar,
-  DataTable,
-  EmptyState,
-} from 'components/common/ui';
 import {
   Pencil,
   PlusCircle,
@@ -24,6 +12,7 @@ import {
   Info,
   Database,
 } from 'lucide-react';
+import { Button, Field, Badge, Card, PageHeader, Toolbar, DataTable, EmptyState, Modal, Input } from 'ui';
 
 const IndustryCRUD = () => {
   const [industries, setIndustries] = useState([]);
@@ -139,7 +128,7 @@ const IndustryCRUD = () => {
     {
       key: 'index',
       header: '#',
-      className: 'w-12 text-base-content/50',
+      className: 'w-12 text-fg-muted',
       render: (row, i) => i + 1,
     },
     {
@@ -155,7 +144,7 @@ const IndustryCRUD = () => {
       key: 'intro',
       header: '簡介',
       render: (row) => (
-        <div className="max-h-20 overflow-auto text-sm text-base-content/80 whitespace-pre-wrap">
+        <div className="max-h-20 overflow-auto text-sm text-fg whitespace-pre-wrap">
           {row.intro}
         </div>
       ),
@@ -169,16 +158,14 @@ const IndustryCRUD = () => {
           <Button
             variant="outline"
             onClick={() => handleEdit(row)}
-            className="btn-warning"
             size="sm"
           >
             <Pencil size={15} className="mr-1" /> 修改
           </Button>
           <Button
-            variant="outline"
+            variant="danger"
             onClick={() => handleDelete(row.id)}
             size="sm"
-            className="btn-error"
           >
             <Trash2 size={15} className="mr-1" /> 刪除
           </Button>
@@ -205,13 +192,13 @@ const IndustryCRUD = () => {
       />
 
       {/* 功能說明 */}
-      <Card padding="md" className="mb-5 border-l-4 border-primary/60">
+      <Card padding="md" className="mb-5 border-l-4 border-brand/60">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-brand/10 text-brand">
             <Info size={18} />
           </span>
-          <div className="min-w-0 text-sm text-base-content/70">
-            <strong className="text-base-content">產業別管理功能說明</strong>
+          <div className="min-w-0 text-sm text-fg-muted">
+            <strong className="text-fg">產業別管理功能說明</strong>
             <p className="mt-1">
               此功能用於管理系統中的產業分類，這些分類將用於系友公司資料的分類。您可以新增、修改和刪除產業別，並提供相關說明以幫助使用者了解每個產業的範圍。
             </p>
@@ -227,24 +214,25 @@ const IndustryCRUD = () => {
       <Card padding="md">
         <Toolbar
           left={
-            <div className="join w-full sm:w-80">
-              <span className="join-item flex items-center px-3 bg-base-200 border border-base-300">
+            <div className="flex w-full items-center gap-2 sm:w-80">
+              <span className="flex h-11 items-center rounded-control border border-line bg-surface-muted px-3">
                 <Search size={16} />
               </span>
-              <input
-                className="join-item input input-bordered w-full"
+              <Input
+                className="w-full"
                 placeholder="搜尋產業名稱或簡介..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
               {searchTerm && (
-                <button
+                <Button
                   type="button"
-                  className="join-item btn btn-outline"
+                  variant="outline"
+                  iconOnly
                   onClick={() => setSearchTerm('')}
                 >
                   <X size={16} />
-                </button>
+                </Button>
               )}
             </div>
           }
@@ -282,7 +270,7 @@ const IndustryCRUD = () => {
           }
         />
 
-        <div className="mt-4 flex items-center justify-between text-sm text-base-content/60">
+        <div className="mt-4 flex items-center justify-between text-sm text-fg-muted">
           <span>
             共 {filteredIndustries.length} 筆資料{searchTerm ? `（搜尋結果）` : ''}
           </span>
@@ -294,7 +282,7 @@ const IndustryCRUD = () => {
         </div>
       </Card>
 
-      <AppModal
+      <Modal
         show={showModal}
         onHide={() => setShowModal(false)}
         closeOnBackdrop={false}
@@ -307,7 +295,6 @@ const IndustryCRUD = () => {
             </Button>
             <Button
               variant={isEdit ? 'accent' : 'primary'}
-              className={isEdit ? 'btn-warning' : ''}
               onClick={() => {
                 if (validateFields()) {
                   handleSave();
@@ -319,7 +306,7 @@ const IndustryCRUD = () => {
           </>
         }
       >
-        <p className="text-base-content/60 mb-4">
+        <p className="text-fg-muted mb-4">
           {isEdit ?
             '請編輯以下產業資料，欄位標示 * 為必填項目。' :
             '請填寫產業資料，新增後將可用於系友公司資料分類。'
@@ -360,7 +347,7 @@ const IndustryCRUD = () => {
             help={`有助於使用者了解此產業分類 · ${currentIndustry.intro.length}/200 字`}
           />
         </form>
-      </AppModal>
+      </Modal>
 
       {/* Toastify container */}
       <ToastContainer position="top-right" autoClose={3000} />

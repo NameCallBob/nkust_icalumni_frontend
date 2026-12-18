@@ -1,10 +1,10 @@
 import Axios from "common/Axios";
 import React, { useState, useEffect } from "react";
-import { Button, Card, PageHeader, Toolbar, DataTable, Field, Badge } from "components/common/ui";
 import { useNavigate } from "react-router-dom";
 import moment from "moment";
 import { toast } from "react-toastify";
 import { FileText, Plus, Search, Pencil, Trash2 } from "lucide-react";
+import { Button, Card, PageHeader, Toolbar, DataTable, Field, Badge, Input, PageGroup, PageButton } from 'ui';
 
 const ArticleEditor = () => {
   const [articles, setArticles] = useState([]);
@@ -76,7 +76,7 @@ const ArticleEditor = () => {
       key: "title",
       header: "標題",
       render: (article) => (
-        <span className="font-medium text-base-content">{article.title}</span>
+        <span className="font-medium text-fg">{article.title}</span>
       ),
     },
     {
@@ -148,11 +148,11 @@ const ArticleEditor = () => {
               <div className="relative lg:col-span-1">
                 <Search
                   size={16}
-                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-base-content/40"
+                  className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle"
                 />
-                <input
+                <Input
                   type="text"
-                  className="input input-bordered w-full pl-9"
+                  className="w-full pl-9"
                   placeholder="搜尋文章標題..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -204,36 +204,34 @@ const ArticleEditor = () => {
         data={currentArticles}
         rowKey={(article) => article.id}
         loading={loading}
-        empty={<div className="py-10 text-center text-base-content/50">目前沒有文章</div>}
+        empty={<div className="py-10 text-center text-fg-muted">目前沒有文章</div>}
       />
 
       {/* 分頁 */}
       {totalPages > 1 && (
-        <div className="join mt-6 flex justify-center">
-          <button
-            className="join-item btn"
+        <PageGroup className="mt-6 flex justify-center">
+          <PageButton
             onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
             disabled={currentPage === 1}
           >
             «
-          </button>
+          </PageButton>
           {[...Array(totalPages)].map((_, index) => (
-            <button
+            <PageButton
               key={index + 1}
-              className={`join-item btn ${index + 1 === currentPage ? "btn-active btn-primary" : ""}`}
+              active={index + 1 === currentPage}
               onClick={() => setCurrentPage(index + 1)}
             >
               {index + 1}
-            </button>
+            </PageButton>
           ))}
-          <button
-            className="join-item btn"
+          <PageButton
             onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
             disabled={currentPage === totalPages}
           >
             »
-          </button>
-        </div>
+          </PageButton>
+        </PageGroup>
       )}
     </div>
   );

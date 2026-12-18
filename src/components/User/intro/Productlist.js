@@ -1,14 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination as SwiperPagination } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/pagination";
-import AppModal from "components/common/AppModal";
-import { Button } from "components/common/ui";
+import { Modal, Button, Card, Tabs, Tab, Badge, PageGroup, PageButton, SkeletonCards } from "ui";
 import Axios from "common/Axios";
-import { SkeletonCards } from "components/common/skeleton";
 import searchImage from "assets/searching.png"
-import "css/ProductDisplay.css";
 const ProductDisplay = ({ memberId }) => {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -111,40 +106,39 @@ const ProductDisplay = ({ memberId }) => {
 
   return (
     <div className="container mx-auto px-4 mt-4">
+      <style>{`@keyframes fadeInUp { from { opacity: 0; transform: translateY(16px) } to { opacity: 1; transform: translateY(0) } } @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }`}</style>
       {/* 分類標籤列 */}
-      <div className="tabs tabs-bordered mb-4">
-        <button
+      <Tabs className="mb-4">
+        <Tab
           type="button"
-          className={`tab ${activeTab === "All" ? "tab-active" : ""}`}
+          active={activeTab === "All"}
           onClick={() => handleTabSelect("All")}
         >
           所有商品
-        </button>
+        </Tab>
         {categories.map((category) => (
-          <button
+          <Tab
             type="button"
             key={category.id}
-            className={`tab ${activeTab === category.id ? "tab-active" : ""}`}
+            active={activeTab === category.id}
             onClick={() => handleTabSelect(category.id)}
           >
             {category.name}
-          </button>
+          </Tab>
         ))}
-      </div>
+      </Tabs>
 
       {isLoadingProducts ? (
         <SkeletonCards count={3} lines={1} className="grid gap-4 sm:grid-cols-2 md:grid-cols-3" />
       ) : (
-      <div className="grid grid-cols-12 gap-4" style={{
-        opacity: fadeIn ? 1 : 0,
-        transform: fadeIn ? 'translateY(0)' : 'translateY(20px)',
-        transition: 'opacity 0.5s ease-in-out, transform 0.5s ease-in-out'
-      }}>
+      <div className={`grid grid-cols-12 gap-4 transition-all duration-slow ease-in-out ${fadeIn ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'}`}>
       {paginatedProducts.length > 0 ? (
     paginatedProducts.map((product) => (
       <div className="col-span-12 sm:col-span-6 md:col-span-4" key={product.name}>
-        <div
-          className="card card-bordered bg-base-100 shadow-sm product-card cursor-pointer"
+        <Card
+          padding="none"
+          interactive
+          className="flex flex-col overflow-hidden"
           onClick={() => handleModalShow(product)}
           style={{
             animation: fadeIn ? 'fadeInUp 0.6s ease-in-out' : 'none',
@@ -172,14 +166,15 @@ const ProductDisplay = ({ memberId }) => {
               </SwiperSlide>
             ))}
           </Swiper>
-          <div className="card-body">
-            <h2 className="card-title">{product.name}</h2>
+          <div className="flex flex-col gap-2 p-8">
+            <h2 className="flex items-center gap-2 text-xl font-semibold text-fg">{product.name}</h2>
             {product.tags && product.tags.length > 0 && (
               <div className="mt-2">
                 {product.tags.map((tag, tagIndex) => (
-                  <span
+                  <Badge
                     key={tagIndex}
-                    className="badge badge-secondary mr-1"
+                    variant="secondary"
+                    className="mr-1"
                     style={{
                       animation: fadeIn ? 'fadeIn 0.8s ease-in-out' : 'none',
                       animationDelay: `${(paginatedProducts.indexOf(product) * 0.1 + 0.2)}s`,
@@ -187,17 +182,17 @@ const ProductDisplay = ({ memberId }) => {
                     }}
                   >
                     {tag}
-                  </span>
+                  </Badge>
                 ))}
               </div>
             )}
           </div>
-        </div>
+        </Card>
       </div>
     ))
   ) : (
     <div className="col-span-12">
-      <div className="flex flex-col items-center text-base-content/60 py-5">
+      <div className="flex flex-col items-center text-fg-muted py-5">
         <img
           src={searchImage} // 可替換為您的圖示檔案
           alt="沒有產品找到"
@@ -221,54 +216,50 @@ const ProductDisplay = ({ memberId }) => {
       )}
 
       <div className="flex justify-center mt-4">
-        <div className="join">
-          <button
+        <PageGroup>
+          <PageButton
             type="button"
-            className="join-item btn"
             onClick={() => setCurrentPage(1)}
             disabled={currentPage === 1}
           >
             «
-          </button>
-          <button
+          </PageButton>
+          <PageButton
             type="button"
-            className="join-item btn"
             onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
             disabled={currentPage === 1}
           >
             ‹
-          </button>
+          </PageButton>
           {[...Array(totalPages)].map((_, idx) => (
-            <button
+            <PageButton
               type="button"
               key={idx + 1}
-              className={`join-item btn ${currentPage === idx + 1 ? "btn-active" : ""}`}
+              active={currentPage === idx + 1}
               onClick={() => setCurrentPage(idx + 1)}
             >
               {idx + 1}
-            </button>
+            </PageButton>
           ))}
-          <button
+          <PageButton
             type="button"
-            className="join-item btn"
             onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
             disabled={currentPage === totalPages}
           >
             ›
-          </button>
-          <button
+          </PageButton>
+          <PageButton
             type="button"
-            className="join-item btn"
             onClick={() => setCurrentPage(totalPages)}
             disabled={currentPage === totalPages}
           >
             »
-          </button>
-        </div>
+          </PageButton>
+        </PageGroup>
       </div>
 
       {selectedProduct && (
-        <AppModal
+        <Modal
           show={showModal}
           onHide={handleModalClose}
           size="lg"
@@ -308,7 +299,7 @@ const ProductDisplay = ({ memberId }) => {
               <p>{selectedProduct.description}</p>
             </div>
           </div>
-        </AppModal>
+        </Modal>
       )}
     </div>
   );

@@ -8,6 +8,7 @@ import Reveal from "components/common/Reveal";
 import CompanyTabsSearch from "components/User/Home/CompanySearch";
 import TechBackground from "components/TechBackground";
 import SEO from "SEO";
+import { Card } from "ui";
 
 function Home() {
 
@@ -55,7 +56,7 @@ function Home() {
           ]
         }}
         />
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen bg-surface">
 
             <HomeHero />
 
@@ -63,7 +64,7 @@ function Home() {
 
                 {/* 照片輪播 */}
                 <Reveal className="mt-10 sm:mt-14">
-                    <div className="overflow-hidden rounded-3xl shadow-[0_24px_60px_-30px_rgba(29,78,216,0.4)] ring-1 ring-base-300/60">
+                    <div className="overflow-hidden rounded-card shadow-lift ring-1 ring-line">
                         <Slide></Slide>
                     </div>
                 </Reveal>
@@ -82,12 +83,12 @@ function Home() {
                 {/* 精選產品輪播（標題由 SimpleAutoCarousel 自帶） */}
                 <div className="pb-16 pt-4">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <div className="card-lift rounded-3xl border border-base-300/70 bg-white p-4 sm:p-6 shadow-sm">
+                        <Card hover padding="none" className="p-4 sm:p-6">
                             <SimpleAutoCarousel title={"最新上架"}></SimpleAutoCarousel>
-                        </div>
-                        <div className="card-lift rounded-3xl border border-base-300/70 bg-white p-4 sm:p-6 shadow-sm">
+                        </Card>
+                        <Card hover padding="none" className="p-4 sm:p-6">
                             <SimpleAutoCarousel title={"最多點閱"}></SimpleAutoCarousel>
-                        </div>
+                        </Card>
                     </div>
                 </div>
 
@@ -97,4 +98,4 @@ function Home() {
     )
 }
 
-export default Home
+export default Home

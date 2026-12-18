@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { handleImageError, getImageSrc } from '../../../utils/imageDefaults';
-import { Button, Badge } from '../../common/ui';
+import { Button, Badge, Card } from 'ui';
 import { GraduationCap, ArrowRight } from 'lucide-react';
 
 const CompanyCard = ({ company }) => {
@@ -8,45 +8,47 @@ const CompanyCard = ({ company }) => {
     const [isHovered, setIsHovered] = useState(false);
 
     return (
-        <div
-            className="group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-slate-900/10 hover:border-slate-200"
+        <Card
+            padding="none"
+            hover
+            className="group relative flex h-full w-full flex-col overflow-hidden"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             aria-label={`${company.name}公司卡片`}
         >
             {/* 校友標籤 */}
             {company.alumni && (
-                <div className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#1d4ed8] shadow-sm ring-1 ring-black/5 backdrop-blur transition-transform duration-300 group-hover:scale-105">
-                    <GraduationCap className="h-3.5 w-3.5 text-[#2563eb]" />
+                <div className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-chip bg-surface/95 px-3 py-1 text-xs font-semibold text-brand shadow-soft ring-1 ring-line backdrop-blur transition-transform duration-300 group-hover:scale-105">
+                    <GraduationCap className="h-3.5 w-3.5 text-brand" />
                     <span className="max-w-[120px] truncate">{company.alumni}</span>
                 </div>
             )}
 
             {/* 公司圖片 */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted">
                 <img
                     src={getImageSrc(company.imageUrl, 'company')}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     alt={`${company.name}公司圖片`}
                     onError={(e) => handleImageError(e, 'company')}
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/15 to-transparent" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-fg/15 to-transparent" />
             </div>
 
             <div className="flex flex-1 flex-col p-5">
                 {/* 公司名稱 */}
-                <h5 className="font-serif text-lg font-semibold leading-snug text-[#0f172a] transition-colors duration-300 group-hover:text-[#1d4ed8] line-clamp-1">
+                <h5 className="font-serif text-lg font-semibold leading-snug text-fg transition-colors duration-300 group-hover:text-brand line-clamp-1">
                     {company.name}
                 </h5>
 
                 {/* 公司描述 */}
-                <p className="mt-2 text-sm leading-relaxed text-slate-500 line-clamp-3">
+                <p className="mt-2 text-sm leading-relaxed text-fg-muted line-clamp-3">
                     {company.description}
                 </p>
 
                 {/* 產品信息 */}
-                <p className="mt-3 text-sm text-slate-600 line-clamp-1">
-                    <span className="font-medium text-[#0f172a]">產品製作：</span>
+                <p className="mt-3 text-sm text-fg-muted line-clamp-1">
+                    <span className="font-medium text-fg">產品製作：</span>
                     {company.product}
                 </p>
 
@@ -58,7 +60,7 @@ const CompanyCard = ({ company }) => {
                     <Button
                         variant="primary"
                         size="sm"
-                        className="gap-1 rounded-lg"
+                        className="gap-1"
                         aria-label={`瞭解更多關於${company.name}的信息`}
                     >
                         瞭解更多
@@ -66,7 +68,7 @@ const CompanyCard = ({ company }) => {
                     </Button>
                 </div>
             </div>
-        </div>
+        </Card>
     );
 };
 

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react';
-import AppModal from 'components/common/AppModal';
-import { Button, Toolbar, DataTable, Badge, EmptyState } from 'components/common/ui';
+import { Modal, Button, Toolbar, DataTable, Badge, EmptyState, MenuPanel, MenuItem, buttonClass, PageGroup, PageButton } from 'ui';
 
 function UserTable({ users, handleShowModal, handleEdit, handlePaymentStatus, handleToggleActive, handleDelete, handlePassword }) {
   const [currentPage, setCurrentPage] = useState(1);
@@ -43,7 +42,7 @@ function UserTable({ users, handleShowModal, handleEdit, handlePaymentStatus, ha
       key: 'grade',
       header: '級別',
       render: (user) => (
-        <span className="font-medium text-base-content/80">{user.graduate?.grade || '—'}</span>
+        <span className="font-medium text-fg-muted">{user.graduate?.grade || '—'}</span>
       ),
     },
     {
@@ -54,12 +53,12 @@ function UserTable({ users, handleShowModal, handleEdit, handlePaymentStatus, ha
     {
       key: 'name',
       header: '姓名',
-      render: (user) => <span className="font-semibold text-base-content">{user.name}</span>,
+      render: (user) => <span className="font-semibold text-fg">{user.name}</span>,
     },
     {
       key: 'email',
       header: 'Email',
-      render: (user) => <span className="text-base-content/70 break-all">{user.email}</span>,
+      render: (user) => <span className="text-fg-muted break-all">{user.email}</span>,
     },
     {
       key: 'status',
@@ -130,24 +129,24 @@ function UserTable({ users, handleShowModal, handleEdit, handlePaymentStatus, ha
     <div className="w-full">
       <Toolbar
         left={
-          <span className="text-sm text-base-content/60">
-            共 <span className="font-semibold text-base-content">{users.length}</span> 位使用者
+          <span className="text-sm text-fg-muted">
+            共 <span className="font-semibold text-fg">{users.length}</span> 位使用者
           </span>
         }
         right={
-          <div className="dropdown dropdown-end">
-            <label tabIndex={0} className="btn btn-outline btn-primary btn-sm gap-1 normal-case">
+          <div className="group relative inline-block">
+            <label tabIndex={0} className={buttonClass({ variant: 'outline', size: 'sm', className: 'cursor-pointer gap-1 normal-case' })}>
               每頁顯示 {itemsPerPage} 筆
               <ChevronDown className="h-4 w-4" />
             </label>
-            <ul
+            <MenuPanel
               tabIndex={0}
-              className="dropdown-content menu p-2 shadow-lg bg-base-100 rounded-box z-10 w-32 border border-base-300/70"
+              className="absolute right-0 top-full z-10 mt-1 hidden w-32 !min-w-0 group-focus-within:block"
             >
-              <li><button type="button" onClick={() => handleItemsPerPageChange('5')}>5 筆</button></li>
-              <li><button type="button" onClick={() => handleItemsPerPageChange('10')}>10 筆</button></li>
-              <li><button type="button" onClick={() => handleItemsPerPageChange('20')}>20 筆</button></li>
-            </ul>
+              <MenuItem className="!p-0"><button type="button" className="w-full px-3 py-2 text-left" onClick={() => handleItemsPerPageChange('5')}>5 筆</button></MenuItem>
+              <MenuItem className="!p-0"><button type="button" className="w-full px-3 py-2 text-left" onClick={() => handleItemsPerPageChange('10')}>10 筆</button></MenuItem>
+              <MenuItem className="!p-0"><button type="button" className="w-full px-3 py-2 text-left" onClick={() => handleItemsPerPageChange('20')}>20 筆</button></MenuItem>
+            </MenuPanel>
           </div>
         }
       />
@@ -166,38 +165,36 @@ function UserTable({ users, handleShowModal, handleEdit, handlePaymentStatus, ha
 
       {totalPages > 1 && (
         <div className="flex justify-center mt-6">
-          <div className="join shadow-sm">
-            <button
+          <PageGroup>
+            <PageButton
               type="button"
-              className="join-item btn btn-sm"
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
             >
               <ChevronLeft className="h-4 w-4" />
-            </button>
+            </PageButton>
             {[...Array(totalPages)].map((_, index) => (
-              <button
-                type="button"
+              <PageButton
+              type="button"
                 key={index + 1}
-                className={`join-item btn btn-sm ${index + 1 === currentPage ? 'btn-primary' : ''}`}
+                active={index + 1 === currentPage}
                 onClick={() => handlePageChange(index + 1)}
               >
                 {index + 1}
-              </button>
+              </PageButton>
             ))}
-            <button
+            <PageButton
               type="button"
-              className="join-item btn btn-sm"
               onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
               disabled={currentPage === totalPages}
             >
               <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
+            </PageButton>
+          </PageGroup>
         </div>
       )}
 
-      <AppModal
+      <Modal
         show={showConfirm}
         onHide={() => setShowConfirm(false)}
         title="確認刪除"
@@ -215,7 +212,7 @@ function UserTable({ users, handleShowModal, handleEdit, handlePaymentStatus, ha
         }
       >
         您確定要刪除使用者 <strong>{selectedUser?.name}</strong> 嗎？此操作無法恢復。
-      </AppModal>
+      </Modal>
     </div>
   );
 }

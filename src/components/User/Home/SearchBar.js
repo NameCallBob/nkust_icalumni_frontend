@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
+import { Button } from 'ui';
 
 const SearchBar = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -14,12 +15,12 @@ const SearchBar = () => {
 
   return (
     <div className="mb-3 w-full">
-      <div className="flex items-stretch gap-2 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm transition-shadow focus-within:border-[#1d4ed8] focus-within:shadow-md sm:gap-3 sm:p-2">
+      <div className="flex items-stretch gap-2 rounded-card border border-line bg-surface p-1.5 shadow-soft transition-shadow focus-within:border-brand focus-within:shadow-lift sm:gap-3 sm:p-2">
         <div className="flex flex-1 items-center gap-2 pl-3 sm:gap-3 sm:pl-4">
-          <Search className="h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
+          <Search className="h-5 w-5 shrink-0 text-fg-subtle" aria-hidden="true" />
           <input
             type="text"
-            className="w-full min-w-0 border-0 bg-transparent py-2.5 text-base text-[#0f172a] placeholder:text-slate-400 focus:outline-none"
+            className="w-full min-w-0 border-0 bg-transparent py-2.5 text-base text-fg placeholder:text-fg-subtle focus:outline-none"
             placeholder="請輸入搜尋關鍵字"
             aria-label="Search"
             aria-describedby="button-addon1"
@@ -27,15 +28,16 @@ const SearchBar = () => {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <button
+        <Button
           type="button"
           id="button-addon1"
           onClick={handleSearchClick}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#1d4ed8] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1e40af] btn-shine focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1d4ed8] focus-visible:ring-offset-2 sm:px-7 sm:text-base"
+          shine
+          className="h-auto shrink-0 px-5 py-2.5 sm:px-7 sm:text-base"
         >
           <Search className="h-4 w-4 sm:hidden" aria-hidden="true" />
           <span>搜尋</span>
-        </button>
+        </Button>
       </div>
     </div>
   );

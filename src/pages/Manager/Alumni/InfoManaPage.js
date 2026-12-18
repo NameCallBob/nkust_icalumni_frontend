@@ -2,15 +2,12 @@ import Axios from "common/Axios";
 import UploadImageModal from "components/Manage/Info/InfoPicModal";
 import React, { useState, useEffect } from "react";
 import useRWD from 'hooks/useRWD';
-import AppModal from "components/common/AppModal";
-import { Button, PageHeader, DataTable, Badge, EmptyState } from "components/common/ui";
 import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
 import { BsPlusLg, BsPencil, BsPause, BsPlay, BsTrash, BsXLg, BsSave } from "react-icons/bs";
 import { FileText, FileEdit, Image as ImageIcon } from "lucide-react";
 import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import { useSearchParams } from "react-router-dom";
+import { Button, PageHeader, DataTable, Badge, EmptyState, Modal, PageGroup, PageButton } from 'ui';
 
 const InfoManager = () => {
   const rwd = useRWD();
@@ -176,36 +173,32 @@ const InfoManager = () => {
   const renderPagination = (totalPages) =>
     totalPages > 1 && (
       <div className="flex justify-center mt-6">
-        <div className="join shadow-sm">
-          <button
+        <PageGroup>
+          <PageButton
             type="button"
-            className="join-item btn btn-sm sm:btn-md bg-base-100 border-base-300"
             onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
             disabled={currentPage === 1}
           >
             «
-          </button>
+          </PageButton>
           {[...Array(totalPages)].map((_, index) => (
-            <button
+            <PageButton
               key={index + 1}
               type="button"
-              className={`join-item btn btn-sm sm:btn-md border-base-300 ${
-                index + 1 === currentPage ? "btn-primary" : "bg-base-100"
-              }`}
+              active={index + 1 === currentPage}
               onClick={() => setCurrentPage(index + 1)}
             >
               {index + 1}
-            </button>
+            </PageButton>
           ))}
-          <button
+          <PageButton
             type="button"
-            className="join-item btn btn-sm sm:btn-md bg-base-100 border-base-300"
             onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
             disabled={currentPage === totalPages}
           >
             »
-          </button>
-        </div>
+          </PageButton>
+        </PageGroup>
       </div>
     );
 
@@ -214,7 +207,7 @@ const InfoManager = () => {
     {
       key: "index",
       header: "#",
-      className: "w-16 text-base-content/50",
+      className: "w-16 text-fg-muted",
       render: (_row, i) => (currentPage - 1) * itemsPerPage + i + 1,
     },
     {
@@ -244,7 +237,7 @@ const InfoManager = () => {
     {
       key: "index",
       header: "#",
-      className: "w-16 text-base-content/50",
+      className: "w-16 text-fg-muted",
       hideOnMobile: true,
       render: (_row, i) => (currentPage - 1) * itemsPerPage + i + 1,
     },
@@ -255,7 +248,7 @@ const InfoManager = () => {
         <img
           src={`${row.file}`}
           alt="preview"
-          className="h-16 w-24 rounded-lg border border-base-300 object-cover"
+          className="h-16 w-24 rounded-control border border-line object-cover"
         />
       ),
     },
@@ -308,13 +301,13 @@ const InfoManager = () => {
       />
 
       {/* 分頁切換（segmented 風格） */}
-      <div className="mb-5 inline-flex w-full gap-1 rounded-xl bg-base-200/70 p-1 sm:w-auto">
+      <div className="mb-5 inline-flex w-full gap-1 rounded-control bg-surface-muted/70 p-1 sm:w-auto">
         <button
           type="button"
-          className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors sm:flex-none ${
+          className={`inline-flex flex-1 items-center justify-center gap-2 rounded-control px-4 py-2 text-sm font-medium transition-colors sm:flex-none ${
             activeTab === "content"
-              ? "bg-base-100 text-primary shadow-sm"
-              : "text-base-content/60 hover:text-base-content"
+              ? "bg-surface text-brand shadow-soft"
+              : "text-fg-muted hover:text-fg"
           }`}
           onClick={() => {
             setActiveTab("content");
@@ -326,10 +319,10 @@ const InfoManager = () => {
         </button>
         <button
           type="button"
-          className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors sm:flex-none ${
+          className={`inline-flex flex-1 items-center justify-center gap-2 rounded-control px-4 py-2 text-sm font-medium transition-colors sm:flex-none ${
             activeTab === "images"
-              ? "bg-base-100 text-primary shadow-sm"
-              : "text-base-content/60 hover:text-base-content"
+              ? "bg-surface text-brand shadow-soft"
+              : "text-fg-muted hover:text-fg"
           }`}
           onClick={() => {
             setActiveTab("images");
@@ -367,7 +360,7 @@ const InfoManager = () => {
         </>
       )}
 
-      <AppModal
+      <Modal
         show={showContentModal}
         onHide={() => setShowContentModal(false)}
         title={currentRecord ? "編輯內容" : "新增內容"}
@@ -390,8 +383,8 @@ const InfoManager = () => {
         }
       >
         <div className="w-full">
-          <label className="mb-2 block text-sm font-medium text-base-content">
-            介紹內容 <span className="text-error">*</span>
+          <label className="mb-2 block text-sm font-medium text-fg">
+            介紹內容 <span className="text-danger">*</span>
           </label>
           <ReactQuill
             value={formDescription}
@@ -411,11 +404,11 @@ const InfoManager = () => {
                 ["clean"],
               ],
             }}
-            className="shadow-sm"
+            className="shadow-soft"
             style={rwd.isMobile ? { height: '200px' } : {}}
           />
         </div>
-      </AppModal>
+      </Modal>
 
       <UploadImageModal
         show={showImageModal}

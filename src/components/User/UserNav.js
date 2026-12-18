@@ -110,8 +110,8 @@ function UserNav() {
       <header
         className={`fixed top-0 inset-x-0 z-[1030] transition-all duration-300 ${
           scrolled
-            ? 'bg-white/90 backdrop-blur-md shadow-[0_8px_30px_-12px_rgba(29,78,216,0.25)] border-b border-base-300/70'
-            : 'bg-white border-b border-transparent'
+            ? 'bg-surface/90 backdrop-blur-md shadow-lift border-b border-line/70'
+            : 'bg-surface border-b border-transparent'
         }`}
       >
         <div className="mx-auto max-w-7xl px-4">
@@ -131,7 +131,7 @@ function UserNav() {
               type="button"
               aria-label="Toggle navigation"
               aria-expanded={expanded}
-              className="min-[992px]:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg text-base-content hover:bg-primary/10 hover:text-primary"
+              className="min-[992px]:hidden inline-flex h-10 w-10 items-center justify-center rounded-control text-fg hover:bg-brand-soft hover:text-brand"
               onClick={() => setExpanded(!expanded)}
             >
               {expanded ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -147,7 +147,7 @@ function UserNav() {
               >
                 <button
                   type="button"
-                  className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-base-content/75 transition-colors hover:bg-primary/10 hover:text-primary"
+                  className="flex items-center gap-1 rounded-control px-3 py-2 text-sm font-medium text-fg-muted transition-colors hover:bg-brand-soft hover:text-brand"
                   onClick={() => handleDropdownToggle('intro')}
                   aria-haspopup="true"
                   aria-expanded={activeDropdown === 'intro'}
@@ -158,12 +158,12 @@ function UserNav() {
                   /* 外層只負責定位與「滑鼠橋接」：視覺間距用 pt-1（屬於本元素）而非 mt-1（元素外的死區），
                      否則游標從觸發鈕往下移動時會先落在誰都不屬於的 4px 空隙，觸發 mouseleave 把選單關掉。 */
                   <div className="absolute right-0 top-full z-[1050] w-40 pt-1">
-                    <div className="rounded-xl border border-base-200 bg-base-100 py-1.5 shadow-xl">
+                    <div className="rounded-control border border-line bg-surface py-1.5 shadow-lift">
                       {INTRO_LINKS.map((l) => (
                         <a
                           key={l.href}
                           href={l.href}
-                          className="block px-4 py-2 text-sm text-base-content hover:bg-primary/10 hover:text-primary"
+                          className="block px-4 py-2 text-sm text-fg hover:bg-brand-soft hover:text-brand"
                           onClick={handleDropdownItemClick}
                         >
                           {l.label}
@@ -178,7 +178,7 @@ function UserNav() {
                 <a
                   key={l.href}
                   href={l.href}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-base-content/75 transition-colors hover:bg-primary/10 hover:text-primary"
+                  className="rounded-control px-3 py-2 text-sm font-medium text-fg-muted transition-colors hover:bg-brand-soft hover:text-brand"
                   onClick={handleNavItemClick}
                 >
                   {l.label}
@@ -193,7 +193,7 @@ function UserNav() {
               >
                 <button
                   type="button"
-                  className="flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-base-content/75 transition-colors hover:bg-primary/10 hover:text-primary"
+                  className="flex items-center gap-1 rounded-control px-3 py-2 text-sm font-medium text-fg-muted transition-colors hover:bg-brand-soft hover:text-brand"
                   onClick={() => handleDropdownToggle('member')}
                   aria-haspopup="true"
                   aria-expanded={activeDropdown === 'member'}
@@ -203,10 +203,10 @@ function UserNav() {
                 {activeDropdown === 'member' && (
                   /* 同上：pt-1 讓觸發鈕與面板之間的空隙仍屬於同一個 hover 區域 */
                   <div className="absolute right-0 top-full z-[1050] w-40 pt-1">
-                    <div className="rounded-xl border border-base-200 bg-base-100 py-1.5 shadow-xl">
+                    <div className="rounded-control border border-line bg-surface py-1.5 shadow-lift">
                       <a
                         href="/login"
-                        className="flex items-center gap-2 px-4 py-2 text-sm text-base-content hover:bg-primary/10 hover:text-primary"
+                        className="flex items-center gap-2 px-4 py-2 text-sm text-fg hover:bg-brand-soft hover:text-brand"
                         onClick={handleDropdownItemClick}
                       >
                         <LogIn className="h-4 w-4" /> 登入
@@ -221,21 +221,21 @@ function UserNav() {
 
         {/* 手機展開選單 */}
         {expanded && (
-          <div className="min-[992px]:hidden border-t border-base-300 bg-white/95 backdrop-blur px-4 py-3 shadow-lg">
-            <div className="text-primary text-xs font-medium px-2 pt-2 pb-1">系友會介紹</div>
+          <div className="min-[992px]:hidden border-t border-line bg-surface/95 backdrop-blur px-4 py-3 shadow-lift">
+            <div className="text-brand text-xs font-medium px-2 pt-2 pb-1">系友會介紹</div>
             {INTRO_LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="block rounded-lg px-3 py-2.5 text-base-content/80 hover:bg-primary/10 hover:text-primary" onClick={handleDropdownItemClick}>
+              <a key={l.href} href={l.href} className="block rounded-control px-3 py-2.5 text-fg-muted hover:bg-brand-soft hover:text-brand" onClick={handleDropdownItemClick}>
                 {l.label}
               </a>
             ))}
-            <div className="my-2 h-px bg-base-300" />
+            <div className="my-2 h-px bg-line" />
             {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="block rounded-lg px-3 py-2.5 text-base-content/80 hover:bg-primary/10 hover:text-primary" onClick={handleNavItemClick}>
+              <a key={l.href} href={l.href} className="block rounded-control px-3 py-2.5 text-fg-muted hover:bg-brand-soft hover:text-brand" onClick={handleNavItemClick}>
                 {l.label}
               </a>
             ))}
-            <div className="my-2 h-px bg-base-300" />
-            <a href="/login" className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-base-content/80 hover:bg-primary/10 hover:text-primary" onClick={handleDropdownItemClick}>
+            <div className="my-2 h-px bg-line" />
+            <a href="/login" className="flex items-center gap-2 rounded-control px-3 py-2.5 text-fg-muted hover:bg-brand-soft hover:text-brand" onClick={handleDropdownItemClick}>
               <LogIn className="h-4 w-4" /> 登入
             </a>
           </div>

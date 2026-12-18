@@ -5,13 +5,11 @@ import NewUserModal from 'components/Manage/UserManage/NewUserModal';
 import ChangePasswordModal from 'components/Manage/UserManage/PasswordUpdateModal';
 import Axios from 'common/Axios';
 import { getErrorMessage } from 'utils/errorMessage';
-import { SkeletonTable } from 'components/common/skeleton';
+import { SkeletonTable, PageHeader, Card } from 'ui';
 import { toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import AccountManageModal from 'components/Manage/UserManage/AccountModal';
 import UploadExcelModal from 'components/Manage/UserManage/MemberExcelModal';
 import useRWD from 'hooks/useRWD';
-import { PageHeader, Card } from 'components/common/ui';
 import { Users } from 'lucide-react';
 /**
  * 使用者管理元件
@@ -204,7 +202,7 @@ function UserManagement() {
         subtitle={
           <>
             管理校友會帳號、繳費與啟用狀態，並可批次匯入系友資料
-            <span className="mt-0.5 block text-xs text-base-content/50">
+            <span className="mt-0.5 block text-xs text-fg-subtle">
               ※ 此處僅顯示已填寫完整會員資料者；尚未填寫資料的帳號，請至「開通資料」查看。
             </span>
           </>
@@ -238,7 +236,7 @@ function UserManagement() {
               aria-busy={loading}
             >
               {loading && users.length > 0 && (
-                <div className="absolute inset-0 z-10 bg-base-100/60 p-2">
+                <div className="absolute inset-0 z-10 bg-surface p-2">
                   <SkeletonTable rows={8} cols={5} />
                 </div>
               )}

@@ -1,14 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  Button,
-  Badge,
-  PageHeader,
-  Toolbar,
-  DataTable,
-  EmptyState,
-} from "components/common/ui";
 import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import {
   Award,
   ArrowDownAZ,
@@ -24,6 +15,7 @@ import {
 import Axios from "common/Axios";
 import AddOutstandingAlumniModal from "components/Manage/OutstandingAlumniMana/OutstandingAlumniModal";
 import EditOutstandingAlumniModal from "components/Manage/OutstandingAlumniMana/EditOutstandingAlumniModal";
+import { Button, Badge, PageHeader, Toolbar, DataTable, EmptyState, PageGroup, PageButton, MenuPanel, MenuItem, Switch } from 'ui';
 
 const OutstandingAlumniManaPage = () => {
   const [alumniList, setAlumniList] = useState([]);
@@ -184,7 +176,7 @@ const OutstandingAlumniManaPage = () => {
         <ArrowDownWideNarrow className="ml-1 inline-block h-3.5 w-3.5" />
       );
     }
-    return <ArrowUpDown className="ml-1 inline-block h-3.5 w-3.5 text-base-content/40" />;
+    return <ArrowUpDown className="ml-1 inline-block h-3.5 w-3.5 text-fg-subtle" />;
   };
 
   const sortLabel =
@@ -206,19 +198,19 @@ const OutstandingAlumniManaPage = () => {
       header: (
         <button
           type="button"
-          className="inline-flex items-center font-medium hover:text-primary"
+          className="inline-flex items-center font-medium hover:text-brand"
           onClick={() => handleSort("name")}
         >
           名稱 {getSortIcon("name")}
         </button>
       ),
-      render: (row) => <span className="font-medium text-base-content">{row.name}</span>,
+      render: (row) => <span className="font-medium text-fg">{row.name}</span>,
     },
     {
       key: "highlight",
       header: "摘要",
       render: (row) => (
-        <span className="block max-w-xs truncate text-base-content/70 md:max-w-[260px]">
+        <span className="block max-w-xs truncate text-fg-muted md:max-w-[260px]">
           {row.highlight}
         </span>
       ),
@@ -228,7 +220,7 @@ const OutstandingAlumniManaPage = () => {
       header: (
         <button
           type="button"
-          className="inline-flex items-center font-medium hover:text-primary"
+          className="inline-flex items-center font-medium hover:text-brand"
           onClick={() => handleSort("is_featured")}
         >
           展示於官網 {getSortIcon("is_featured")}
@@ -237,9 +229,8 @@ const OutstandingAlumniManaPage = () => {
       className: "text-center",
       render: (row) => (
         <label className="inline-flex items-center gap-2 cursor-pointer">
-          <input
+          <Switch
             type="checkbox"
-            className="toggle toggle-primary toggle-sm"
             checked={row.is_featured}
             onChange={() => toggleFeatured(row)}
           />
@@ -322,31 +313,31 @@ const OutstandingAlumniManaPage = () => {
 
       <Toolbar
         left={
-          <div className="dropdown">
-            <label tabIndex={0} id="dropdown-basic" className="btn btn-outline btn-sm gap-2">
+          <div className="group relative">
+            <Button as="label" variant="outline" size="sm" tabIndex={0} id="dropdown-basic">
               <ArrowDownAZ className="h-4 w-4" />
               排序：{sortLabel}
-            </label>
-            <ul
+            </Button>
+            <MenuPanel
               tabIndex={0}
-              className="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow-lg"
+              className="absolute left-0 top-full z-nav hidden w-52 group-focus-within:block"
             >
-              <li>
-                <button type="button" onClick={() => handleSort("sort_order")}>
+              <MenuItem className="p-0">
+                <button type="button" className="w-full px-3 py-2 text-left" onClick={() => handleSort("sort_order")}>
                   依順序排序
                 </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => handleSort("name")}>
+              </MenuItem>
+              <MenuItem className="p-0">
+                <button type="button" className="w-full px-3 py-2 text-left" onClick={() => handleSort("name")}>
                   依姓名排序
                 </button>
-              </li>
-              <li>
-                <button type="button" onClick={() => handleSort("is_featured")}>
+              </MenuItem>
+              <MenuItem className="p-0">
+                <button type="button" className="w-full px-3 py-2 text-left" onClick={() => handleSort("is_featured")}>
                   依展示狀態排序
                 </button>
-              </li>
-            </ul>
+              </MenuItem>
+            </MenuPanel>
           </div>
         }
       />
@@ -360,36 +351,32 @@ const OutstandingAlumniManaPage = () => {
       />
 
       {!loading && totalPages > 1 && (
-        <div className="join flex justify-center mt-6">
-          <button
+        <PageGroup className="flex justify-center mt-6">
+          <PageButton
             type="button"
-            className="join-item btn btn-sm"
             onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
             disabled={currentPage === 1}
           >
             «
-          </button>
+          </PageButton>
           {[...Array(totalPages)].map((_, index) => (
-            <button
+            <PageButton
               type="button"
               key={index + 1}
-              className={`join-item btn btn-sm ${
-                index + 1 === currentPage ? "btn-active btn-primary" : ""
-              }`}
+              active={index + 1 === currentPage}
               onClick={() => setCurrentPage(index + 1)}
             >
               {index + 1}
-            </button>
+            </PageButton>
           ))}
-          <button
+          <PageButton
             type="button"
-            className="join-item btn btn-sm"
             onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
             disabled={currentPage === totalPages}
           >
             »
-          </button>
-        </div>
+          </PageButton>
+        </PageGroup>
       )}
 
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar />

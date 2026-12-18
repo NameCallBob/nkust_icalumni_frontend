@@ -1,14 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Search, ChevronRight, ChevronLeft, ChevronsLeft, ChevronsRight } from 'lucide-react';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
 import Axios from 'common/Axios';
 import FeaturedAlumni from 'components/User/alumni/FeaturedAlumni';
-import { Button, Card, Badge, EmptyState } from 'components/common/ui';
-import { Skeleton, SkeletonCards } from 'components/common/skeleton';
+import { Button, Card, Badge, EmptyState, Input, Chip, Tabs, Tab, Alert, PageGroup, PageButton, Skeleton, SkeletonCards, PageHero } from 'ui';
 import SEO from 'SEO';
-import PageHero from 'components/common/PageHero';
 import { debounce } from 'lodash';
 import { handleImageError, getImageSrc } from '../../utils/imageDefaults';
 
@@ -290,7 +286,7 @@ const AlumniListPage = () => {
     }, []);
 
     return (
-        <div className="min-h-screen bg-base-200/50">
+        <div className="min-h-screen bg-surface">
             <SEO
                 main={false}
                 title="系友列表 | 智慧商務系友會"
@@ -312,12 +308,12 @@ const AlumniListPage = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="rounded-2xl border border-base-300 border-l-4 border-l-primary bg-primary/5 p-6 sm:p-9 shadow-sm"
+                        className="rounded-card border border-line border-l-4 border-l-brand bg-brand-soft/40 p-6 sm:p-9 shadow-soft"
                     >
                         <div className="mb-7 flex items-center gap-3">
                             <div>
-                                <h2 className="font-serif text-xl sm:text-2xl font-bold text-base-content tracking-tight">傑出校友</h2>
-                                <div className="mt-1 h-0.5 w-10 rounded-full bg-primary/60" />
+                                <h2 className="font-serif text-xl sm:text-2xl font-bold text-fg tracking-tight">傑出校友</h2>
+                                <div className="mt-1 h-0.5 w-10 rounded-chip bg-brand/60" />
                             </div>
                         </div>
                         <FeaturedAlumni featuredAlumni={featuredSchool} watermark="校友" />
@@ -330,12 +326,12 @@ const AlumniListPage = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.6, delay: 0.3 }}
-                        className="rounded-2xl border border-base-300 border-l-4 border-l-primary bg-primary/5 p-6 sm:p-9 shadow-sm"
+                        className="rounded-card border border-line border-l-4 border-l-brand bg-brand-soft/40 p-6 sm:p-9 shadow-soft"
                     >
                         <div className="mb-7 flex items-center gap-3">
                             <div>
-                                <h2 className="font-serif text-xl sm:text-2xl font-bold text-base-content tracking-tight">傑出系友</h2>
-                                <div className="mt-1 h-0.5 w-10 rounded-full bg-primary/60" />
+                                <h2 className="font-serif text-xl sm:text-2xl font-bold text-fg tracking-tight">傑出系友</h2>
+                                <div className="mt-1 h-0.5 w-10 rounded-chip bg-brand/60" />
                             </div>
                         </div>
                         <FeaturedAlumni featuredAlumni={featured} watermark="系友" />
@@ -351,90 +347,96 @@ const AlumniListPage = () => {
                     <Card padding="lg">
                         <div className="mb-5 flex items-center justify-between gap-3">
                             <div className="flex items-center gap-2.5">
-                                <h3 className="font-serif text-lg sm:text-xl font-bold text-base-content">尋找系友</h3>
+                                <h3 className="font-serif text-lg sm:text-xl font-bold text-fg">尋找系友</h3>
                             </div>
-                            <button
+                            <Button
                                 type="button"
-                                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-primary transition hover:bg-primary/10"
+                                variant="ghost"
+                                size="sm"
+                                className="text-brand"
                                 onClick={toggleFilterInfo}
                             >
                                 篩選說明
-                            </button>
+                            </Button>
                         </div>
 
                         {showFilterInfo && (
-                            <div className="mb-5 rounded-xl border border-info/20 bg-info/5 px-4 py-3 text-sm leading-relaxed text-base-content/70" role="alert">
+                            <Alert variant="info" className="mb-5 leading-relaxed" role="alert">
                                 您可以透過「級別」查看不同屆別的系友，或透過「職位」篩選特定職務的系友。
                                 也可以直接在搜尋框中輸入關鍵字，查找特定系友、公司或專長。
-                            </div>
+                            </Alert>
                         )}
 
                         {/* 搜尋框 */}
                         <form className="mb-6" onKeyDown={handleEnterPress}>
                             <div className="relative">
-                                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-base-content/40" />
-                                <input
+                                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-fg-subtle" />
+                                <Input
                                     type="text"
                                     placeholder="搜尋系友、公司、專長、產品..."
                                     value={searchQuery}
                                     onChange={handleSearchChange}
-                                    className="h-12 w-full rounded-xl border border-base-300 bg-base-100 pl-12 pr-24 text-base-content outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                                    size="lg" className="pl-12 pr-24"
                                 />
                                 {isSearching && searchQuery && (
-                                    <button
+                                    <Button
                                         type="button"
-                                        className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 rounded-lg bg-base-200 px-3 py-1.5 text-sm font-medium text-base-content/70 transition hover:bg-base-300"
+                                        variant="soft"
+                                        size="sm"
+                                        className="absolute right-2.5 top-1/2 -translate-y-1/2"
                                         onClick={resetSearch}
                                     >
                                         重置
-                                    </button>
+                                    </Button>
                                 )}
                             </div>
                         </form>
 
                         {/* 父級 Tabs */}
-                        <div className="mb-5 inline-flex rounded-xl bg-base-200 p-1" role="tablist">
-                            <button
+                        <Tabs className="mb-5" role="tablist">
+                            <Tab
                                 type="button"
                                 role="tab"
-                                className={`inline-flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2 text-sm font-semibold transition ${parentKey === '級別' ? 'bg-primary text-primary-content shadow-sm' : 'text-base-content/60 hover:text-base-content'}`}
+                                active={parentKey === '級別'}
+                                className="sm:px-5"
                                 onClick={() => handleParentKeyChange('級別')}
                             >
                                 級別
-                            </button>
-                            <button
+                            </Tab>
+                            <Tab
                                 type="button"
                                 role="tab"
-                                className={`inline-flex items-center gap-2 rounded-lg px-4 sm:px-5 py-2 text-sm font-semibold transition ${parentKey === '職位' ? 'bg-primary text-primary-content shadow-sm' : 'text-base-content/60 hover:text-base-content'}`}
+                                active={parentKey === '職位'}
+                                className="sm:px-5"
                                 onClick={() => handleParentKeyChange('職位')}
                             >
                                 職位
-                            </button>
-                        </div>
+                            </Tab>
+                        </Tabs>
 
                         {/* 子級 Tabs */}
                         {loading && !alumniList.length ? (
                             <div className="flex flex-wrap gap-2" role="status" aria-label="載入中" aria-busy="true">
                                 {Array.from({ length: 6 }).map((_, i) => (
-                                    <Skeleton key={i} rounded="rounded-full" className="h-8 w-20" />
+                                    <Skeleton key={i} rounded="rounded-chip" className="h-8 w-20" />
                                 ))}
                             </div>
                         ) : error ? (
-                            <div className="flex items-center gap-2 rounded-xl border border-error/20 bg-error/5 px-4 py-3 text-sm text-error" role="alert">
+                            <Alert variant="error" className="items-center" role="alert">
                                 {error}
-                            </div>
+                            </Alert>
                         ) : (
                             <div className="flex flex-wrap gap-2" role="tablist">
                                 {childOptions.map((option) => (
-                                    <button
+                                    <Chip
                                         type="button"
                                         role="tab"
                                         key={option.value}
-                                        className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${childKey === option.value ? 'border-primary bg-primary text-primary-content shadow-sm' : 'border-base-300 bg-base-100 text-base-content/70 hover:border-primary/40 hover:text-primary'}`}
+                                        active={childKey === option.value}
                                         onClick={() => handleChildKeyChange(option.value)}
                                     >
                                         {option.label}
-                                    </button>
+                                    </Chip>
                                 ))}
                             </div>
                         )}
@@ -466,9 +468,9 @@ const AlumniListPage = () => {
                     {loading ? (
                         <SkeletonCards count={6} lines={3} />
                     ) : error ? (
-                        <div className="flex items-center gap-2 rounded-xl border border-error/20 bg-error/5 px-4 py-3 text-sm text-error" role="alert">
+                        <Alert variant="error" className="items-center" role="alert">
                             {error}
-                        </div>
+                        </Alert>
                     ) : emptyResult ? (
                         <Card padding="lg">
                             <EmptyState
@@ -497,22 +499,22 @@ const AlumniListPage = () => {
                                             onClick={() => window.location.href = `/alumni/${alumni.id}`}
                                         >
                                             <div className="flex h-full">
-                                                <div className="relative w-2/5 shrink-0 overflow-hidden bg-base-200">
+                                                <div className="relative w-2/5 shrink-0 overflow-hidden bg-surface-sunken">
                                                     <div className="aspect-[3/4] h-full w-full">
                                                         <img
                                                             src={getImageSrc(alumni.photo ? process.env.REACT_APP_BASE_URL + alumni.photo : null, 'avatar')}
                                                             alt={alumni.name}
-                                                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 bg-[#f8fafc]"
+                                                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 bg-surface-muted"
                                                             onError={(e) => handleImageError(e, 'avatar')}
                                                         />
                                                     </div>
-                                                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/25 to-transparent" />
+                                                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-fg/10 to-transparent" />
                                                 </div>
                                                 <div className="flex w-3/5 flex-col p-4 sm:p-5">
-                                                    <h3 className="font-serif text-base sm:text-lg font-bold text-base-content truncate">
+                                                    <h3 className="font-serif text-base sm:text-lg font-bold text-fg truncate">
                                                         {alumni.name || '未提供姓名'}
                                                     </h3>
-                                                    <p className="mt-1 text-sm text-primary font-medium line-clamp-2">
+                                                    <p className="mt-1 text-sm text-brand font-medium line-clamp-2">
                                                         {(() => {
                                                             if (!alumni.position) {
                                                                 return '職位未提供';
@@ -532,11 +534,11 @@ const AlumniListPage = () => {
                                                         </Badge>
                                                     </div>
                                                     {alumni.company && (
-                                                        <div className="mt-2 flex items-center gap-1.5 text-xs text-base-content/60">
+                                                        <div className="mt-2 flex items-center gap-1.5 text-xs text-fg-muted">
                                                             <span className="truncate">{alumni.company}</span>
                                                         </div>
                                                     )}
-                                                    <div className="mt-auto pt-3 flex items-center gap-1 text-sm font-semibold text-primary transition group-hover:gap-2">
+                                                    <div className="mt-auto pt-3 flex items-center gap-1 text-sm font-semibold text-brand transition group-hover:gap-2">
                                                         查看介紹
                                                     </div>
                                                 </div>
@@ -548,25 +550,23 @@ const AlumniListPage = () => {
 
                             {/* 分頁按鈕 */}
                             {totalPages > 1 && (
-                                <div className="join mt-10 flex justify-center">
-                                    <button
+                                <PageGroup className="mt-10 w-full">
+                                    <PageButton
                                         type="button"
-                                        className="join-item btn btn-sm sm:btn-md"
                                         onClick={() => handlePageChange(1)}
                                         disabled={currentPage === 1}
                                         aria-label="第一頁"
                                     >
                                         <ChevronsLeft className="h-4 w-4" />
-                                    </button>
-                                    <button
+                                    </PageButton>
+                                    <PageButton
                                         type="button"
-                                        className="join-item btn btn-sm sm:btn-md"
                                         onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
                                         disabled={currentPage === 1}
                                         aria-label="上一頁"
                                     >
                                         <ChevronLeft className="h-4 w-4" />
-                                    </button>
+                                    </PageButton>
 
                                     {[...Array(totalPages)].map((_, index) => {
                                         const pageNumber = index + 1;
@@ -577,52 +577,49 @@ const AlumniListPage = () => {
                                             (pageNumber >= currentPage - 1 && pageNumber <= currentPage + 1)
                                         ) {
                                             return (
-                                                <button
+                                                <PageButton
                                                     type="button"
                                                     key={pageNumber}
-                                                    className={`join-item btn btn-sm sm:btn-md ${pageNumber === currentPage ? 'btn-active btn-primary' : ''}`}
+                                                    active={pageNumber === currentPage}
                                                     onClick={() => handlePageChange(pageNumber)}
                                                 >
                                                     {pageNumber}
-                                                </button>
+                                                </PageButton>
                                             );
                                         } else if (
                                             (pageNumber === currentPage - 2 && currentPage > 3) ||
                                             (pageNumber === currentPage + 2 && currentPage < totalPages - 2)
                                         ) {
                                             return (
-                                                <button
+                                                <PageButton
                                                     type="button"
                                                     key={`ellipsis-${pageNumber}`}
-                                                    className="join-item btn btn-sm sm:btn-md btn-disabled"
                                                     disabled
                                                 >
                                                     …
-                                                </button>
+                                                </PageButton>
                                             );
                                         }
                                         return null;
                                     })}
 
-                                    <button
+                                    <PageButton
                                         type="button"
-                                        className="join-item btn btn-sm sm:btn-md"
                                         onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
                                         disabled={currentPage === totalPages}
                                         aria-label="下一頁"
                                     >
                                         <ChevronRight className="h-4 w-4" />
-                                    </button>
-                                    <button
+                                    </PageButton>
+                                    <PageButton
                                         type="button"
-                                        className="join-item btn btn-sm sm:btn-md"
                                         onClick={() => handlePageChange(totalPages)}
                                         disabled={currentPage === totalPages}
                                         aria-label="最後一頁"
                                     >
                                         <ChevronsRight className="h-4 w-4" />
-                                    </button>
-                                </div>
+                                    </PageButton>
+                                </PageGroup>
                             )}
                         </>
                     )}

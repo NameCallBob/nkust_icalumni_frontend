@@ -1,16 +1,12 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import DOMPurify from 'dompurify';
 import { Pagination, Autoplay } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/pagination';
 import Axios from 'common/Axios';
 import { getImageSrc } from 'utils/imageDefaults';
 import React, { useState, useEffect } from 'react';
-import { Section } from 'components/common/ui';
-import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
+import { Section, Card, Prose, PageHero, SkeletonImage, SkeletonText } from 'ui';
 import { AlertTriangle } from 'lucide-react';
 import SEO from "SEO";
-import PageHero from "components/common/PageHero";
 import Reveal from "components/common/Reveal";
 
 const IntroPage = () => {
@@ -63,7 +59,7 @@ const IntroPage = () => {
   if (error) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4">
-        <div className="flex items-center gap-3 rounded-xl border border-error/30 bg-error/10 px-6 py-4 text-error">
+        <div className="flex items-center gap-3 rounded-control border border-danger/30 bg-danger-soft px-6 py-4 text-danger">
           <AlertTriangle className="h-5 w-5 shrink-0" />
           <span className="font-medium">{error}</span>
         </div>
@@ -72,7 +68,7 @@ const IntroPage = () => {
   }
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-surface min-h-screen">
       <SEO
         main={false}
         title="簡介"
@@ -95,19 +91,19 @@ const IntroPage = () => {
               pagination={{ clickable: true }}
               autoplay={{ delay: 4000, disableOnInteraction: false }}
               loop={slides.largeImages.length > 1}
-              className="w-full rounded-2xl overflow-hidden shadow-xl ring-1 ring-primary/10"
+              className="w-full rounded-card overflow-hidden shadow-lift ring-1 ring-line"
             >
               {slides.largeImages.map((image, index) => (
                 <SwiperSlide key={`large-${index}`}>
-                  <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full bg-primary/5">
+                  <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full bg-brand-soft">
                     <img
                       className="absolute inset-0 h-full w-full object-cover"
                       src={getImageSrc(image.file)}
                       alt={image.alt || `Slide ${index + 1}`}
                     />
                     {image.caption && (
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0f172a]/85 via-[#0f172a]/40 to-transparent px-6 pb-8 pt-16 text-center">
-                        <h3 className="font-serif text-lg sm:text-2xl font-bold text-white drop-shadow">
+                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-fg/85 via-fg/40 to-transparent px-6 pb-8 pt-16 text-center">
+                        <h3 className="font-serif text-lg sm:text-2xl font-bold text-fg-on-brand drop-shadow">
                           {image.caption}
                         </h3>
                       </div>
@@ -122,9 +118,9 @@ const IntroPage = () => {
 
       {/* 簡介內文 */}
       <Section width="default">
-        <Reveal className="rounded-2xl bg-white p-6 sm:p-10 shadow-sm ring-1 ring-primary/10">
-          <div
-            className="prose prose-slate max-w-none leading-[1.9] text-base-content/80 break-words prose-headings:font-serif prose-headings:text-primary prose-a:text-secondary prose-img:rounded-xl"
+        <Reveal className="rounded-card bg-surface p-6 sm:p-10 shadow-soft ring-1 ring-line">
+          <Prose
+            className="max-w-none leading-[1.9]"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyContent) }}
           />
         </Reveal>
@@ -135,18 +131,20 @@ const IntroPage = () => {
       <Section title="相關圖片" eyebrow="活動剪影" center width="wide" className="pt-0">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {slides.smallImages.map((image, index) => (
-              <div
+              <Card
                 key={`small-${index}`}
-                className="group overflow-hidden rounded-2xl bg-base-100 shadow-sm ring-1 ring-primary/5 card-lift"
+                padding="none"
+                hover
+                className="group overflow-hidden"
               >
-                <div className="aspect-[4/3] w-full bg-primary/5">
+                <div className="aspect-[4/3] w-full bg-brand-soft">
                   <img
-                    className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]"
+                    className="h-full w-full object-contain transition duration-slow group-hover:scale-[1.02]"
                     src={getImageSrc(image.file)}
                     alt={image.alt || `Small Image ${index + 1}`}
                   />
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
       </Section>

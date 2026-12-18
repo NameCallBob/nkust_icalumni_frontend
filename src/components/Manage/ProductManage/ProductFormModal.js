@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Package } from 'lucide-react';
-import AppModal from 'components/common/AppModal';
-import { Button, Field, ModalSection } from 'components/common/ui';
+import { Modal, Button, Field, ModalSection } from 'ui';
 
 function ProductFormModal({ product, show, handleClose }) {
     const [formData, setFormData] = useState({
@@ -52,7 +51,7 @@ function ProductFormModal({ product, show, handleClose }) {
     };
 
     return (
-        <AppModal
+        <Modal
             show={show}
             onHide={() => handleClose(null)}
             title={product ? '編輯產品' : '新增產品'}
@@ -106,13 +105,13 @@ function ProductFormModal({ product, show, handleClose }) {
                                 key={index}
                                 src={preview}
                                 alt={`preview ${index}`}
-                                className="w-24 h-24 rounded-lg border border-base-300 object-cover"
+                                className="w-24 h-24 rounded-control border border-line object-cover"
                             />
                         ))}
                     </div>
                 </ModalSection>
             </form>
-        </AppModal>
+        </Modal>
     );
 }
 

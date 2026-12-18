@@ -101,17 +101,12 @@ const LazyImage = ({
       src={imageSrc}
       alt={alt}
       title={title || alt}
-      className={`${className} ${showSkeleton ? 'bg-base-300/70 motion-safe:animate-pulse' : ''} ${isLoaded ? 'loaded' : 'loading'} ${hasError ? 'image-error' : ''}`}
+      className={`${className} transition-opacity duration-calm ease-soft ${isLoaded ? 'opacity-100' : 'opacity-70'} ${showSkeleton ? 'bg-surface-sunken/70 motion-safe:animate-pulse' : ''} ${hasError ? 'bg-surface-sunken' : ''} ${hasError ? 'image-error' : ''}`}
       width={width}
       height={height}
       loading={loading}
       srcSet={isLoaded ? srcSet : undefined}
       sizes={sizes}
-      style={{
-        transition: 'opacity 0.3s ease-in-out',
-        opacity: isLoaded ? 1 : 0.7,
-        backgroundColor: hasError ? '#f0f0f0' : 'transparent'
-      }}
       onError={(e) => {
         // 額外的錯誤處理，避免預設圖片也失敗
         if (e.target.src !== placeholder && !hasError) {
@@ -124,4 +119,4 @@ const LazyImage = ({
   );
 };
 
-export default LazyImage;
+export default LazyImage;

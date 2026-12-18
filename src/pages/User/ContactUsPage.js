@@ -1,11 +1,10 @@
 import React from "react";
-import { Button, Field, Section, Card } from "components/common/ui";
+import { Button, Field, Section, Card, PageHero } from "ui";
 import { FaFacebook, FaLine, FaInstagram } from "react-icons/fa";
 import { motion } from "framer-motion";
 import Axios from "common/Axios";
 import { toast } from "react-toastify";
 import SEO from 'SEO';
-import PageHero from 'components/common/PageHero';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -38,7 +37,7 @@ const ContactUsPage = () => {
     };
 
   return (
-    <div className="bg-base-200/40 min-h-screen">
+    <div className="bg-surface min-h-screen">
       <SEO
         main={false}
         title="聯絡我們"
@@ -59,26 +58,26 @@ const ContactUsPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
             {/* 聯絡資訊 */}
             <Card padding="lg" className="lg:col-span-2">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-base-content">
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-fg">
                 聯絡資訊
               </h2>
-              <div className="mt-2 mb-6 h-1 w-12 rounded-full bg-primary" />
+              <div className="mt-2 mb-6 h-1 w-12 rounded-chip bg-brand" />
 
               <ul className="space-y-5">
                 <li className="flex items-start gap-4">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-base-content/60">電話</p>
-                    <p className="mt-0.5 text-base-content break-words">07-3814526 轉 17501</p>
+                    <p className="text-xs font-semibold text-fg-muted">電話</p>
+                    <p className="mt-0.5 text-fg break-words">07-3814526 轉 17501</p>
                   </div>
                 </li>
 
                 <li className="flex items-start gap-4">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-base-content/60">信箱</p>
+                    <p className="text-xs font-semibold text-fg-muted">信箱</p>
                     <p className="mt-0.5 break-words">
                       <a
                         href="mailto:icdaa2019@nkust.edu.tw"
-                        className="text-primary hover:text-secondary transition-colors hover:underline"
+                        className="text-brand hover:text-brand-strong transition-colors hover:underline"
                       >
                         icdaa2019@nkust.edu.tw
                       </a>
@@ -88,29 +87,29 @@ const ContactUsPage = () => {
 
                 <li className="flex items-start gap-4">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-base-content/60">地址</p>
-                    <p className="mt-0.5 text-base-content break-words">807高雄市三民區建工路415號</p>
+                    <p className="text-xs font-semibold text-fg-muted">地址</p>
+                    <p className="mt-0.5 text-fg break-words">807高雄市三民區建工路415號</p>
                   </div>
                 </li>
 
                 <li className="flex items-start gap-4">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-base-content/60">營業時間</p>
-                    <p className="mt-0.5 text-base-content leading-relaxed">
+                    <p className="text-xs font-semibold text-fg-muted">營業時間</p>
+                    <p className="mt-0.5 text-fg leading-relaxed">
                       週一～五 上午 09:00 - 17:00 <br /> 休息時間為12:00～13:30
                     </p>
                   </div>
                 </li>
               </ul>
 
-              <div className="mt-8 border-t border-base-300/70 pt-6">
-                <p className="mb-3 text-xs font-semibold text-base-content/60">追蹤我們</p>
+              <div className="mt-8 border-t border-line pt-6">
+                <p className="mb-3 text-xs font-semibold text-fg-muted">追蹤我們</p>
                 <div className="flex items-center gap-3">
                   <a
                     href="https://www.facebook.com/ic.nkust/?locale=zh_TW"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-11 w-11 items-center justify-center rounded-xl bg-base-200 text-[#1877f2] transition-all hover:-translate-y-0.5 hover:shadow-md"
+                    className="flex h-11 w-11 items-center justify-center rounded-control bg-brand-soft text-brand transition-all hover:-translate-y-0.5 hover:shadow-soft"
                     aria-label="Facebook"
                   >
                     <FaFacebook className="text-xl" />
@@ -119,7 +118,7 @@ const ContactUsPage = () => {
                     href="https://line.me/R/ti/p/@261cygls"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-11 w-11 items-center justify-center rounded-xl bg-base-200 text-[#06c755] transition-all hover:-translate-y-0.5 hover:shadow-md"
+                    className="flex h-11 w-11 items-center justify-center rounded-control bg-brand-soft text-brand transition-all hover:-translate-y-0.5 hover:shadow-soft"
                     aria-label="LINE"
                   >
                     <FaLine className="text-xl" />
@@ -128,7 +127,7 @@ const ContactUsPage = () => {
                     href="https://www.instagram.com/ic.nkust/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex h-11 w-11 items-center justify-center rounded-xl bg-base-200 text-[#e1306c] transition-all hover:-translate-y-0.5 hover:shadow-md"
+                    className="flex h-11 w-11 items-center justify-center rounded-control bg-brand-soft text-brand transition-all hover:-translate-y-0.5 hover:shadow-soft"
                     aria-label="Instagram"
                   >
                     <FaInstagram className="text-xl" />
@@ -143,8 +142,8 @@ const ContactUsPage = () => {
                 <iframe
                   title="Google Map"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3682.0610532783326!2d120.32608597615351!3d22.651512179435628!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x346e04d91d096a91%3A0x75ce7e7f7c793c56!2z5ZyL56uL6auY6ZuE56eR5oqA5aSn5a24IOW7uuW3peagoeWNgA!5e0!3m2!1szh-TW!2stw!4v1731937467206!5m2!1szh-TW!2stw"
-                  style={{ border: 0, width: "100%", height: "100%" }}
-                  className="min-h-[18rem]"
+                  style={{ width: "100%", height: "100%" }}
+                  className="border-0 min-h-[18rem]"
                   allowFullScreen=""
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -160,11 +159,11 @@ const ContactUsPage = () => {
         <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
           <Card padding="lg">
             <div className="text-center mb-8">
-                            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-base-content">
+                            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-fg">
                 聯絡我們
               </h2>
-              <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-primary" />
-              <p className="mt-4 text-sm sm:text-base text-base-content/60">
+              <div className="mx-auto mt-3 h-1 w-16 rounded-chip bg-brand" />
+              <p className="mt-4 text-sm sm:text-base text-fg-muted">
                 如果您有任何問題或建議，請填寫以下表單，我們將盡快與您聯繫！
               </p>
             </div>

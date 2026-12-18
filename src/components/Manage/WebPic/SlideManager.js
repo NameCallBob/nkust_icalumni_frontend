@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
-import AppModal from "components/common/AppModal";
-import { Button, Field, PageHeader, Toolbar, DataTable, Card, Badge, EmptyState } from "components/common/ui";
 import Axios from "common/Axios";
 import { toast } from "react-toastify";
 import { FaImage, FaEdit, FaTrash, FaToggleOn, FaToggleOff, FaInfoCircle, FaPlus, FaQuestionCircle, FaEye } from "react-icons/fa";
 import { getErrorMessage } from "../../../utils/errorMessage";
+import { Button, Field, PageHeader, Toolbar, DataTable, Card, Badge, EmptyState, Modal, Tooltip, Switch, Alert, FormField } from 'ui';
 
 const SlideManager = () => {
   const [slides, setSlides] = useState([]);
@@ -166,7 +165,7 @@ const SlideManager = () => {
     {
       key: "index",
       header: "#",
-      className: "w-12 text-base-content/50",
+      className: "w-12 text-fg-muted",
       hideOnMobile: true,
       render: (slide, index) => index + 1,
     },
@@ -174,7 +173,7 @@ const SlideManager = () => {
       key: "image",
       header: "縮圖",
       render: (slide) => (
-        <div className="h-14 w-24 overflow-hidden rounded-lg border border-base-300/70 bg-base-200">
+        <div className="h-14 w-24 overflow-hidden rounded-control border border-line bg-surface-muted">
           <img
             src={process.env.REACT_APP_BASE_URL + slide.image}
             alt={slide.title}
@@ -187,15 +186,15 @@ const SlideManager = () => {
     {
       key: "title",
       header: "標題",
-      render: (slide) => <span className="font-medium text-base-content">{slide.title}</span>,
+      render: (slide) => <span className="font-medium text-fg">{slide.title}</span>,
     },
     {
       key: "description",
       header: "描述",
       hideOnMobile: true,
       render: (slide) => (
-        <div className="max-w-xs truncate text-sm text-base-content/70">
-          {slide.description || <span className="text-base-content/40">(無描述)</span>}
+        <div className="max-w-xs truncate text-sm text-fg-muted">
+          {slide.description || <span className="text-fg-subtle">(無描述)</span>}
         </div>
       ),
     },
@@ -209,12 +208,12 @@ const SlideManager = () => {
             href={slide.link_url}
             target="_blank"
             rel="noopener noreferrer"
-            className="link link-primary text-sm no-underline"
+            className="text-sm text-brand no-underline hover:text-brand-strong"
           >
             {slide.link_url.length > 30 ? `${slide.link_url.substring(0, 30)}...` : slide.link_url}
           </a>
         ) : (
-          <span className="text-base-content/40">(無連結)</span>
+          <span className="text-fg-subtle">(無連結)</span>
         ),
     },
     {
@@ -232,31 +231,31 @@ const SlideManager = () => {
       className: "text-right",
       render: (slide) => (
         <div className="flex flex-wrap justify-end gap-1.5">
-          <div className="tooltip tooltip-top" data-tip="查看圖片">
-            <Button variant="ghost" size="sm" className="text-info" onClick={() => showImagePreview(slide)}>
+          <Tooltip tip="查看圖片">
+            <Button variant="ghost" size="sm" className="text-notice" onClick={() => showImagePreview(slide)}>
               <FaEye />
             </Button>
-          </div>
-          <div className="tooltip tooltip-top" data-tip="編輯圖片資訊">
-            <Button variant="ghost" size="sm" className="text-primary" onClick={() => handleShowModal(slide)}>
+          </Tooltip>
+          <Tooltip tip="編輯圖片資訊">
+            <Button variant="ghost" size="sm" className="text-brand" onClick={() => handleShowModal(slide)}>
               <FaEdit />
             </Button>
-          </div>
-          <div className="tooltip tooltip-top" data-tip={slide.active ? "停用此圖片" : "啟用此圖片"}>
+          </Tooltip>
+          <Tooltip tip={slide.active ? "停用此圖片" : "啟用此圖片"}>
             <Button
               variant="ghost"
               size="sm"
-              className={slide.active ? "text-warning" : "text-success"}
+              className={slide.active ? "text-warn" : "text-ok"}
               onClick={() => toggleActive(slide.id, slide.active)}
             >
               {slide.active ? <FaToggleOff /> : <FaToggleOn />}
             </Button>
-          </div>
-          <div className="tooltip tooltip-top" data-tip="刪除此圖片">
-            <Button variant="ghost" size="sm" className="text-error" onClick={() => confirmDelete(slide)}>
+          </Tooltip>
+          <Tooltip tip="刪除此圖片">
+            <Button variant="ghost" size="sm" className="text-danger" onClick={() => confirmDelete(slide)}>
               <FaTrash />
             </Button>
-          </div>
+          </Tooltip>
         </div>
       ),
     },
@@ -276,22 +275,23 @@ const SlideManager = () => {
       />
 
       {showHelp && (
-        <Card padding="md" className="mb-5 border-info/30 bg-info/5">
+        <Card padding="md" className="mb-5 border-notice/30 bg-notice-soft">
           <div className="flex items-start justify-between gap-3">
-            <h2 className="flex items-center gap-2 font-semibold text-base-content">
-              <FaInfoCircle className="text-info" /> 使用說明
+            <h2 className="flex items-center gap-2 font-semibold text-fg">
+              <FaInfoCircle className="text-notice" /> 使用說明
             </h2>
-            <button
+            <Button
               type="button"
-              className="btn btn-ghost btn-xs"
+              variant="ghost"
+              size="sm"
               onClick={() => setShowHelp(false)}
               aria-label="關閉"
             >
               ✕
-            </button>
+            </Button>
           </div>
-          <p className="mt-2 text-sm text-base-content/70">這裡可以管理網站首頁的輪播圖片。您可以：</p>
-          <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-base-content/70">
+          <p className="mt-2 text-sm text-fg-muted">這裡可以管理網站首頁的輪播圖片。您可以：</p>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5 text-sm text-fg-muted">
             <li>點擊「新增輪播圖片」按鈕來上傳新的圖片</li>
             <li>點擊「查看」按鈕預覽已上傳的圖片</li>
             <li>點擊「編輯」按鈕修改現有圖片的資訊</li>
@@ -303,16 +303,16 @@ const SlideManager = () => {
 
       <Toolbar
         left={
-          <p className="text-sm text-base-content/60">
-            共 <span className="font-semibold text-base-content">{slides.length}</span> 張輪播圖片
+          <p className="text-sm text-fg-muted">
+            共 <span className="font-semibold text-fg">{slides.length}</span> 張輪播圖片
           </p>
         }
         right={
-          <div className="tooltip tooltip-left" data-tip="顯示使用說明">
+          <Tooltip tip="顯示使用說明">
             <Button variant="outline" size="sm" onClick={() => setShowHelp(true)}>
               <FaQuestionCircle className="mr-1.5" /> 使用說明
             </Button>
-          </div>
+          </Tooltip>
         }
       />
 
@@ -338,7 +338,7 @@ const SlideManager = () => {
       />
 
       {/* 新增/編輯圖片的表單 */}
-      <AppModal
+      <Modal
         show={showModal}
         onHide={() => setShowModal(false)}
         title={currentSlide ? "編輯輪播圖片" : "新增輪播圖片"}
@@ -366,8 +366,8 @@ const SlideManager = () => {
         }
       >
         <div>
-          <div className="mb-3 border-b border-base-300 pb-2">
-            <h5 className="text-base-content/60 font-semibold">基本資訊</h5>
+          <div className="mb-3 border-b border-line pb-2">
+            <h5 className="text-fg-muted font-semibold">基本資訊</h5>
           </div>
 
           <Field
@@ -403,36 +403,33 @@ const SlideManager = () => {
             placeholder="請輸入完整網址，例如：https://www.example.com"
           />
 
-          <div className="mb-3 border-b border-base-300 pb-2">
-            <h5 className="text-base-content/60 font-semibold">圖片設定</h5>
+          <div className="mb-3 border-b border-line pb-2">
+            <h5 className="text-fg-muted font-semibold">圖片設定</h5>
           </div>
 
-          <div className="form-control w-full mb-4">
-            <label className="label pb-1">
-              <span className="label-text font-medium">上傳圖片 {!currentSlide && <span className="text-error">*</span>}</span>
-            </label>
-            <div className="border border-base-300 rounded p-3 text-center bg-base-200">
+          <FormField label={<>上傳圖片 {!currentSlide && <span className="text-danger">*</span>}</>} className="mb-4">
+            <div className="border border-line rounded-control p-3 text-center bg-surface-muted">
               {(formData.image || (currentSlide && currentSlide.image)) ? (
                 <div className="relative">
                   <img
                     src={formData.image || (process.env.REACT_APP_BASE_URL + currentSlide.image)}
                     alt="預覽"
-                    className="mb-3 rounded mx-auto max-h-[300px]"
+                    className="mb-3 rounded-control mx-auto max-h-[300px]"
                   />
                   <div className="absolute top-0 right-0 m-2">
-                    <button
+                    <Button
                       type="button"
-                      className="btn btn-circle btn-sm shadow bg-base-100"
+                      variant="soft" size="sm" iconOnly
                       onClick={() => setFormData({ ...formData, image: "" })}
                     >
-                      <FaTrash color="red" />
-                    </button>
+                      <FaTrash className="text-danger" />
+                    </Button>
                   </div>
                 </div>
               ) : (
                 <div className="py-3">
-                  <FaImage size={36} className="mb-2 text-base-content/60 mx-auto" />
-                  <p className="text-base-content/60">點擊下方按鈕選擇圖片</p>
+                  <FaImage size={36} className="mb-2 text-fg-muted mx-auto" />
+                  <p className="text-fg-muted">點擊下方按鈕選擇圖片</p>
                 </div>
               )}
 
@@ -452,43 +449,42 @@ const SlideManager = () => {
                   <FaImage className="mr-2" /> 選擇圖片檔案
                 </Button>
               </div>
-              <p className="text-base-content/60 text-sm mt-2">
+              <p className="text-fg-muted text-sm mt-2">
                 建議使用尺寸比例為 16:9 的橫式圖片，檔案大小不超過 2MB。
                 <br />
                 支援的檔案格式：JPG、PNG、GIF
               </p>
               {errors.image && (
-                <div className="alert alert-error mt-2 text-sm">
+                <Alert variant="error" className="mt-2 text-sm">
                   {errors.image}
-                </div>
+                </Alert>
               )}
             </div>
+          </FormField>
+
+          <div className="mb-3 border-b border-line pb-2">
+            <h5 className="text-fg-muted font-semibold">顯示設定</h5>
           </div>
 
-          <div className="mb-3 border-b border-base-300 pb-2">
-            <h5 className="text-base-content/60 font-semibold">顯示設定</h5>
-          </div>
-
-          <div className="form-control w-full mb-4">
+          <div className="flex w-full flex-col mb-4">
             <label className="flex items-center gap-2 cursor-pointer" htmlFor="active-switch">
-              <input
+              <Switch
                 type="checkbox"
                 id="active-switch"
-                className="toggle toggle-primary"
                 checked={formData.active}
                 onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
               />
-              <span className="label-text">立即啟用此圖片</span>
+              <span className="text-sm text-fg">立即啟用此圖片</span>
             </label>
-            <p className="text-base-content/60 text-sm ml-9 mt-1">
+            <p className="text-fg-muted text-sm ml-9 mt-1">
               啟用後，此圖片將會出現在網站輪播區域中。您可以隨時更改此設定。
             </p>
           </div>
         </div>
-      </AppModal>
+      </Modal>
 
       {/* 刪除確認對話框 */}
-      <AppModal
+      <Modal
         show={showDeleteConfirm}
         onHide={() => setShowDeleteConfirm(false)}
         title="確認刪除"
@@ -512,27 +508,27 @@ const SlideManager = () => {
         }
       >
         <div className="text-center py-3">
-          <FaTrash size={36} className="text-error mb-3 mx-auto" />
+          <FaTrash size={36} className="text-danger mb-3 mx-auto" />
           <h4 className="text-lg font-semibold">您確定要刪除這張圖片嗎？</h4>
           {slideToDelete && (
-            <div className="mt-3 text-base-content/60">
+            <div className="mt-3 text-fg-muted">
               <p><strong>標題：</strong> {slideToDelete.title}</p>
               <img
                 src={process.env.REACT_APP_BASE_URL + slideToDelete.image}
                 alt={slideToDelete.title}
-                className="rounded mt-2 mx-auto max-h-[150px]"
+                className="rounded-control mt-2 mx-auto max-h-[150px]"
               />
             </div>
           )}
-          <div className="alert alert-warning mt-3">
+          <Alert variant="warning" className="mt-3">
             <FaInfoCircle className="mr-2" />
             此操作無法復原，刪除後圖片將永久移除。
-          </div>
+          </Alert>
         </div>
-      </AppModal>
+      </Modal>
 
       {/* 圖片預覽對話框 */}
-      <AppModal
+      <Modal
         show={!!previewImage}
         onHide={() => setPreviewImage(null)}
         title={previewImage?.title || '圖片預覽'}
@@ -553,17 +549,17 @@ const SlideManager = () => {
               <img
                 src={process.env.REACT_APP_BASE_URL + previewImage.image}
                 alt={previewImage.title}
-                className="rounded mx-auto max-h-[60vh]"
+                className="rounded-control mx-auto max-h-[60vh]"
               />
               {previewImage.description && (
-                <div className="mt-3 text-base-content/60">
+                <div className="mt-3 text-fg-muted">
                   <p>{previewImage.description}</p>
                 </div>
               )}
             </>
           )}
         </div>
-      </AppModal>
+      </Modal>
     </div>
   );
 };

@@ -3,15 +3,13 @@ import Axios from 'common/Axios';
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import CompanyCard from 'components/User/search/Companycard';
-import { SkeletonCards } from 'components/common/skeleton';
 import SEO from 'SEO';
-import PageHero from 'components/common/PageHero';
 import {
   BsSearch, BsFilter, BsArrowDown, BsArrowUp,
   BsExclamationCircle, BsBuilding, BsList, BsGrid
 } from "react-icons/bs";
 import { handleImageError, getImageSrc } from '../../utils/imageDefaults';
-import { Badge, EmptyState, Button } from 'components/common/ui';
+import { Badge, EmptyState, Button, Card, Chip, Input, Select, SkeletonCards, PageHero } from 'ui';
 
 // 後端回傳 industry 為物件、職位為 positions、日期為 created_at_formatted，
 // 這裡統一補上畫面與排序使用的欄位。
@@ -162,31 +160,29 @@ const Search = () => {
   // 渲染視圖模式切換按鈕
   const renderViewToggle = () => {
     return (
-      <div className="flex items-center gap-1 rounded-xl border border-base-300 bg-base-100 p-1">
-        <button
+      <div className="flex items-center gap-1 rounded-control border border-line bg-surface p-1">
+        <Button
           type="button"
+          iconOnly
+          size="sm"
+          variant={viewMode === 'grid' ? 'primary' : 'ghost'}
           onClick={() => setViewMode('grid')}
           aria-label="網格檢視"
-          className={`inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm transition ${
-            viewMode === 'grid'
-              ? 'bg-primary text-primary-content shadow-sm'
-              : 'text-base-content/50 hover:text-primary'
-          }`}
+          className="!h-8 !w-8"
         >
           <BsGrid />
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
+          iconOnly
+          size="sm"
+          variant={viewMode === 'list' ? 'primary' : 'ghost'}
           onClick={() => setViewMode('list')}
           aria-label="列表檢視"
-          className={`inline-flex h-8 w-8 items-center justify-center rounded-lg text-sm transition ${
-            viewMode === 'list'
-              ? 'bg-primary text-primary-content shadow-sm'
-              : 'text-base-content/50 hover:text-primary'
-          }`}
+          className="!h-8 !w-8"
         >
           <BsList />
-        </button>
+        </Button>
       </div>
     );
   };
@@ -204,7 +200,7 @@ const Search = () => {
         <div
           className={`transition-opacity duration-300 ${showNoResults ? 'opacity-100' : 'opacity-0'}`}
         >
-          <div className="mx-auto max-w-xl rounded-2xl border border-base-300/70 bg-base-100 shadow-sm">
+          <div className="mx-auto max-w-xl rounded-card border border-line bg-surface shadow-soft">
             <EmptyState
               icon={<BsExclamationCircle className="h-7 w-7" />}
               title="找不到相關結果"
@@ -237,16 +233,17 @@ const Search = () => {
             )}
           </div>
           <div className="flex items-center gap-3">
-            <select
+            <Select
+              size="sm"
               value={sortBy}
               onChange={(e) => sortResults(e.target.value)}
-              className="select select-bordered select-sm rounded-xl bg-base-100 text-sm text-base-content/70 focus:border-primary"
+              className="!w-auto"
             >
               <option value="newest">最新</option>
               <option value="oldest">最舊</option>
               <option value="nameAsc">公司名稱 A-Z</option>
               <option value="nameDesc">公司名稱 Z-A</option>
-            </select>
+            </Select>
             <div className="hidden md:block">
               {renderViewToggle()}
             </div>
@@ -268,24 +265,26 @@ const Search = () => {
           // 列表視圖
           <div className="flex flex-col gap-3">
             {filteredResults.map((company, index) => (
-              <div
+              <Card
                 key={index}
+                padding="sm"
+                interactive
                 onClick={() => handleCardClick(company)}
-                className="group flex cursor-pointer gap-4 rounded-2xl border border-base-300/70 bg-base-100 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg"
+                className="group flex gap-4"
               >
                 <div className="shrink-0">
                   <img
                     src={getImageSrc(company.photo, 'company')}
                     alt={company.name}
-                    className="h-[72px] w-[100px] rounded-xl border border-base-300/70 object-cover"
+                    className="h-[72px] w-[100px] rounded-control border border-line object-cover"
                     onError={(e) => handleImageError(e, 'company')}
                   />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="mb-1.5 flex items-start justify-between gap-3">
-                    <h5 className="m-0 flex min-w-0 items-center gap-1.5 font-serif text-base font-bold text-base-content">
-                      <BsBuilding className="shrink-0 text-primary" />
-                      <span className="truncate group-hover:text-primary">{company.name}</span>
+                    <h5 className="m-0 flex min-w-0 items-center gap-1.5 font-serif text-base font-bold text-fg">
+                      <BsBuilding className="shrink-0 text-brand" />
+                      <span className="truncate group-hover:text-brand">{company.name}</span>
                     </h5>
                     {company.industry_title && (
                       <Badge variant="primary" className="shrink-0">
@@ -293,15 +292,15 @@ const Search = () => {
                       </Badge>
                     )}
                   </div>
-                  <p className="mb-1.5 line-clamp-1 text-sm text-base-content/60">
+                  <p className="mb-1.5 line-clamp-1 text-sm text-fg-muted">
                     {company.description || company.products || '暫無公司描述'}
                   </p>
-                  <div className="text-xs text-base-content/50">
+                  <div className="text-xs text-fg-subtle">
                     系友：{company.member_name}
                     {company.position && ` | 職位：${company.position}`}
                   </div>
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
         )}
@@ -310,7 +309,7 @@ const Search = () => {
   };
 
   return (
-    <div className="min-h-screen bg-base-200">
+    <div className="min-h-screen bg-surface">
       <SEO
         main={false}
         title="公司 查詢"
@@ -326,22 +325,22 @@ const Search = () => {
       />
 
       {/* Search & Filter Bar */}
-      <div className="sticky top-0 z-20 border-b border-base-300/70 bg-base-100/95 py-5 shadow-sm backdrop-blur">
+      <div className="sticky top-0 z-20 border-b border-line bg-surface/95 py-5 shadow-soft backdrop-blur">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <form onSubmit={handleInputSearch}>
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="relative flex-1">
-                <BsSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base-content/40" />
-                <input
+                <BsSearch className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-fg-subtle" />
+                <Input
                   type="text"
                   placeholder="輸入公司名稱、產品或關鍵字..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full rounded-xl border border-base-300 bg-base-100 py-2.5 pl-11 pr-4 text-sm text-base-content outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="pl-11"
                 />
               </div>
               <div className="sm:w-40">
-                <Button type="submit" variant="primary" className="w-full rounded-xl">
+                <Button type="submit" variant="primary" block>
                   <BsSearch className="mr-1" />
                   搜尋
                 </Button>
@@ -353,21 +352,18 @@ const Search = () => {
               {categories.map((category, index) => {
                 const isActive = category.id === selectedType || (category.id === 0 && selectedType === null);
                 return (
-                  <button
+                  <Chip
                     key={index}
                     type="button"
+                    active={isActive}
                     onClick={() => { setActiveCategory(index); handleTypeSearch(category.id); }}
-                    className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-medium transition ${
-                      isActive
-                        ? 'border-primary bg-primary text-primary-content shadow-sm'
-                        : 'border-base-300 bg-base-200 text-base-content/60 hover:border-primary/40 hover:text-primary'
-                    }`}
+                    className="shrink-0 whitespace-nowrap"
                   >
                     {category.title}
                     {category.count && (
                       <span className="ml-1.5 opacity-75">({category.count})</span>
                     )}
-                  </button>
+                  </Chip>
                 );
               })}
             </div>

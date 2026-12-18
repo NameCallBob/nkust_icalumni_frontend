@@ -3,9 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Users } from "lucide-react";
 import { BsArrowUp, BsArrowDown } from "react-icons/bs";
 import { toast } from "react-toastify";
-import AppModal from "components/common/AppModal";
-import { SkeletonTable } from "components/common/skeleton";
-import { Button, Field, Spinner, ModalSection, ModalGrid } from "components/common/ui";
+import { Modal, SkeletonTable, Button, Field, Spinner, ModalSection, ModalGrid, Checkbox, Input, Table, TableWrap } from 'ui';
 import { getErrorMessage } from "../../../utils/errorMessage";
 
 const AccountManageModal = ({ show, handleClose }) => {
@@ -189,7 +187,7 @@ const AccountManageModal = ({ show, handleClose }) => {
   };
 
   return (
-    <AppModal
+    <Modal
       show={show}
       onHide={handleCloseModal}
       size="xl"
@@ -247,9 +245,8 @@ const AccountManageModal = ({ show, handleClose }) => {
     >
       {/* 搜尋列 */}
       <div className="flex mb-4 gap-2">
-        <input
+        <Input
           type="text"
-          className="input input-bordered w-full"
           placeholder="輸入 Email 進行搜尋"
           value={searchEmail}
           onChange={(e) => setSearchEmail(e.target.value)}
@@ -273,8 +270,8 @@ const AccountManageModal = ({ show, handleClose }) => {
                       <BsArrowUp />
                   )}
                 </Button>
-                <div className="overflow-x-auto">
-                  <table className="table table-zebra table-sm">
+                <TableWrap>
+                  <Table zebra compact>
                     <thead>
                       <tr>
                         <th>Email</th>
@@ -286,7 +283,7 @@ const AccountManageModal = ({ show, handleClose }) => {
                     <tbody>
                       {users.map((user) => (
                         <tr key={user.id}>
-                          <td className={`font-medium ${user.is_active ? "text-success" : "text-error"}`}>
+                          <td className={`font-medium ${user.is_active ? "text-ok" : "text-danger"}`}>
                             {user.email}
                           </td>
                           <td>{user.is_active ? "啟用" : "停用"}</td>
@@ -312,8 +309,8 @@ const AccountManageModal = ({ show, handleClose }) => {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
-                </div>
+                  </Table>
+                </TableWrap>
                 <div className="flex justify-between">
                   <Button variant="secondary" disabled={!prevPageUrl} onClick={() => fetchUsers(prevPageUrl)}>
                     上一頁
@@ -341,16 +338,15 @@ const AccountManageModal = ({ show, handleClose }) => {
                 onChange={handleChange}
               />
               {/* 啟用 checkbox */}
-              <div className="form-control mb-4">
-                <label className="label cursor-pointer justify-start gap-2">
-                  <input
+              <div className="mb-4 flex flex-col">
+                <label className="flex cursor-pointer items-center justify-start gap-2 px-1 py-2">
+                  <Checkbox
                     type="checkbox"
-                    className="checkbox checkbox-primary"
                     name="isActive"
                     checked={formData.isActive}
                     onChange={handleChange}
                   />
-                  <span className="label-text">啟用</span>
+                  <span className="text-sm text-fg">啟用</span>
                 </label>
               </div>
               <Field
@@ -373,7 +369,7 @@ const AccountManageModal = ({ show, handleClose }) => {
           </ModalSection>
         </div>
       </div>
-    </AppModal>
+    </Modal>
   );
 };
 

@@ -4,15 +4,9 @@ import { useParams } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
 import { ChevronLeft, ChevronRight, Image as ImageIcon } from 'lucide-react';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 import Axios from 'common/Axios';
-import AppModal from 'components/common/AppModal';
-import { Skeleton, SkeletonImage, SkeletonText } from 'components/common/skeleton';
 import SEO from 'SEO';
-import PageHero from 'components/common/PageHero';
-import { Section, Card, EmptyState } from 'components/common/ui';
+import { Section, Card, EmptyState, Prose, Modal, PageHero, Skeleton, SkeletonImage, SkeletonText } from 'ui';
 
 /**
  * 圖片輪播元件 - 提供圖片展示與放大功能
@@ -59,8 +53,8 @@ const ImageSlider = ({ images, title }) => {
       {/* 只有當有標題且有圖片時才顯示標題 */}
       {title && (
         <div className="mt-10 mb-4 flex items-center gap-3">
-          <span className="h-6 w-1.5 rounded-full bg-primary" />
-          <h4 className="font-serif text-xl sm:text-2xl font-bold text-primary">{title}</h4>
+          <span className="h-6 w-1.5 rounded-chip bg-brand" />
+          <h4 className="font-serif text-xl sm:text-2xl font-bold text-brand">{title}</h4>
         </div>
       )}
 
@@ -70,20 +64,14 @@ const ImageSlider = ({ images, title }) => {
           modules={[Navigation, Pagination]}
           navigation={images.length > 1}
           pagination={images.length > 1 ? { clickable: true } : false}
-          className="image-slider"
         >
           {images.map((image, index) => (
             <SwiperSlide key={index}>
-              <div className="group relative bg-slate-50">
+              <div className="group relative bg-surface-muted">
                 <img
-                  className="block w-full transition-transform duration-300 group-hover:scale-[1.01]"
+                  className="block h-[420px] w-full cursor-zoom-in object-contain transition-transform duration-calm group-hover:scale-[1.01]"
                   src={image}
                   alt={`圖片-${index + 1}`}
-                  style={{
-                    height: '420px',
-                    objectFit: 'contain',
-                    cursor: 'zoom-in',
-                  }}
                   onClick={() => handleImageClick(image, index)}
                   onError={(e) => {
                     e.target.onerror = null;
@@ -97,13 +85,13 @@ const ImageSlider = ({ images, title }) => {
         </Swiper>
       </Card>
       {images.length > 1 && (
-        <p className="mt-3 text-center text-sm text-base-content/50">
+        <p className="mt-3 text-center text-sm text-fg-subtle">
           點擊圖片可放大查看 ({currentIndex + 1}/{images.length})
         </p>
       )}
 
       {/* 改進的放大模式 */}
-      <AppModal
+      <Modal
         show={showModal}
         onHide={handleCloseModal}
         size="xl"
@@ -112,15 +100,11 @@ const ImageSlider = ({ images, title }) => {
         icon={<ImageIcon size={18} />}
       >
         {modalImage && (
-          <div className="relative bg-black">
+          <div className="relative bg-fg">
             <img
               src={modalImage}
               alt="放大圖片"
-              style={{
-                width: '100%',
-                maxHeight: '80vh',
-                objectFit: 'contain',
-              }}
+              className="w-full max-h-[80vh] object-contain"
             />
 
             {images.length > 1 && (
@@ -128,7 +112,7 @@ const ImageSlider = ({ images, title }) => {
                 {/* 上一張/下一張按鈕 */}
                 <button
                   type="button"
-                  className="absolute top-1/2 left-0 -translate-y-1/2 flex items-center justify-center h-full w-[10%] text-white/80 hover:text-white transition-colors"
+                  className="absolute top-1/2 left-0 -translate-y-1/2 flex items-center justify-center h-full w-[10%] text-fg-on-brand/80 hover:text-fg-on-brand transition-colors"
                   onClick={handlePrev}
                   aria-label="上一張"
                 >
@@ -136,7 +120,7 @@ const ImageSlider = ({ images, title }) => {
                 </button>
                 <button
                   type="button"
-                  className="absolute top-1/2 right-0 -translate-y-1/2 flex items-center justify-center h-full w-[10%] text-white/80 hover:text-white transition-colors"
+                  className="absolute top-1/2 right-0 -translate-y-1/2 flex items-center justify-center h-full w-[10%] text-fg-on-brand/80 hover:text-fg-on-brand transition-colors"
                   onClick={handleNext}
                   aria-label="下一張"
                 >
@@ -144,14 +128,14 @@ const ImageSlider = ({ images, title }) => {
                 </button>
 
                 {/* 圖片計數器 */}
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 pb-3 text-white">
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 pb-3 text-fg-on-brand">
                   {currentIndex + 1} / {images.length}
                 </div>
               </>
             )}
           </div>
         )}
-      </AppModal>
+      </Modal>
     </>
   );
 };
@@ -203,7 +187,7 @@ const EventDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] bg-base-200">
+      <div className="min-h-[60vh] bg-surface">
         <div className="mx-auto w-full max-w-5xl space-y-6 px-4 py-10" role="status" aria-label="載入中" aria-busy="true">
           <Skeleton className="h-9 w-2/3" />
           <SkeletonImage />
@@ -215,7 +199,7 @@ const EventDetail = () => {
 
   if (error) {
     return (
-      <div className="min-h-[60vh] bg-base-200">
+      <div className="min-h-[60vh] bg-surface">
         <Section width="narrow">
           <EmptyState title="載入失敗" description={error} />
         </Section>
@@ -225,7 +209,7 @@ const EventDetail = () => {
 
   if (!event) {
     return (
-      <div className="min-h-[60vh] bg-base-200">
+      <div className="min-h-[60vh] bg-surface">
         <Section width="narrow">
           <EmptyState title="找不到活動資訊" description="此活動可能已下架或網址有誤。" />
         </Section>
@@ -234,7 +218,7 @@ const EventDetail = () => {
   }
 
   return (
-    <div className="bg-white">
+    <div className="bg-surface">
       <SEO
         main={false}
         title={event.title}
@@ -249,17 +233,10 @@ const EventDetail = () => {
       <Section width="narrow" className="pt-8 sm:pt-12">
         {/* 活動內容區塊 */}
         <Card padding="lg">
-          <div
+          <Prose
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(event.content) }}
-            className="max-w-none break-words leading-relaxed text-base-content/80
-              [&_h1]:font-serif [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-primary [&_h1]:mt-6 [&_h1]:mb-3
-              [&_h2]:font-serif [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-primary [&_h2]:mt-6 [&_h2]:mb-3
-              [&_h3]:font-serif [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-primary [&_h3]:mt-5 [&_h3]:mb-2
-              [&_p]:my-3 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2
-              [&_img]:rounded-xl [&_img]:my-4 [&_img]:mx-auto [&_img]:max-w-full
-              [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:my-3 [&_li]:my-1
-              [&_blockquote]:border-l-4 [&_blockquote]:border-secondary [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-base-content/60"
-          ></div>
+            className="max-w-none"
+          />
         </Card>
 
         {/* 大圖展示區塊 - 只有存在大圖時才渲染 */}

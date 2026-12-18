@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { PageHeader, Card } from 'components/common/ui';
 import IndustryCRUD from 'components/Manage/Other/IndustryMana';
 import AlumniPositionCRUD from 'components/Manage/Other/PositionMana';
 import { Settings, Factory, UserCog } from 'lucide-react';
 import useRWD from 'hooks/useRWD';
-import { SkeletonTable } from 'components/common/skeleton';
+import { PageHeader, Card, SkeletonTable } from 'ui';
 
 const OtherManage = () => {
     const [activeKey, setActiveKey] = useState('industry');
@@ -58,7 +57,7 @@ const OtherManage = () => {
           {/* 分頁標籤：深藍底線高亮 */}
           <div
             role="tablist"
-            className="flex border-b border-base-200"
+            className="flex border-b border-line"
           >
             {tabs.map((tab) => {
               const isActive = activeKey === tab.key;
@@ -71,16 +70,16 @@ const OtherManage = () => {
                   onClick={() => handleTabChange(tab.key)}
                   className={`relative flex flex-1 items-center justify-center gap-2 px-4 py-4 text-sm font-medium transition-colors sm:flex-none sm:px-6 ${
                     isActive
-                      ? 'text-primary'
-                      : 'text-base-content/55 hover:text-base-content hover:bg-base-200/40'
+                      ? 'text-brand'
+                      : 'text-fg-muted hover:text-fg hover:bg-surface-muted/40'
                   }`}
                 >
-                  <span className={isActive ? 'text-primary' : 'text-base-content/40'}>
+                  <span className={isActive ? 'text-brand' : 'text-fg-subtle'}>
                     {tab.icon}
                   </span>
                   <span>{tab.label}</span>
                   {isActive && (
-                    <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-primary sm:inset-x-4" />
+                    <span className="absolute inset-x-3 -bottom-px h-0.5 rounded-chip bg-brand sm:inset-x-4" />
                   )}
                 </button>
               );

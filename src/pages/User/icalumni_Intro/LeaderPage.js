@@ -1,17 +1,11 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import DOMPurify from 'dompurify';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-
-import { Section, EmptyState } from 'components/common/ui';
-import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
+import { Section, Card, EmptyState, Prose, PageHero, SkeletonImage, SkeletonText } from 'ui';
 import { ImageOff, AlertTriangle, Images } from 'lucide-react';
 import Axios from 'common/Axios';
 import { getImageSrc } from 'utils/imageDefaults';
 import React, { useState, useEffect } from 'react';
-import PageHero from 'components/common/PageHero';
 import Reveal from 'components/common/Reveal';
 
 const LeaderPage = () => {
@@ -61,9 +55,9 @@ const LeaderPage = () => {
 
   if (error) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center bg-base-100 px-4">
+      <div className="min-h-[60vh] flex items-center justify-center bg-surface px-4">
         <EmptyState
-          icon={<AlertTriangle className="h-8 w-8 text-error" />}
+          icon={<AlertTriangle className="h-8 w-8 text-danger" />}
           title="載入失敗"
           description={error}
         />
@@ -72,7 +66,7 @@ const LeaderPage = () => {
   }
 
   return (
-    <div className="bg-base-100">
+    <div className="bg-surface">
       <PageHero
         eyebrow="NKUST 智慧商務系友會"
         title="理事長的話"
@@ -91,11 +85,11 @@ const LeaderPage = () => {
               pauseOnMouseEnter: true,
             }}
             loop={slides.largeImages.length > 1}
-            className="leader-carousel rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/5"
+            className="rounded-card overflow-hidden shadow-pop ring-1 ring-line"
           >
             {slides.largeImages.map((image, index) => (
               <SwiperSlide key={`large-${index}`}>
-                <div className="relative aspect-[16/7] w-full bg-base-200">
+                <div className="relative aspect-[16/7] w-full bg-surface-muted">
                   <img
                     className="absolute inset-0 h-full w-full object-cover"
                     src={getImageSrc(image.file)}
@@ -103,8 +97,8 @@ const LeaderPage = () => {
                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                   />
                   {image.caption && (
-                    <div className="absolute inset-x-0 bottom-0 z-[5] bg-gradient-to-t from-[#0f172a]/85 via-[#0f172a]/40 to-transparent px-6 pb-6 pt-12">
-                      <h3 className="font-serif text-lg sm:text-2xl font-bold text-white drop-shadow">
+                    <div className="absolute inset-x-0 bottom-0 z-[5] bg-gradient-to-t from-fg/85 via-fg/40 to-transparent px-6 pb-6 pt-12">
+                      <h3 className="font-serif text-lg sm:text-2xl font-bold text-fg-on-brand drop-shadow">
                         {image.caption}
                       </h3>
                     </div>
@@ -114,21 +108,21 @@ const LeaderPage = () => {
             ))}
           </Swiper>
         ) : (
-          <div className="rounded-2xl border border-base-200 bg-base-100 shadow-sm">
+          <Card padding="none">
             <EmptyState
               icon={<ImageOff className="h-8 w-8" />}
               title="無展示圖片"
               description="目前尚未上傳形象主視覺。"
             />
-          </div>
+          </Card>
         )}
       </div>
 
       {/* 內文 */}
       <Section width="narrow" className="pt-10 sm:pt-14 pb-4">
-        <Reveal className="rounded-2xl bg-white p-6 sm:p-10 shadow-sm ring-1 ring-base-200">
-          <div
-            className="prose prose-slate max-w-none break-words leading-[1.8] text-base-content/90 prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-img:rounded-xl"
+        <Reveal className="rounded-card bg-surface p-6 sm:p-10 shadow-soft ring-1 ring-line">
+          <Prose
+            className="max-w-none leading-[1.8]"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyContent) }}
           />
         </Reveal>
@@ -139,11 +133,14 @@ const LeaderPage = () => {
         {slides.smallImages.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {slides.smallImages.map((image, index) => (
-              <figure
+              <Card
+                as="figure"
                 key={`small-${index}`}
-                className="group overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-base-200 card-lift"
+                padding="none"
+                hover
+                className="group overflow-hidden"
               >
-                <div className="flex items-center justify-center bg-base-200/60 p-3">
+                <div className="flex items-center justify-center bg-surface-muted p-3">
                   <img
                     className="max-h-[420px] w-full object-contain transition duration-300 group-hover:scale-[1.02]"
                     src={getImageSrc(image.file)}
@@ -152,11 +149,11 @@ const LeaderPage = () => {
                   />
                 </div>
                 {image.caption && (
-                  <figcaption className="px-4 py-3 text-center text-sm font-medium text-base-content/70 break-words">
+                  <figcaption className="px-4 py-3 text-center text-sm font-medium text-fg-muted break-words">
                     {image.caption}
                   </figcaption>
                 )}
-              </figure>
+              </Card>
             ))}
           </div>
         ) : (

@@ -1,0 +1,75 @@
+/* base.css — 最小 reset + 排版。只用元素選擇器，不得出現 class 選擇器；原始值一律走 tokens。 */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  /* 預設圖（橫幅 logo）：完整顯示，不被 object-cover 裁切 */
+  img[src*="/static/media/logo."],
+  img[src^="data:image/png"][alt*="logo"] {
+    object-fit: contain !important; /* 需覆蓋 Tailwind object-cover utility */
+    padding: 1.5rem;
+    background: rgb(var(--c-surface));
+  }
+  body {
+    background: rgb(var(--c-surface));
+    color: rgb(var(--c-fg));
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  a {
+    color: inherit;
+  }
+  ::selection {
+    background: rgb(var(--c-brand) / 0.18);
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-brand));
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+}
+
+/* 共用 keyframes（Productlist / FeaturedAlumni 以 inline animation 名稱引用） */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fa-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

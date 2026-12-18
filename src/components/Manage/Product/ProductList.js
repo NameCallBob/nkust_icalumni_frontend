@@ -1,15 +1,10 @@
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 import { FaPen, FaTrash, FaEye, FaCheck, FaTimes, FaCalendarAlt, FaImage } from 'react-icons/fa';
 import { ChevronLeft, ChevronRight, PackageSearch } from 'lucide-react';
 import Tippy from '@tippyjs/react';
-import 'tippy.js/dist/tippy.css';
-import { SkeletonCards } from 'components/common/skeleton';
-import { Button, Card, Badge, EmptyState } from 'components/common/ui';
+import { SkeletonCards, Button, Card, Badge, EmptyState } from 'ui';
 import { handleImageError, getImageSrc } from '../../../utils/imageDefaults';
 
 const ProductList = ({
@@ -76,7 +71,7 @@ const ProductList = ({
                         className="flex flex-col overflow-hidden"
                     >
                         {/* 圖片輪播區 */}
-                        <div className="relative bg-slate-50">
+                        <div className="relative bg-surface-muted">
                             <Swiper
                                 modules={[Navigation, Pagination]}
                                 navigation
@@ -86,7 +81,7 @@ const ProductList = ({
                                 {product.images && product.images.length > 0 ? (
                                     product.images.map((image, index) => (
                                         <SwiperSlide key={index}>
-                                            <div className="flex h-52 items-center justify-center bg-slate-50">
+                                            <div className="flex h-52 items-center justify-center bg-surface-muted">
                                                 <img
                                                     className="max-h-52 max-w-full object-contain"
                                                     src={getImageSrc(getImageUrl(image), 'product')}
@@ -95,7 +90,7 @@ const ProductList = ({
                                                 />
                                             </div>
                                             {index === 0 && (
-                                                <span className="absolute left-3 top-3 z-10 inline-flex items-center rounded-full bg-[#2563eb] px-2.5 py-0.5 text-xs font-medium text-white shadow-sm">
+                                                <span className="absolute left-3 top-3 z-10 inline-flex items-center rounded-chip bg-brand px-2.5 py-0.5 text-xs font-medium text-fg-on-brand shadow-soft">
                                                     主圖
                                                 </span>
                                             )}
@@ -103,15 +98,15 @@ const ProductList = ({
                                     ))
                                 ) : (
                                     <SwiperSlide>
-                                        <div className="flex h-52 items-center justify-center bg-slate-100">
-                                            <FaImage size={40} className="text-base-content/30" />
+                                        <div className="flex h-52 items-center justify-center bg-surface-sunken">
+                                            <FaImage size={40} className="text-fg-subtle" />
                                         </div>
                                     </SwiperSlide>
                                 )}
                             </Swiper>
 
                             <div className="absolute right-3 top-3 z-10">
-                                <Badge variant={product.is_active ? 'success' : 'error'} className="gap-1 shadow-sm">
+                                <Badge variant={product.is_active ? 'success' : 'error'} className="gap-1 shadow-soft">
                                     {product.is_active ? (
                                         <><FaCheck /> 已啟用</>
                                     ) : (
@@ -124,7 +119,7 @@ const ProductList = ({
                         {/* 內容區 */}
                         <div className="flex flex-1 flex-col p-5">
                             <h3
-                                className="line-clamp-2 cursor-pointer text-base font-semibold text-[#0f172a] transition-colors hover:text-[#1d4ed8]"
+                                className="line-clamp-2 cursor-pointer text-base font-semibold text-fg transition-colors hover:text-brand"
                                 onClick={() => onProductClick(product)}
                             >
                                 {product.name}
@@ -134,16 +129,16 @@ const ProductList = ({
                                 <Badge variant="primary">{product.category_name || '未分類'}</Badge>
                             </div>
 
-                            <p className="mt-3 line-clamp-3 min-h-[3.75rem] text-sm text-base-content/60">
+                            <p className="mt-3 line-clamp-3 min-h-[3.75rem] text-sm text-fg-muted">
                                 {truncateText(product.description)}
                             </p>
 
-                            <div className="mt-auto flex items-center gap-1.5 pt-3 text-xs text-base-content/50">
+                            <div className="mt-auto flex items-center gap-1.5 pt-3 text-xs text-fg-subtle">
                                 <FaCalendarAlt />
                                 {formatDate(product.created_at)}
                             </div>
 
-                            <div className="mt-4 flex items-center justify-between border-t border-base-300/60 pt-4">
+                            <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
                                 <Tippy content="查看詳情">
                                     <Button
                                         variant="outline"
@@ -225,7 +220,7 @@ const ProductList = ({
                                 (page === currentPage + 2 && currentPage < totalPages - 2)
                             ) {
                                 return (
-                                    <span key={page} className="px-2 text-base-content/40">
+                                    <span key={page} className="px-2 text-fg-subtle">
                                         …
                                     </span>
                                 );

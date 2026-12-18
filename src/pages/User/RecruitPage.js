@@ -1,19 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination as SwiperPagination, Navigation } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/pagination';
-import 'swiper/css/navigation';
-import AppModal from 'components/common/AppModal';
 import Axios from 'common/Axios';
-import { SkeletonCards, SkeletonText, Skeleton } from 'components/common/skeleton';
 // 預防 XSS 攻擊
 import DOMPurify from 'dompurify';
 import SEO from 'SEO';
-import PageHero from 'components/common/PageHero';
 import { handleImageError, getImageSrc } from '../../utils/imageDefaults';
 import { BsCalendar, BsCalendarX, BsBuilding, BsEnvelope, BsTelephone, BsPerson } from 'react-icons/bs';
-import { Card, Button, Badge, EmptyState, ModalSection, ModalGrid, InfoItem } from 'components/common/ui';
+import { Card, Button, Badge, Alert, EmptyState, Modal, ModalSection, ModalGrid, InfoItem, PageGroup, PageButton, TableWrap, Table, Prose, PageHero, SkeletonCards, SkeletonText, Skeleton } from 'ui';
 import { Briefcase, Table2 } from 'lucide-react';
 
 function RecruitPage() {
@@ -108,62 +102,62 @@ function RecruitPage() {
     // 添加首頁按鈕
     if (startPage > 1) {
       items.push(
-        <button key="first" type="button" className="join-item btn btn-sm" onClick={() => handlePageChange(1)}>«</button>
+        <PageButton key="first" type="button" onClick={() => handlePageChange(1)}>«</PageButton>
       );
     }
 
     // 添加上一頁按鈕
     if (currentPage > 1) {
       items.push(
-        <button key="prev" type="button" className="join-item btn btn-sm" onClick={() => handlePageChange(currentPage - 1)}>‹</button>
+        <PageButton key="prev" type="button" onClick={() => handlePageChange(currentPage - 1)}>‹</PageButton>
       );
     }
 
     // 添加頁碼
     for (let number = startPage; number <= endPage; number++) {
       items.push(
-        <button
+        <PageButton
           key={number}
           type="button"
-          className={`join-item btn btn-sm ${number === currentPage ? 'btn-active btn-primary' : ''}`}
+          active={number === currentPage}
           onClick={() => handlePageChange(number)}
         >
           {number}
-        </button>
+        </PageButton>
       );
     }
 
     // 添加下一頁按鈕
     if (currentPage < totalPages) {
       items.push(
-        <button key="next" type="button" className="join-item btn btn-sm" onClick={() => handlePageChange(currentPage + 1)}>›</button>
+        <PageButton key="next" type="button" onClick={() => handlePageChange(currentPage + 1)}>›</PageButton>
       );
     }
 
     // 添加末頁按鈕
     if (endPage < totalPages) {
       items.push(
-        <button key="last" type="button" className="join-item btn btn-sm" onClick={() => handlePageChange(totalPages)}>»</button>
+        <PageButton key="last" type="button" onClick={() => handlePageChange(totalPages)}>»</PageButton>
       );
     }
 
     return (
       <div className="flex justify-center mt-8">
-        <div className="join shadow-sm">{items}</div>
+        <PageGroup className="shadow-soft">{items}</PageGroup>
       </div>
     );
   };
 
   // 表格視圖
   const renderTableView = () => (
-    <div className="overflow-x-auto rounded-2xl border border-base-300/70 bg-base-100 shadow-sm">
-      <table className="table">
+    <TableWrap>
+      <Table>
         <thead>
-          <tr className="bg-base-200/60 text-base-content/60 text-xs uppercase tracking-wider">
-            <th className="hidden md:table-cell">編號</th>
+          <tr className="text-xs uppercase tracking-wider">
+            <th className="max-md:hidden">編號</th>
             <th>職位</th>
             <th>公司</th>
-            <th className="hidden md:table-cell">發布時間</th>
+            <th className="max-md:hidden">發布時間</th>
             <th>截止時間</th>
           </tr>
         </thead>
@@ -172,26 +166,26 @@ function RecruitPage() {
             <tr
               key={job.id}
               onClick={() => handleShow(job)}
-              className="hover cursor-pointer transition-colors"
+              className="cursor-pointer transition-colors"
             >
-              <td className="hidden md:table-cell text-base-content/50">{(currentPage - 1) * jobsPerPage + index + 1}</td>
+              <td className="max-md:hidden text-fg-subtle">{(currentPage - 1) * jobsPerPage + index + 1}</td>
               <td>
-                <span className="font-semibold text-base-content">{job.title}</span>
+                <span className="font-semibold text-fg">{job.title}</span>
                 {isDeadlineSoon(job.deadline) && (
                   <Badge variant="warning" className="ml-2 align-middle">即將截止</Badge>
                 )}
               </td>
               <td>
-                <span className="inline-flex items-center gap-1.5 font-medium text-primary">
+                <span className="inline-flex items-center gap-1.5 font-medium text-brand">
                   {job.company_name}
                 </span>
               </td>
-              <td className="hidden md:table-cell text-sm text-base-content/60">
+              <td className="max-md:hidden text-sm text-fg-muted">
                 <span className="inline-flex items-center gap-1.5">
                   {job.release_date}
                 </span>
               </td>
-              <td className="text-sm text-base-content/60">
+              <td className="text-sm text-fg-muted">
                 <span className="inline-flex items-center gap-1.5">
                   {job.deadline}
                 </span>
@@ -199,8 +193,8 @@ function RecruitPage() {
             </tr>
           ))}
         </tbody>
-      </table>
-    </div>
+      </Table>
+    </TableWrap>
   );
 
   // 卡片視圖（適合行動裝置）
@@ -212,11 +206,11 @@ function RecruitPage() {
           hover
           padding="none"
           onClick={() => handleShow(job)}
-          className="card-lift group flex h-full cursor-pointer flex-col overflow-hidden"
+          className="group flex h-full cursor-pointer flex-col overflow-hidden"
         >
           <div className="flex-1 p-5 sm:p-6">
             <div className="mb-3 flex items-start justify-between gap-2">
-              <h3 className="font-serif text-lg font-bold leading-snug text-base-content break-words">
+              <h3 className="font-serif text-lg font-bold leading-snug text-fg break-words">
                 {job.title}
               </h3>
               {isDeadlineSoon(job.deadline) && (
@@ -224,11 +218,11 @@ function RecruitPage() {
               )}
             </div>
 
-            <div className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
+            <div className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand">
               <span className="break-words">{job.company_name}</span>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-base-content/60">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-fg-muted">
               <span className="inline-flex items-center gap-1.5">
                 發布: {job.release_date}
               </span>
@@ -238,7 +232,7 @@ function RecruitPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-center gap-1.5 border-t border-base-200 bg-base-200/40 px-5 py-3 text-sm font-semibold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-content">
+          <div className="flex items-center justify-center gap-1.5 border-t border-line bg-surface-muted px-5 py-3 text-sm font-semibold text-brand transition-colors group-hover:bg-brand group-hover:text-fg-on-brand">
             查看詳情
           </div>
         </Card>
@@ -247,7 +241,7 @@ function RecruitPage() {
   );
 
   return (
-    <div className="min-h-screen bg-base-200">
+    <div className="min-h-screen bg-surface">
       <SEO
         main={false}
         title="招募查詢"
@@ -266,33 +260,28 @@ function RecruitPage() {
         {/* View Toggle */}
         <div className="mb-6 flex items-center justify-end">
           <div
-            className="inline-flex rounded-xl border border-base-300/70 bg-base-100 p-1 shadow-sm"
+            className="inline-flex rounded-control border border-line bg-surface p-1 shadow-soft"
             role="group"
             aria-label="切換視圖"
           >
-            <button
+            <Button
               type="button"
+              size="sm"
+              variant={viewMode === 'table' ? 'primary' : 'ghost'}
               onClick={() => setViewMode('table')}
-              className={`hidden items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-colors md:inline-flex ${
-                viewMode === 'table'
-                  ? 'bg-primary text-primary-content shadow-sm'
-                  : 'text-base-content/60 hover:text-base-content'
-              }`}
+              className="hidden md:inline-flex"
             >
               <Table2 className="h-4 w-4" />
               表格視圖
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
+              size="sm"
+              variant={viewMode === 'card' ? 'primary' : 'ghost'}
               onClick={() => setViewMode('card')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                viewMode === 'card'
-                  ? 'bg-primary text-primary-content shadow-sm'
-                  : 'text-base-content/60 hover:text-base-content'
-              }`}
             >
               {window.innerWidth >= 768 ? '卡片視圖' : '視圖'}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -303,12 +292,13 @@ function RecruitPage() {
 
         {/* 錯誤訊息 */}
         {error && !loading && (
-          <div
-            className="flex items-center justify-center gap-2 rounded-2xl border border-error/30 bg-error/5 px-4 py-4 text-center font-medium text-error"
+          <Alert
+            variant="error"
+            className="items-center justify-center py-4 text-center font-medium"
             role="alert"
           >
             {error}
-          </div>
+          </Alert>
         )}
 
         {/* 無職位訊息 */}
@@ -331,7 +321,7 @@ function RecruitPage() {
         )}
 
         {/* 職位詳情模態框 */}
-        <AppModal
+        <Modal
           show={show}
           onHide={handleClose}
           size="lg"
@@ -343,12 +333,14 @@ function RecruitPage() {
                 關閉
               </Button>
               {!detailLoading && selectedJob.contact && selectedJob.contact.email && (
-                <a
+                <Button
+                  as="a"
                   href={`mailto:${selectedJob.contact.email}?subject=應徵${selectedJob.title}職位`}
-                  className="btn btn-primary btn-sm"
+                  variant="primary"
+                  size="sm"
                 >
                   立即應徵
-                </a>
+                </Button>
               )}
             </>
           }
@@ -367,7 +359,7 @@ function RecruitPage() {
               <ModalGrid cols={2} className="gap-y-6">
                 <ModalSection title="基本資訊">
                   <InfoItem icon={<BsBuilding />} label="公司名稱">
-                    <span className="text-primary">{selectedJob.company_name || '—'}</span>
+                    <span className="text-brand">{selectedJob.company_name || '—'}</span>
                   </InfoItem>
                   <InfoItem icon={<BsCalendar />} label="發布時間">{selectedJob.release_date}</InfoItem>
                   <InfoItem icon={<BsCalendarX />} label="截止時間">{selectedJob.deadline}</InfoItem>
@@ -379,7 +371,7 @@ function RecruitPage() {
                   </InfoItem>
                   <InfoItem icon={<BsEnvelope />} label="Email" className="break-all">
                     {selectedJob.contact && selectedJob.contact.email
-                      ? <a href={`mailto:${selectedJob.contact.email}`} className="text-primary hover:underline">{selectedJob.contact.email}</a>
+                      ? <a href={`mailto:${selectedJob.contact.email}`} className="text-brand hover:underline">{selectedJob.contact.email}</a>
                       : '未提供'}
                   </InfoItem>
                   <InfoItem icon={<BsTelephone />} label="電話">
@@ -389,8 +381,8 @@ function RecruitPage() {
               </ModalGrid>
 
               <ModalSection title="職位詳細資訊">
-                <div
-                  className="prose prose-sm max-w-none text-base-content/80 break-words"
+                <Prose
+                  className="max-w-none text-sm"
                   dangerouslySetInnerHTML={{
                     __html: DOMPurify.sanitize(selectedJob.intro),
                   }}
@@ -401,14 +393,14 @@ function RecruitPage() {
               {selectedJob.images && selectedJob.images.length > 0 && (
                 <ModalSection title="公司環境照片">
                   <Swiper
-                    className="overflow-hidden rounded-2xl"
+                    className="overflow-hidden rounded-card"
                     modules={[SwiperPagination, Navigation]}
                     pagination={selectedJob.images.length > 1 ? { clickable: true } : false}
                     navigation={selectedJob.images.length > 1}
                   >
                     {selectedJob.images.map((image, index) => (
                       <SwiperSlide key={index}>
-                        <div className="aspect-video w-full overflow-hidden bg-base-200">
+                        <div className="aspect-video w-full overflow-hidden bg-surface-sunken">
                           <img
                             className="h-full w-full object-cover"
                             src={getImageSrc(process.env.REACT_APP_BASE_URL + image.image, 'company')}
@@ -423,7 +415,7 @@ function RecruitPage() {
               )}
             </>
           )}
-        </AppModal>
+        </Modal>
       </div>
     </div>
   );

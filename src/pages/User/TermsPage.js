@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BsChevronUp, BsChevronDown, BsArrowUp } from 'react-icons/bs';
-import { Card, Badge } from 'components/common/ui';
-import PageHero from 'components/common/PageHero';
+import { Card, Badge, PageHero } from 'ui';
 import Reveal from 'components/common/Reveal';
 
 const TermsAndConditionsPage = () => {
@@ -89,24 +88,24 @@ const TermsAndConditionsPage = () => {
   // ── presentation helpers（純樣式，無邏輯） ──
   const ArticleBlock = ({ heading, children }) => (
     <article className="mb-8 last:mb-0">
-      <h3 className="font-serif text-lg sm:text-xl font-bold text-primary flex items-center gap-3">
-        <span className="inline-block h-5 w-1 rounded-full bg-secondary" />
+      <h3 className="font-serif text-lg sm:text-xl font-bold text-brand flex items-center gap-3">
+        <span className="inline-block h-5 w-1 rounded-chip bg-brand" />
         {heading}
       </h3>
-      <div className="mt-3 pl-4 space-y-3 text-[15px] leading-7 text-base-content/80 border-l border-base-200">
+      <div className="mt-3 pl-4 space-y-3 text-[15px] leading-7 text-fg-muted border-l border-line">
         {children}
       </div>
     </article>
   );
 
   const NoticeList = ({ children }) => (
-    <ul className="my-3 space-y-2 rounded-xl bg-primary/5 border border-primary/10 p-4 text-base-content/80">
+    <ul className="my-3 space-y-2 rounded-control bg-brand-soft border border-brand/10 p-4 text-fg-muted">
       {children}
     </ul>
   );
 
   return (
-    <div className="min-h-screen bg-base-200">
+    <div className="min-h-screen bg-surface">
       {/* 頂部標題 */}
       <PageHero
         eyebrow="使用條款"
@@ -118,7 +117,7 @@ const TermsAndConditionsPage = () => {
       {isMobile && (
         <div className="mx-auto max-w-6xl px-4 sm:px-6 mt-5">
           <button
-            className="w-full flex items-center justify-between rounded-xl border border-primary/20 bg-white px-4 py-3 font-semibold text-primary shadow-sm"
+            className="w-full flex items-center justify-between rounded-control border border-brand/20 bg-surface px-4 py-3 font-semibold text-brand shadow-soft"
             onClick={toggleSidebar}
           >
             <span>章節導覽</span>
@@ -135,8 +134,8 @@ const TermsAndConditionsPage = () => {
           >
             <div className="lg:sticky lg:top-24">
               <Card padding="md">
-                <h5 className="font-serif text-base font-bold text-primary mb-4 flex items-center gap-2">
-                  <span className="inline-block h-4 w-1 rounded-full bg-secondary" />
+                <h5 className="font-serif text-base font-bold text-brand mb-4 flex items-center gap-2">
+                  <span className="inline-block h-4 w-1 rounded-chip bg-brand" />
                   目錄
                 </h5>
                 <nav>
@@ -146,10 +145,10 @@ const TermsAndConditionsPage = () => {
                       return (
                         <li key={section.id}>
                           <a
-                            className={`group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                            className={`group flex items-center gap-3 rounded-control px-3 py-2.5 text-sm font-medium transition-colors ${
                               isActive
-                                ? 'bg-primary text-white shadow-sm'
-                                : 'text-base-content/70 hover:bg-primary/5 hover:text-primary'
+                                ? 'bg-brand text-fg-on-brand shadow-soft'
+                                : 'text-fg-muted hover:bg-brand-soft hover:text-brand'
                             }`}
                             href={`#${section.id}`}
                             onClick={(e) => {
@@ -158,10 +157,10 @@ const TermsAndConditionsPage = () => {
                             }}
                           >
                             <span
-                              className={`flex h-6 w-6 flex-none items-center justify-center rounded-md text-xs font-bold ${
+                              className={`flex h-6 w-6 flex-none items-center justify-center rounded-chip text-xs font-bold ${
                                 isActive
-                                  ? 'bg-white/20 text-white'
-                                  : 'bg-primary/10 text-primary group-hover:bg-primary/15'
+                                  ? 'bg-fg-on-brand/20 text-fg-on-brand'
+                                  : 'bg-brand-soft text-brand group-hover:bg-brand/15'
                               }`}
                             >
                               {index + 1}
@@ -183,7 +182,7 @@ const TermsAndConditionsPage = () => {
             <section id="section1" className="scroll-mt-24">
               <Reveal>
               <Card padding="none" hover={false}>
-                <div className="flex items-center gap-3 rounded-t-2xl border-l-4 border-primary bg-primary/5 px-5 sm:px-7 py-5 text-base-content">
+                <div className="flex items-center gap-3 rounded-t-card border-l-4 border-brand bg-brand-soft px-5 sm:px-7 py-5 text-fg">
                   <Badge variant="primary" soft={false}>01</Badge>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold">一般規定</h2>
                 </div>
@@ -214,7 +213,7 @@ const TermsAndConditionsPage = () => {
             <section id="section2" className="scroll-mt-24">
               <Reveal>
               <Card padding="none" hover={false}>
-                <div className="flex items-center gap-3 rounded-t-2xl border-l-4 border-primary bg-primary/5 px-5 sm:px-7 py-5 text-base-content">
+                <div className="flex items-center gap-3 rounded-t-card border-l-4 border-brand bg-brand-soft px-5 sm:px-7 py-5 text-fg">
                   <Badge variant="primary" soft={false}>02</Badge>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold">帳號管理與內容發布</h2>
                 </div>
@@ -249,7 +248,7 @@ const TermsAndConditionsPage = () => {
             <section id="section3" className="scroll-mt-24">
               <Reveal>
               <Card padding="none" hover={false}>
-                <div className="flex items-center gap-3 rounded-t-2xl border-l-4 border-primary bg-primary/5 px-5 sm:px-7 py-5 text-base-content">
+                <div className="flex items-center gap-3 rounded-t-card border-l-4 border-brand bg-brand-soft px-5 sm:px-7 py-5 text-fg">
                   <Badge variant="primary" soft={false}>03</Badge>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold">商業活動</h2>
                 </div>
@@ -277,7 +276,7 @@ const TermsAndConditionsPage = () => {
             <section id="section4" className="scroll-mt-24">
               <Reveal>
               <Card padding="none" hover={false}>
-                <div className="flex items-center gap-3 rounded-t-2xl border-l-4 border-primary bg-primary/5 px-5 sm:px-7 py-5 text-base-content">
+                <div className="flex items-center gap-3 rounded-t-card border-l-4 border-brand bg-brand-soft px-5 sm:px-7 py-5 text-fg">
                   <Badge variant="primary" soft={false}>04</Badge>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold">法律權益</h2>
                 </div>
@@ -310,7 +309,7 @@ const TermsAndConditionsPage = () => {
             <section id="section5" className="scroll-mt-24">
               <Reveal>
               <Card padding="none" hover={false}>
-                <div className="flex items-center gap-3 rounded-t-2xl border-l-4 border-primary bg-primary/5 px-5 sm:px-7 py-5 text-base-content">
+                <div className="flex items-center gap-3 rounded-t-card border-l-4 border-brand bg-brand-soft px-5 sm:px-7 py-5 text-fg">
                   <Badge variant="primary" soft={false}>05</Badge>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold">管理與終止</h2>
                 </div>
@@ -348,7 +347,7 @@ const TermsAndConditionsPage = () => {
 
       {/* 返回頂部按鈕 */}
       <button
-        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 transition-transform hover:-translate-y-0.5 hover:bg-secondary"
+        className="fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-chip bg-brand text-fg-on-brand shadow-lift transition-transform hover:-translate-y-0.5 hover:bg-brand-strong"
         onClick={scrollToTop}
         title="返回頂部"
       >

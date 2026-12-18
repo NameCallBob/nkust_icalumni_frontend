@@ -2,10 +2,7 @@ import Axios from "common/Axios";
 import DOMPurify from 'dompurify';
 import React, { useState, useEffect } from "react";
 import useRWD from 'hooks/useRWD';
-import AppModal from "components/common/AppModal";
-import { Button, Spinner, PageHeader, Toolbar, DataTable, Card } from "components/common/ui";
 import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
 import {
   BsPlusLg,
   BsEye,
@@ -17,7 +14,7 @@ import {
 } from "react-icons/bs";
 import { ScrollText } from "lucide-react";
 import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { Button, Spinner, PageHeader, Toolbar, DataTable, Card, Modal, PageGroup, PageButton, FormField, Input, Badge } from 'ui';
 
 const RuleManaPage = () => {
   const rwd = useRWD();
@@ -175,7 +172,7 @@ const RuleManaPage = () => {
       header: "流水號",
       className: "w-28",
       render: (rule) => (
-        <span className="font-mono text-sm font-semibold text-base-content/80">
+        <span className="font-mono text-sm font-semibold text-fg">
           #{rule.id}
         </span>
       ),
@@ -184,7 +181,7 @@ const RuleManaPage = () => {
       key: "updated_at",
       header: "更新日期",
       render: (rule) => (
-        <span className="text-sm text-base-content/80">
+        <span className="text-sm text-fg">
           {new Date(rule.updated_at).toLocaleString()}
         </span>
       ),
@@ -212,9 +209,8 @@ const RuleManaPage = () => {
             <BsPencil /> 編輯
           </Button>
           <Button
-            variant="error"
+            variant="danger"
             size="sm"
-            className="btn-outline"
             onClick={() => handleDelete(rule.id)}
             style={rwd.getButtonStyle()}
           >
@@ -252,42 +248,40 @@ const RuleManaPage = () => {
           rowKey={(rule) => rule.id}
           loading={loading}
           empty={
-            <div className="py-12 text-center text-base-content/50">
+            <div className="py-12 text-center text-fg-muted">
               尚無章程資料
             </div>
           }
         />
 
         {!loading && totalPages > 1 && (
-          <div className="join flex justify-center mt-6">
-            <button
-              className="join-item btn"
+          <PageGroup className="flex justify-center mt-6">
+            <PageButton
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
             >
               «
-            </button>
+            </PageButton>
             {[...Array(totalPages)].map((_, index) => (
-              <button
+              <PageButton
                 key={index + 1}
-                className={`join-item btn ${index + 1 === currentPage ? "btn-active btn-primary" : ""}`}
-                onClick={() => setCurrentPage(index + 1)}
+                active={index + 1 === currentPage}
+              onClick={() => setCurrentPage(index + 1)}
               >
                 {index + 1}
-              </button>
+              </PageButton>
             ))}
-            <button
-              className="join-item btn"
+            <PageButton
               onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
               disabled={currentPage === totalPages}
             >
               »
-            </button>
-          </div>
+            </PageButton>
+          </PageGroup>
         )}
       </Card>
 
-      <AppModal
+      <Modal
         show={showModal}
         onHide={handleClose}
         size="lg"
@@ -316,12 +310,7 @@ const RuleManaPage = () => {
         }
       >
         <div>
-          <div className="form-control w-full mb-3">
-            <label className="label pb-1">
-              <span className="label-text font-medium text-base-content">
-                章程簡介 <span className="text-error">*</span>
-              </span>
-            </label>
+          <FormField label={<>章程簡介 <span className="text-danger">*</span></>} className="mb-3">
             <ReactQuill
               value={currentRule.intro}
               onChange={(value) => setCurrentRule((prev) => ({ ...prev, intro: value }))}
@@ -340,31 +329,28 @@ const RuleManaPage = () => {
                 ],
               }}
               placeholder="請輸入章程簡介"
-              className="shadow-sm"
+              className="shadow-soft"
               style={{ fontSize: rwd.getFontSize('body') }}
             />
-          </div>
-          <div className="form-control w-full mb-3">
-            <label className="label pb-1">
-              <span className="label-text font-medium text-base-content">上傳 PDF（上限 5MB）</span>
-            </label>
-            <input
+          </FormField>
+          <FormField label="上傳 PDF（上限 5MB）" className="mb-3">
+            <Input
               type="file"
               accept=".pdf"
               onChange={handleFileChange}
               disabled={loading}
-              className="file-input file-input-bordered w-full"
+              className="h-auto py-2"
             />
             {currentRule.file && (
-              <span className="badge badge-success mt-2">
+              <Badge variant="success" className="mt-2 self-start">
                 已選擇: {currentRule.file.name}
-              </span>
+              </Badge>
             )}
-          </div>
+          </FormField>
         </div>
-      </AppModal>
+      </Modal>
 
-      <AppModal
+      <Modal
         show={showViewModal}
         onHide={handleCloseViewModal}
         size="lg"
@@ -378,7 +364,7 @@ const RuleManaPage = () => {
         }
       >
         <div
-          className="mb-3 p-3 bg-base-200 rounded"
+          className="mb-3 p-3 bg-surface-muted rounded-control"
           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(viewRule?.intro || '') }}
         />
         {viewRule?.pdf_file && (
@@ -389,11 +375,11 @@ const RuleManaPage = () => {
               type="application/pdf"
               width="100%"
               height="500px"
-              className="rounded"
+              className="rounded-control"
             />
           </div>
         )}
-      </AppModal>
+      </Modal>
 
       <ToastContainer position="top-right" autoClose={3000} hideProgressBar />
     </div>

@@ -1,14 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CalendarDays, Plus, Pencil, Trash2 } from 'lucide-react';
-import {
-  PageHeader,
-  Toolbar,
-  DataTable,
-  Button,
-  Field,
-  Badge,
-} from 'components/common/ui';
+import { PageHeader, Toolbar, DataTable, Button, Field, Badge } from 'ui';
 
 const ActivityList = () => {
   const [activities] = useState([
@@ -26,7 +19,7 @@ const ActivityList = () => {
       key: 'title',
       header: '標題',
       render: (row) => (
-        <span className="font-medium text-base-content">{row.title}</span>
+        <span className="font-medium text-fg">{row.title}</span>
       ),
     },
     {
@@ -38,7 +31,7 @@ const ActivityList = () => {
       key: 'date',
       header: '時間',
       render: (row) => (
-        <span className="text-base-content/70">{row.date}</span>
+        <span className="text-fg-muted">{row.date}</span>
       ),
     },
     {

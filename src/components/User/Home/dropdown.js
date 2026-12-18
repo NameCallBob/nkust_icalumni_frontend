@@ -78,13 +78,13 @@ function CategoryDropdown() {
         onClick={toggleDropdown}
         aria-haspopup="true"
         aria-expanded={isOpen}
-        className={`group flex w-full items-center justify-between gap-2 rounded-xl border px-4 py-2.5 text-base font-semibold shadow-sm transition-all duration-200
+        className={`group flex w-full items-center justify-between gap-2 rounded-control border px-4 py-2.5 text-base font-semibold shadow-soft transition-all duration-200
           ${isOpen
-            ? 'border-[#1d4ed8] bg-[#1d4ed8] text-white shadow-md'
-            : 'border-slate-200 bg-white text-[#0f172a] hover:border-[#1d4ed8]/40 hover:shadow-md'}`}
+            ? 'border-brand bg-brand text-fg-on-brand shadow-soft'
+            : 'border-line bg-surface text-fg hover:border-brand/40 hover:shadow-soft'}`}
       >
         <span className="flex items-center gap-2">
-          <Building2 className={`h-4 w-4 ${isOpen ? 'text-[#2563eb]' : 'text-[#1d4ed8]'}`} />
+          <Building2 className={`h-4 w-4 ${isOpen ? 'text-fg-on-brand' : 'text-brand'}`} />
           行業別
         </span>
         <ChevronDown
@@ -93,32 +93,32 @@ function CategoryDropdown() {
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 right-0 top-full z-[1000] mt-2 origin-top overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-xl ring-1 ring-[#0f172a]/5">
+        <div className="absolute left-0 right-0 top-full z-[1000] mt-2 origin-top overflow-hidden rounded-card border border-line bg-surface shadow-lift ring-1 ring-line">
           <div className="grid max-h-72 grid-cols-1 gap-1 overflow-y-auto p-2 sm:grid-cols-2">
             {currentItems.map((category) => (
               <button
                 key={category.id}
                 type="button"
                 onClick={() => handleOnClick(category.id)}
-                className="w-full truncate rounded-lg px-4 py-2.5 text-center text-sm font-medium text-[#0f172a] transition-colors duration-150 hover:bg-[#1d4ed8]/5 hover:text-[#1d4ed8] focus:bg-[#1d4ed8]/10 focus:outline-none sm:text-left"
+                className="w-full truncate rounded-control px-4 py-2.5 text-center text-sm font-medium text-fg transition-colors duration-150 hover:bg-brand/5 hover:text-brand focus:bg-brand/10 focus:outline-none sm:text-left"
               >
                 {category.title}
               </button>
             ))}
           </div>
 
-          <div className="flex items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/60 px-3 py-2.5">
+          <div className="flex items-center justify-between gap-2 border-t border-line bg-surface-muted/60 px-3 py-2.5">
             <button
               type="button"
               onClick={handlePrevPage}
               disabled={currentPage === 0}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-[#1d4ed8] shadow-sm transition-colors hover:border-[#1d4ed8]/40 disabled:cursor-not-allowed disabled:border-slate-100 disabled:text-slate-300 disabled:shadow-none"
+              className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-3 py-1.5 text-sm font-medium text-brand shadow-soft transition-colors hover:border-brand/40 disabled:cursor-not-allowed disabled:border-line disabled:text-fg-subtle disabled:shadow-none"
             >
               <ChevronLeft className="h-4 w-4" />
               上一頁
             </button>
 
-            <span className="text-xs font-semibold tabular-nums text-slate-500">
+            <span className="text-xs font-semibold tabular-nums text-fg-muted">
               {currentPage + 1} / {totalPages}
             </span>
 
@@ -126,7 +126,7 @@ function CategoryDropdown() {
               type="button"
               onClick={handleNextPage}
               disabled={currentPage === totalPages - 1}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-[#1d4ed8] shadow-sm transition-colors hover:border-[#1d4ed8]/40 disabled:cursor-not-allowed disabled:border-slate-100 disabled:text-slate-300 disabled:shadow-none"
+              className="inline-flex items-center gap-1 rounded-control border border-line bg-surface px-3 py-1.5 text-sm font-medium text-brand shadow-soft transition-colors hover:border-brand/40 disabled:cursor-not-allowed disabled:border-line disabled:text-fg-subtle disabled:shadow-none"
             >
               下一頁
               <ChevronRight className="h-4 w-4" />

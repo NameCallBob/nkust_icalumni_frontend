@@ -1,14 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  Button,
-  Card,
-  Badge,
-  PageHeader,
-  Toolbar,
-  DataTable,
-} from "components/common/ui";
 import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import {
   Award,
   ArrowUpDown,
@@ -24,6 +15,7 @@ import {
 import Axios from "common/Axios";
 import AddOutstandingAlumniModal from "components/Manage/OutstandingMana/OutstandingModal";
 import EditOutstandingAlumniModal from "components/Manage/OutstandingMana/EditOutstandingModal";
+import { Button, Card, Badge, PageHeader, Toolbar, DataTable, PageGroup, PageButton, MenuPanel, MenuItem, Switch } from 'ui';
 
 const OutstandingAlumniPage = () => {
   const [alumniList, setAlumniList] = useState([]);
@@ -189,14 +181,14 @@ const OutstandingAlumniPage = () => {
         <ArrowDown className="h-3.5 w-3.5" />
       );
     }
-    return <ArrowUpDown className="h-3.5 w-3.5 text-base-content/40" />;
+    return <ArrowUpDown className="h-3.5 w-3.5 text-fg-subtle" />;
   };
 
   const sortHeader = (field, label, align = "left") => (
     <button
       type="button"
       onClick={() => handleSort(field)}
-      className={`inline-flex items-center gap-1 font-semibold transition-colors hover:text-primary ${
+      className={`inline-flex items-center gap-1 font-semibold transition-colors hover:text-brand ${
         align === "center" ? "mx-auto" : ""
       }`}
     >
@@ -207,9 +199,8 @@ const OutstandingAlumniPage = () => {
 
   const featuredCell = (alumni) => (
     <label className="inline-flex cursor-pointer items-center gap-2">
-      <input
+      <Switch
         type="checkbox"
-        className="toggle toggle-success toggle-sm"
         checked={alumni.is_featured}
         onChange={() => toggleFeatured(alumni)}
       />
@@ -224,7 +215,7 @@ const OutstandingAlumniPage = () => {
       <Button
         variant="ghost"
         size="sm"
-        className="btn-circle"
+        iconOnly
         onClick={() => moveUp(globalIndex)}
         disabled={globalIndex === 0}
         title="向上移動"
@@ -234,7 +225,7 @@ const OutstandingAlumniPage = () => {
       <Button
         variant="ghost"
         size="sm"
-        className="btn-circle"
+        iconOnly
         onClick={() => moveDown(globalIndex)}
         disabled={globalIndex === sortedAlumni.length - 1}
         title="向下移動"
@@ -257,9 +248,8 @@ const OutstandingAlumniPage = () => {
         <Pencil className="h-4 w-4" /> 編輯
       </Button>
       <Button
-        variant="error"
+        variant="danger"
         size="sm"
-        className="btn-outline"
         onClick={() => handleDeleteAlumni(alumni.id)}
       >
         <Trash2 className="h-4 w-4" /> 刪除
@@ -282,14 +272,14 @@ const OutstandingAlumniPage = () => {
       key: "name",
       header: sortHeader("name", "名稱"),
       render: (row) => (
-        <span className="font-semibold text-base-content">{row.name}</span>
+        <span className="font-semibold text-fg">{row.name}</span>
       ),
     },
     {
       key: "highlight",
       header: "摘要",
       render: (row) => (
-        <span className="block max-w-[260px] truncate text-base-content/70">
+        <span className="block max-w-[260px] truncate text-fg-muted">
           {row.highlight}
         </span>
       ),
@@ -330,7 +320,7 @@ const OutstandingAlumniPage = () => {
       <Card padding="md">
         <Toolbar
           left={
-            <div className="dropdown">
+            <div className="group relative">
               <Button variant="outline" size="sm" tabIndex={0} id="dropdown-basic">
                 <ListOrdered className="h-4 w-4" />
                 排序：
@@ -340,30 +330,30 @@ const OutstandingAlumniPage = () => {
                   ? "順序"
                   : "展示狀態"}
               </Button>
-              <ul
+              <MenuPanel
                 tabIndex={0}
-                className="dropdown-content menu z-[1] mt-2 w-52 rounded-box bg-base-100 p-2 shadow-lg"
+                className="absolute left-0 top-full z-nav mt-2 hidden w-52 group-focus-within:block"
               >
-                <li>
-                  <button type="button" onClick={() => handleSort("sort_order")}>
+                <MenuItem className="p-0">
+                  <button type="button" className="w-full px-3 py-2 text-left" onClick={() => handleSort("sort_order")}>
                     依順序排序
                   </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleSort("name")}>
+                </MenuItem>
+                <MenuItem className="p-0">
+                  <button type="button" className="w-full px-3 py-2 text-left" onClick={() => handleSort("name")}>
                     依姓名排序
                   </button>
-                </li>
-                <li>
-                  <button type="button" onClick={() => handleSort("is_featured")}>
+                </MenuItem>
+                <MenuItem className="p-0">
+                  <button type="button" className="w-full px-3 py-2 text-left" onClick={() => handleSort("is_featured")}>
                     依展示狀態排序
                   </button>
-                </li>
-              </ul>
+                </MenuItem>
+              </MenuPanel>
             </div>
           }
           right={
-            <span className="text-sm text-base-content/50">
+            <span className="text-sm text-fg-muted">
               共 {sortedAlumni.length} 位傑出系友
             </span>
           }
@@ -377,38 +367,34 @@ const OutstandingAlumniPage = () => {
         />
 
         {!loading && totalPages > 1 && (
-          <div className="join mt-6 flex justify-center">
-            <button
+          <PageGroup className="mt-6 flex justify-center">
+            <PageButton
               type="button"
-              className="join-item btn btn-sm"
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
             >
               «
-            </button>
+            </PageButton>
             {[...Array(totalPages)].map((_, index) => (
-              <button
+              <PageButton
                 type="button"
                 key={index + 1}
-                className={`join-item btn btn-sm ${
-                  index + 1 === currentPage ? "btn-primary btn-active" : ""
-                }`}
-                onClick={() => setCurrentPage(index + 1)}
+                active={index + 1 === currentPage}
+              onClick={() => setCurrentPage(index + 1)}
               >
                 {index + 1}
-              </button>
+              </PageButton>
             ))}
-            <button
+            <PageButton
               type="button"
-              className="join-item btn btn-sm"
               onClick={() =>
                 setCurrentPage((prev) => Math.min(prev + 1, totalPages))
               }
               disabled={currentPage === totalPages}
             >
               »
-            </button>
-          </div>
+            </PageButton>
+          </PageGroup>
         )}
       </Card>
 

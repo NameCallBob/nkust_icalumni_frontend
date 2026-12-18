@@ -1,8 +1,8 @@
 import React, { useState , useEffect} from 'react';
 import TabsComponent from 'components/User/Home/CompanyTabs';
 import CompanyListWithPagination, { CompanyListSkeleton } from 'components/User/Home/CompanyList';
-import { Section } from 'components/common/ui';
-import { Skeleton } from 'components/common/skeleton';
+import { Section } from 'ui';
+import { Skeleton } from 'ui';
 
 import Axios from 'common/Axios';
 
@@ -56,7 +56,7 @@ const CompanyTabsSearch = () => {
       >
         <div className="space-y-8">
           {/* 產業別分頁切換：載入中以同高度的膠囊骨架佔位（py-2.5 + 20px 行高 + 邊框 = 42px） */}
-          <div className="rounded-2xl bg-base-100 ring-1 ring-base-200 shadow-sm p-2 sm:p-3">
+          <div className="rounded-card bg-surface ring-1 ring-line shadow-soft p-2 sm:p-3">
             {categoriesLoading ? (
               <div
                 className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
@@ -65,7 +65,7 @@ const CompanyTabsSearch = () => {
                 aria-busy="true"
               >
                 {[88, 104, 80, 96, 72].map((w, i) => (
-                  <Skeleton key={i} rounded="rounded-full" className="h-[42px]" style={{ width: w }} />
+                  <Skeleton key={i} rounded="rounded-chip" className="h-[42px]" style={{ width: w }} />
                 ))}
               </div>
             ) : (

@@ -1,14 +1,20 @@
 import Axios from "common/Axios";
-import { SkeletonTable } from "components/common/skeleton";
 import React, { useState, useEffect } from "react";
-import AppModal from "components/common/AppModal";
 import {
   Button,
   Field,
   ModalSection,
   ModalGrid,
   InfoItem,
-} from "components/common/ui";
+  Input,
+  Switch,
+  Table,
+  TableWrap,
+  PageGroup,
+  PageButton,
+  Modal,
+  SkeletonTable,
+} from "ui";
 import { UserPlus } from "lucide-react";
 import {
   BsXLg,
@@ -116,7 +122,7 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
   );
 
   return (
-    <AppModal
+    <Modal
       show={show}
       onHide={resetForm}
       size="lg"
@@ -129,11 +135,11 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
     >
       {step === 1 && (
         <>
-          <label className="input input-bordered flex items-center gap-2 mb-3">
-            <BsSearch />
-            <input
+          <label className="relative mb-3 block">
+            <BsSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle" />
+            <Input
               type="text"
-              className="grow"
+              className="pl-9"
               placeholder="輸入名稱查詢..."
               value={searchQuery}
               onChange={(e) => {
@@ -147,9 +153,9 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
             <SkeletonTable rows={5} cols={3} />
           ) : (
             <>
-              <div className="overflow-x-auto">
-                <table className="table table-zebra shadow-sm">
-                  <thead className="bg-base-200">
+              <TableWrap>
+                <Table zebra>
+                  <thead>
                     <tr>
                       <th>名稱</th>
                       <th>電子郵件</th>
@@ -159,7 +165,7 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
                   <tbody>
                     {members.length > 0 ? (
                       members.map((member) => (
-                        <tr key={member.id} className="hover">
+                        <tr key={member.id}>
                           <td>{member.name}</td>
                           <td>{member.email || "無"}</td>
                           <td className="text-center">
@@ -180,43 +186,39 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
                       ))
                     ) : (
                       <tr>
-                        <td colSpan="3" className="text-center text-base-content/60">
+                        <td colSpan="3" className="text-center text-fg-muted">
                           無符合條件的校友
                         </td>
                       </tr>
                     )}
                   </tbody>
-                </table>
-              </div>
+                </Table>
+              </TableWrap>
 
               {totalPages > 1 && (
-                <div className="join flex justify-center mt-3">
-                  <button
-                    className="join-item btn btn-sm"
+                <PageGroup className="mt-3 w-full">
+                  <PageButton
                     onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
                     disabled={page === 1}
                   >
                     «
-                  </button>
+                  </PageButton>
                   {[...Array(totalPages)].map((_, index) => (
-                    <button
+                    <PageButton
                       key={index + 1}
-                      className={`join-item btn btn-sm ${
-                        index + 1 === page ? "btn-active btn-primary" : ""
-                      }`}
+                      active={index + 1 === page}
                       onClick={() => setPage(index + 1)}
                     >
                       {index + 1}
-                    </button>
+                    </PageButton>
                   ))}
-                  <button
-                    className="join-item btn btn-sm"
+                  <PageButton
                     onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
                     disabled={page === totalPages}
                   >
                     »
-                  </button>
-                </div>
+                  </PageButton>
+                </PageGroup>
               )}
             </>
           )}
@@ -259,17 +261,18 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
                   setAlumniData({ ...alumniData, sort_order: parseInt(e.target.value) || 0 })
                 }
               />
-              <div className="form-control w-full mb-4">
-                <label className="label cursor-pointer justify-start gap-3">
-                  <input
+              <div className="flex flex-col w-full mb-4">
+                <label className="flex cursor-pointer items-center justify-start gap-3 px-1 py-2">
+                  <Switch
+                    
                     type="checkbox"
-                    className="toggle toggle-primary"
+                    
                     checked={alumniData.is_featured}
                     onChange={(e) =>
                       setAlumniData({ ...alumniData, is_featured: e.target.checked })
                     }
                   />
-                  <span className="label-text font-medium text-base-content">
+                  <span className="text-sm font-medium text-fg">
                     展示於官網
                   </span>
                 </label>
@@ -286,7 +289,7 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
           )}
         </form>
       )}
-    </AppModal>
+    </Modal>
   );
 };
 

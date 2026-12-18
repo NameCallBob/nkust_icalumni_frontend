@@ -6,15 +6,10 @@ import {
   ArrowUp, ArrowDown, ListChecks,
 } from 'lucide-react';
 import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import Axios from 'common/Axios';
 import { getErrorMessage } from 'utils/errorMessage';
 import RecruitFormModal from 'components/Manage/recruitModalForAll';
-import AppModal from 'components/common/AppModal';
-import {
-  Button, Field, PageHeader, Toolbar, Card, DataTable,
-  StatCard, Badge, EmptyState,
-} from 'components/common/ui';
+import { Modal, PageGroup, PageButton, Input, Select, Divider, Alert, Button, Field, PageHeader, Toolbar, Card, DataTable, StatCard, Badge, EmptyState } from 'ui';
 
 // getJobStatus 的 variant -> Badge variant 對照
 const statusBadgeVariant = (variant) => {
@@ -427,88 +422,81 @@ function AllRecruitManaPage() {
     // 添加首頁
     if (startPage > 1) {
       pages.push(
-        <button
+        <PageButton
           type="button"
           key={1}
-          className="join-item btn"
           onClick={() => setCurrentPage(1)}
         >
           1
-        </button>
+        </PageButton>
       );
       if (startPage > 2) {
-        pages.push(<button type="button" key="ellipsis1" className="join-item btn btn-disabled">…</button>);
+        pages.push(<PageButton type="button" key="ellipsis1" className="pointer-events-none opacity-50">…</PageButton>);
       }
     }
 
     // 添加頁碼
     for (let i = startPage; i <= endPage; i++) {
       pages.push(
-        <button
+        <PageButton
           type="button"
           key={i}
-          className={`join-item btn ${i === currentPage ? 'btn-active btn-primary' : ''}`}
           onClick={() => setCurrentPage(i)}
-        >
+          active={i === currentPage}>
           {i}
-        </button>
+        </PageButton>
       );
     }
 
     // 添加尾頁
     if (endPage < totalPages) {
       if (endPage < totalPages - 1) {
-        pages.push(<button type="button" key="ellipsis2" className="join-item btn btn-disabled">…</button>);
+        pages.push(<PageButton type="button" key="ellipsis2" className="pointer-events-none opacity-50">…</PageButton>);
       }
       pages.push(
-        <button
+        <PageButton
           type="button"
           key={totalPages}
-          className="join-item btn"
           onClick={() => setCurrentPage(totalPages)}
         >
           {totalPages}
-        </button>
+        </PageButton>
       );
     }
 
     return (
       <div className="flex justify-center mt-6">
-        <div className="join">
-          <button
+        <PageGroup>
+          <PageButton
             type="button"
-            className="join-item btn"
             onClick={() => setCurrentPage(1)}
             disabled={currentPage === 1}
           >
             «
-          </button>
-          <button
+          </PageButton>
+          <PageButton
             type="button"
-            className="join-item btn"
             onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
             disabled={currentPage === 1}
           >
             ‹
-          </button>
+          </PageButton>
           {pages}
-          <button
+          <PageButton
             type="button"
-            className="join-item btn"
             onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
             disabled={currentPage === totalPages}
           >
             ›
-          </button>
-          <button
+          </PageButton>
+          <PageButton
             type="button"
-            className="join-item btn"
             onClick={() => setCurrentPage(totalPages)}
             disabled={currentPage === totalPages}
           >
             »
-          </button>
-        </div>
+          </PageButton>
+        </PageGroup>
       </div>
     );
   };
@@ -533,14 +521,14 @@ function AllRecruitManaPage() {
   const SortHeader = ({ field, children }) => (
     <button
       type="button"
-      className="inline-flex items-center gap-1 font-semibold hover:text-primary transition-colors"
+      className="inline-flex items-center gap-1 font-semibold hover:text-brand transition-colors"
       onClick={() => handleSort(field)}
     >
       {children}
       {sortField === field && (
         sortDirection === 'asc'
-          ? <ArrowUp size={13} className="text-primary" />
-          : <ArrowDown size={13} className="text-primary" />
+          ? <ArrowUp size={13} className="text-brand" />
+          : <ArrowDown size={13} className="text-brand" />
       )}
     </button>
   );
@@ -601,7 +589,7 @@ function AllRecruitManaPage() {
       <Button variant="ghost" size="sm" onClick={() => handleEditJob(job.id)} title="編輯" className="px-2">
         <Edit size={16} />
       </Button>
-      <Button variant="ghost" size="sm" onClick={() => confirmDeleteJob(job.id)} title="下架" className="px-2 text-error">
+      <Button variant="ghost" size="sm" onClick={() => confirmDeleteJob(job.id)} title="下架" className="px-2 text-danger">
         <Trash2 size={16} />
       </Button>
     </div>
@@ -612,21 +600,21 @@ function AllRecruitManaPage() {
     {
       key: 'id',
       header: <SortHeader field="id">ID</SortHeader>,
-      render: (job) => <span className="text-base-content/60">{job.id}</span>,
+      render: (job) => <span className="text-fg-muted">{job.id}</span>,
     },
     {
       key: 'title',
       header: <SortHeader field="title">職位名稱</SortHeader>,
       render: (job) => (
-        <span className="font-semibold text-base-content line-clamp-2 max-w-[220px]">{job.title}</span>
+        <span className="font-semibold text-fg line-clamp-2 max-w-[220px]">{job.title}</span>
       ),
     },
     {
       key: 'company',
       header: <SortHeader field="company_name">公司</SortHeader>,
       render: (job) => (
-        <span className="inline-flex items-center gap-1 text-base-content/80">
-          <Building size={14} className="text-base-content/40 shrink-0" />
+        <span className="inline-flex items-center gap-1 text-fg-muted">
+          <Building size={14} className="text-fg-subtle shrink-0" />
           <span className="truncate max-w-[150px]">{job._company_name || '個人公司'}</span>
         </span>
       ),
@@ -635,8 +623,8 @@ function AllRecruitManaPage() {
       key: 'user',
       header: <SortHeader field="user_name">發布者</SortHeader>,
       render: (job) => (
-        <span className="inline-flex items-center gap-1 text-base-content/80">
-          <User size={14} className="text-base-content/40 shrink-0" />
+        <span className="inline-flex items-center gap-1 text-fg-muted">
+          <User size={14} className="text-fg-subtle shrink-0" />
           <span className="truncate max-w-[120px]">{job.user_name || '未知用戶'}</span>
         </span>
       ),
@@ -645,8 +633,8 @@ function AllRecruitManaPage() {
       key: 'release_date',
       header: <SortHeader field="release_date">發布日期</SortHeader>,
       render: (job) => (
-        <span className="inline-flex items-center gap-1 whitespace-nowrap text-base-content/70">
-          <Calendar size={14} className="text-base-content/40" />
+        <span className="inline-flex items-center gap-1 whitespace-nowrap text-fg-muted">
+          <Calendar size={14} className="text-fg-subtle" />
           {formatDate(job.release_date)}
         </span>
       ),
@@ -655,8 +643,8 @@ function AllRecruitManaPage() {
       key: 'deadline',
       header: <SortHeader field="deadline">截止日期</SortHeader>,
       render: (job) => (
-        <span className="inline-flex items-center gap-1 whitespace-nowrap text-base-content/70">
-          <Calendar size={14} className="text-base-content/40" />
+        <span className="inline-flex items-center gap-1 whitespace-nowrap text-fg-muted">
+          <Calendar size={14} className="text-fg-subtle" />
           {formatDate(job.deadline)}
         </span>
       ),
@@ -707,19 +695,19 @@ function AllRecruitManaPage() {
         left={
           <>
             <div className="relative w-full sm:w-72">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/40 pointer-events-none">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle pointer-events-none">
                 <Search size={16} />
               </span>
-              <input
-                className="input input-bordered w-full pl-10"
+              <Input
+                className="w-full pl-10"
                 placeholder="搜尋職位名稱、公司名稱或發布者..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
 
-            <select
-              className="select select-bordered w-full sm:w-52"
+            <Select
+              className="w-full sm:w-52"
               value={userFilter}
               onChange={(e) => setUserFilter(e.target.value.trim())}
             >
@@ -729,7 +717,7 @@ function AllRecruitManaPage() {
                   {user.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </>
         }
         right={
@@ -806,7 +794,7 @@ function AllRecruitManaPage() {
       />
 
       {/* 查看詳情模態框 */}
-      <AppModal
+      <Modal
         show={showDetailModal}
         onHide={() => setShowDetailModal(false)}
         title="職缺詳情"
@@ -837,30 +825,30 @@ function AllRecruitManaPage() {
         {viewingJob && (
           <div>
             <div className="mb-4">
-              <h3 className="text-xl font-bold text-base-content">{viewingJob.title}</h3>
+              <h3 className="text-xl font-bold text-fg">{viewingJob.title}</h3>
               <div className="flex flex-wrap gap-2 mb-3 mt-2">
                 <Badge variant="neutral">{viewingJob.company_name || '個人公司'}</Badge>
                 <Badge variant={statusBadgeVariant(getJobStatus(viewingJob).variant)}>
                   {getJobStatus(viewingJob).text}
                 </Badge>
               </div>
-              <p className="text-base-content/60 mb-1">
+              <p className="text-fg-muted mb-1">
                 <strong>發布者:</strong> {viewingJob.user_name || '未知用戶'}
               </p>
-              <p className="text-base-content/60 mb-1">
+              <p className="text-fg-muted mb-1">
                 <strong>發布日期:</strong> {formatDate(viewingJob.release_date)}
               </p>
-              <p className="text-base-content/60 mb-1">
+              <p className="text-fg-muted mb-1">
                 <strong>截止日期:</strong> {formatDate(viewingJob.deadline)}
               </p>
             </div>
 
-            <div className="divider my-2" />
+            <Divider className="my-2 !my-2" />
 
             <div className="mb-4">
               <h5 className="text-lg font-semibold mb-2">聯絡資訊</h5>
               {viewingJob.isPersonalContact ? (
-                <div className="alert alert-info">使用發布者的聯絡資訊</div>
+                <Alert variant="info">使用發布者的聯絡資訊</Alert>
               ) : (
                 <div>
                   <p className="mb-1"><strong>姓名:</strong> {viewingJob.contact?.name}</p>
@@ -870,19 +858,19 @@ function AllRecruitManaPage() {
               )}
             </div>
 
-            <div className="divider my-2" />
+            <Divider className="my-2 !my-2" />
 
             <div className="mb-4">
               <h5 className="text-lg font-semibold mb-2">職缺說明</h5>
               <div
-                className="border border-base-300 p-3 rounded-xl"
+                className="border border-line p-3 rounded-control"
                 dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(viewingJob.intro || '') }}
               />
             </div>
 
             {viewingJob.images && viewingJob.images.length > 0 && (
               <>
-                <div className="divider my-2" />
+                <Divider className="my-2 !my-2" />
                 <div>
                   <h5 className="text-lg font-semibold mb-2">相關圖片</h5>
                   <div className="flex flex-wrap gap-3 mt-3">
@@ -891,7 +879,7 @@ function AllRecruitManaPage() {
                         key={index}
                         src={typeof img === 'string' ? img : (img.image ? process.env.REACT_APP_BASE_URL + img.image : img)}
                         alt={`職缺圖片 ${index + 1}`}
-                        className="rounded-xl border border-base-300 bg-base-100 p-1"
+                        className="rounded-control border border-line bg-surface p-1"
                         style={{ width: '120px', height: '120px', objectFit: 'cover' }}
                       />
                     ))}
@@ -901,10 +889,10 @@ function AllRecruitManaPage() {
             )}
           </div>
         )}
-      </AppModal>
+      </Modal>
 
       {/* 下架確認模態框 */}
-      <AppModal
+      <Modal
         show={showDeleteModal}
         onHide={() => setShowDeleteModal(false)}
         title="確認下架"
@@ -925,12 +913,12 @@ function AllRecruitManaPage() {
           </>
         }
       >
-        <div className="alert alert-warning mb-3">
+        <Alert variant="warning" className="mb-3">
           <AlertTriangle size={20} />
           您確定要下架此職缺嗎？此操作將從前台移除職缺。
-        </div>
+        </Alert>
         <p>下架後，此職缺將不再顯示於網站上，但資料仍會保留在系統中。</p>
-      </AppModal>
+      </Modal>
     </div>
   );
 }

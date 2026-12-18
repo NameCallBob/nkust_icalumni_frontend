@@ -1,11 +1,8 @@
 import React, { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/pagination';
 import { Package, Tag, Calendar, Info, CheckCircle2, XCircle, Image as ImageIcon } from 'lucide-react';
-import AppModal from 'components/common/AppModal';
-import { Button, Card, Badge } from 'components/common/ui';
+import { Modal, Button, Card, Badge } from 'ui';
 import { handleImageError, getImageSrc } from '../../../utils/imageDefaults';
 
 const ProductDetailModal = ({ product, show, onClose }) => {
@@ -36,7 +33,7 @@ const ProductDetailModal = ({ product, show, onClose }) => {
     ];
 
     return (
-        <AppModal
+        <Modal
             show={show}
             onHide={onClose}
             size="lg"
@@ -57,7 +54,7 @@ const ProductDetailModal = ({ product, show, onClose }) => {
             }
         >
             {/* 分頁列 */}
-            <div role="tablist" className="flex items-center gap-1 mb-5 p-1 bg-base-200/70 rounded-xl">
+            <div role="tablist" className="flex items-center gap-1 mb-5 p-1 bg-surface-muted rounded-control">
                 {tabs.map((tab) => {
                     const active = activeTab === tab.key;
                     return (
@@ -67,10 +64,10 @@ const ProductDetailModal = ({ product, show, onClose }) => {
                             role="tab"
                             onClick={() => setActiveTab(tab.key)}
                             className={[
-                                'flex-1 inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-all',
+                                'flex-1 inline-flex items-center justify-center gap-2 rounded-control px-4 py-2 text-sm font-semibold transition-all',
                                 active
-                                    ? 'bg-white text-[#1d4ed8] shadow-sm'
-                                    : 'text-base-content/60 hover:text-[#1d4ed8]',
+                                    ? 'bg-surface text-brand shadow-soft'
+                                    : 'text-fg-muted hover:text-brand',
                             ].join(' ')}
                         >
                             {tab.icon}
@@ -88,11 +85,11 @@ const ProductDetailModal = ({ product, show, onClose }) => {
                             <Swiper
                                 modules={[Pagination]}
                                 pagination={{ clickable: true }}
-                                className="w-full rounded-2xl overflow-hidden border border-base-300/70 shadow-sm"
+                                className="w-full rounded-card overflow-hidden border border-line shadow-soft"
                             >
                                 {product.images.map((image, index) => (
                                     <SwiperSlide key={index}>
-                                        <div className="h-[300px] bg-base-200 flex items-center justify-center relative">
+                                        <div className="h-[300px] bg-surface-muted flex items-center justify-center relative">
                                             <img
                                                 src={getImageSrc(
                                                     typeof image === 'string' ? image : process.env.REACT_APP_BASE_URL + image.image,
@@ -103,7 +100,7 @@ const ProductDetailModal = ({ product, show, onClose }) => {
                                                 onError={(e) => handleImageError(e, 'product')}
                                             />
                                             {index === 0 && (
-                                                <span className="absolute top-3 left-3 inline-flex items-center rounded-full bg-[#2563eb] px-2.5 py-0.5 text-xs font-semibold text-white shadow">
+                                                <span className="absolute top-3 left-3 inline-flex items-center rounded-chip bg-brand px-2.5 py-0.5 text-xs font-semibold text-fg-on-brand shadow-soft">
                                                     主圖
                                                 </span>
                                             )}
@@ -112,50 +109,50 @@ const ProductDetailModal = ({ product, show, onClose }) => {
                                 ))}
                             </Swiper>
                         ) : (
-                            <div className="flex items-center justify-center gap-2 bg-base-200 rounded-2xl border border-base-300/70 h-[300px] text-base-content/50">
+                            <div className="flex items-center justify-center gap-2 bg-surface-muted rounded-card border border-line h-[300px] text-fg-subtle">
                                 <Info size={26} />
                                 <span>無產品圖片</span>
                             </div>
                         )}
 
                         <Card padding="none" className="overflow-hidden">
-                            <div className="flex items-center gap-2 bg-[#0f172a] px-5 py-3 text-white">
-                                <Tag size={16} className="text-[#2563eb]" />
+                            <div className="flex items-center gap-2 bg-surface-muted px-5 py-3 text-fg">
+                                <Tag size={16} className="text-brand" />
                                 <span className="font-semibold">產品基本資訊</span>
                             </div>
-                            <dl className="divide-y divide-base-200">
+                            <dl className="divide-y divide-line">
                                 <div className="grid grid-cols-3 gap-2 px-5 py-3">
-                                    <dt className="text-sm font-semibold text-base-content/60">產品編號</dt>
+                                    <dt className="text-sm font-semibold text-fg-muted">產品編號</dt>
                                     <dd className="col-span-2 text-sm">{product.id}</dd>
                                 </div>
                                 <div className="grid grid-cols-3 gap-2 px-5 py-3">
-                                    <dt className="text-sm font-semibold text-base-content/60">產品名稱</dt>
+                                    <dt className="text-sm font-semibold text-fg-muted">產品名稱</dt>
                                     <dd className="col-span-2 text-sm font-medium">{product.name}</dd>
                                 </div>
                                 <div className="grid grid-cols-3 gap-2 px-5 py-3">
-                                    <dt className="text-sm font-semibold text-base-content/60">產品分類</dt>
+                                    <dt className="text-sm font-semibold text-fg-muted">產品分類</dt>
                                     <dd className="col-span-2">
                                         <Badge variant="primary">{product.category_name || '未分類'}</Badge>
                                     </dd>
                                 </div>
                                 <div className="grid grid-cols-3 gap-2 px-5 py-3">
-                                    <dt className="text-sm font-semibold text-base-content/60">啟用狀態</dt>
+                                    <dt className="text-sm font-semibold text-fg-muted">啟用狀態</dt>
                                     <dd className="col-span-2 text-sm">
                                         {product.is_active ? (
-                                            <span className="inline-flex items-center gap-1 text-success font-medium">
+                                            <span className="inline-flex items-center gap-1 text-ok font-medium">
                                                 <CheckCircle2 size={15} /> 已啟用
                                             </span>
                                         ) : (
-                                            <span className="inline-flex items-center gap-1 text-error font-medium">
+                                            <span className="inline-flex items-center gap-1 text-danger font-medium">
                                                 <XCircle size={15} /> 未啟用
                                             </span>
                                         )}
                                     </dd>
                                 </div>
                                 <div className="grid grid-cols-3 gap-2 px-5 py-3">
-                                    <dt className="text-sm font-semibold text-base-content/60">建立時間</dt>
+                                    <dt className="text-sm font-semibold text-fg-muted">建立時間</dt>
                                     <dd className="col-span-2 inline-flex items-center gap-1.5 text-sm">
-                                        <Calendar size={15} className="text-base-content/50" />
+                                        <Calendar size={15} className="text-fg-subtle" />
                                         {formatDate(product.created_at)}
                                     </dd>
                                 </div>
@@ -164,19 +161,19 @@ const ProductDetailModal = ({ product, show, onClose }) => {
                     </div>
 
                     <Card padding="none" className="overflow-hidden h-full">
-                        <div className="flex items-center gap-2 bg-[#0f172a] px-5 py-3 text-white">
-                            <Info size={16} className="text-[#2563eb]" />
+                        <div className="flex items-center gap-2 bg-surface-muted px-5 py-3 text-fg">
+                            <Info size={16} className="text-brand" />
                             <span className="font-semibold">產品詳細描述</span>
                         </div>
                         <div className="p-5">
                             {product.description ? (
-                                <div className="text-sm leading-relaxed text-base-content/80">
+                                <div className="text-sm leading-relaxed text-fg-muted">
                                     {product.description.split('\n').map((paragraph, idx) => (
                                         <p key={idx} className="mb-3 last:mb-0">{paragraph}</p>
                                     ))}
                                 </div>
                             ) : (
-                                <div className="text-center py-10 text-base-content/50">
+                                <div className="text-center py-10 text-fg-subtle">
                                     <Info size={30} className="mx-auto mb-2" />
                                     <p>無產品描述</p>
                                 </div>
@@ -190,10 +187,10 @@ const ProductDetailModal = ({ product, show, onClose }) => {
             {activeTab === 'images' && (
                 <div>
                     <div className="text-center mb-5">
-                        <h5 className="text-lg font-bold text-[#1d4ed8]">
+                        <h5 className="text-lg font-bold text-brand">
                             產品圖片 ({hasImages ? product.images.length : 0})
                         </h5>
-                        <p className="text-sm text-base-content/50">點擊圖片可放大查看</p>
+                        <p className="text-sm text-fg-subtle">點擊圖片可放大查看</p>
                     </div>
 
                     {hasImages ? (
@@ -208,27 +205,27 @@ const ProductDetailModal = ({ product, show, onClose }) => {
                                             onClick={() => window.open(typeof image === 'string' ? image : process.env.REACT_APP_BASE_URL + image.image, '_blank')}
                                         />
                                         {index === 0 && (
-                                            <span className="absolute top-2 left-2 inline-flex items-center rounded-full bg-[#2563eb] px-2.5 py-0.5 text-xs font-semibold text-white shadow">
+                                            <span className="absolute top-2 left-2 inline-flex items-center rounded-chip bg-brand px-2.5 py-0.5 text-xs font-semibold text-fg-on-brand shadow-soft">
                                                 主圖
                                             </span>
                                         )}
                                     </div>
-                                    <div className="text-center text-xs text-base-content/50 px-4 py-2.5 border-t border-base-200">
+                                    <div className="text-center text-xs text-fg-subtle px-4 py-2.5 border-t border-line">
                                         圖片 {index + 1}
                                     </div>
                                 </Card>
                             ))}
                         </div>
                     ) : (
-                        <div className="text-center py-12 bg-base-200/60 rounded-2xl border border-base-300/70">
-                            <Info size={40} className="text-base-content/40 mx-auto mb-3" />
-                            <h5 className="text-base font-semibold text-base-content/60">此產品尚未添加任何圖片</h5>
-                            <p className="text-sm text-base-content/50">可通過編輯產品來添加圖片</p>
+                        <div className="text-center py-12 bg-surface-muted rounded-card border border-line">
+                            <Info size={40} className="text-fg-subtle mx-auto mb-3" />
+                            <h5 className="text-base font-semibold text-fg-muted">此產品尚未添加任何圖片</h5>
+                            <p className="text-sm text-fg-subtle">可通過編輯產品來添加圖片</p>
                         </div>
                     )}
                 </div>
             )}
-        </AppModal>
+        </Modal>
     );
 };
 

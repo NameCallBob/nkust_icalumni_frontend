@@ -2,9 +2,7 @@ import React, { useState } from 'react';
 import { toast } from 'react-toastify';
 import { Tags, Plus, Pencil, Trash2, Info, Check, X } from 'lucide-react';
 import Tippy from '@tippyjs/react';
-import 'tippy.js/dist/tippy.css';
-import AppModal from 'components/common/AppModal';
-import { Button, DataTable, EmptyState, Badge } from 'components/common/ui';
+import { Modal, Button, DataTable, EmptyState, Badge } from 'ui';
 import { getErrorMessage } from "../../../utils/errorMessage";
 
 const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateCategory, deleteCategory, show, onClose }) => {
@@ -81,7 +79,7 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
             render: (category) =>
                 editingCategory === category.id ? (
                     <input
-                        className="w-full rounded-lg border border-[#1d4ed8]/30 bg-white px-3 py-2 text-sm text-[#0f172a] outline-none focus:border-[#1d4ed8] focus:ring-2 focus:ring-[#1d4ed8]/20"
+                        className="w-full rounded-control border border-brand/30 bg-surface px-3 py-2 text-sm text-fg outline-none focus:border-brand focus:ring-2 focus:shadow-focus"
                         value={editedName}
                         onChange={(e) => setEditedName(e.target.value)}
                         onKeyDown={(e) => {
@@ -91,7 +89,7 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
                         autoFocus
                     />
                 ) : (
-                    <span className="font-medium text-[#0f172a]">{category.name}</span>
+                    <span className="font-medium text-fg">{category.name}</span>
                 ),
         },
         {
@@ -138,7 +136,7 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
     ];
 
     return (
-        <AppModal
+        <Modal
             show={show}
             onHide={onClose}
             size="lg"
@@ -153,12 +151,12 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
             )}
         >
             {/* 說明區塊 */}
-            <div className="mb-6 flex gap-3 rounded-xl border border-[#1d4ed8]/15 bg-[#1d4ed8]/5 p-4">
-                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#1d4ed8] text-white">
+            <div className="mb-6 flex gap-3 rounded-control border border-brand/15 bg-brand/5 p-4">
+                <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-brand text-fg-on-brand">
                     <Info size={18} />
                 </span>
-                <div className="text-sm leading-relaxed text-[#0f172a]/80">
-                    <strong className="text-[#0f172a]">分類管理說明：</strong>
+                <div className="text-sm leading-relaxed text-fg-muted">
+                    <strong className="text-fg">分類管理說明：</strong>
                     <p className="mt-1 mb-0">
                         產品分類可以幫助您更好地組織和管理產品。您可以在此頁面新增、編輯或刪除分類。
                         請注意，刪除已有產品關聯的分類可能會影響產品顯示。
@@ -168,10 +166,10 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
 
             {/* 新增分類 */}
             <div className="mb-6">
-                <label className="mb-1.5 block text-sm font-semibold text-[#0f172a]">新增分類</label>
+                <label className="mb-1.5 block text-sm font-semibold text-fg">新增分類</label>
                 <div className="flex flex-col gap-2 sm:flex-row">
                     <input
-                        className="flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0f172a] outline-none transition focus:border-[#1d4ed8] focus:ring-2 focus:ring-[#1d4ed8]/20"
+                        className="flex-1 rounded-control border border-line-strong bg-surface px-3.5 py-2.5 text-sm text-fg outline-none transition focus:border-brand focus:ring-2 focus:shadow-focus"
                         placeholder="輸入新分類名稱..."
                         value={newCategory}
                         onChange={(e) => setNewCategory(e.target.value)}
@@ -185,15 +183,15 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
                         </span>
                     </Tippy>
                 </div>
-                <p className="mt-1.5 text-xs text-[#0f172a]/50">
+                <p className="mt-1.5 text-xs text-fg-subtle">
                     分類名稱應簡短明確，例如「電子產品」、「家居用品」等。
                 </p>
             </div>
 
             {/* 已建立分類 */}
-            <div className="mb-2 flex items-center gap-2 border-b border-slate-200 pb-2">
-                <Tags size={18} className="text-[#1d4ed8]" />
-                <h5 className="text-base font-semibold text-[#0f172a]">已建立分類</h5>
+            <div className="mb-2 flex items-center gap-2 border-b border-line pb-2">
+                <Tags size={18} className="text-brand" />
+                <h5 className="text-base font-semibold text-fg">已建立分類</h5>
                 <Badge variant="primary">{categories.length}</Badge>
             </div>
 
@@ -209,7 +207,7 @@ const CategoryManagement = ({ categories, fetchCategories, saveCategory, updateC
                     />
                 )}
             />
-        </AppModal>
+        </Modal>
     );
 };
 

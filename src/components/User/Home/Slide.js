@@ -1,9 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 import {
   ZoomIn,
   ZoomOut,
@@ -15,8 +12,9 @@ import {
   Globe,
 } from "lucide-react";
 import Axios from "common/Axios";
-import AppModal from "components/common/AppModal";
-import { Skeleton } from "components/common/skeleton";
+import { Modal as AppModal } from 'ui';
+import { Skeleton } from 'ui';
+import { Button, cn } from "ui";
 import { handleImageError, getImageSrc } from "../../../utils/imageDefaults";
 
 /**
@@ -247,12 +245,43 @@ function Slide() {
     };
   }, [showModal, showAllPhotosModal]);
 
+  const m = isMobile;
+  const swiperClass = cn(
+    "relative overflow-hidden bg-brand-soft shadow-lift",
+    m ? "rounded-control" : "rounded-card",
+    // Swiper 控制器（箭頭 / 分頁點）
+    "[&_.swiper-button-prev]:text-fg-on-brand [&_.swiper-button-next]:text-fg-on-brand",
+    "[&_.swiper-button-prev]:opacity-50 [&_.swiper-button-next]:opacity-50",
+    "[&_.swiper-button-prev]:transition-opacity [&_.swiper-button-next]:transition-opacity",
+    "[&:hover_.swiper-button-prev]:opacity-90 [&:hover_.swiper-button-next]:opacity-90",
+    "[&_.swiper-button-prev::after]:rounded-chip [&_.swiper-button-next::after]:rounded-chip",
+    "[&_.swiper-button-prev::after]:bg-fg/30 [&_.swiper-button-next::after]:bg-fg/30",
+    m
+      ? "[&_.swiper-button-prev::after]:p-3.5 [&_.swiper-button-next::after]:p-3.5 [&_.swiper-button-prev::after]:text-[20px] [&_.swiper-button-next::after]:text-[20px]"
+      : "[&_.swiper-button-prev::after]:p-[18px] [&_.swiper-button-next::after]:p-[18px] [&_.swiper-button-prev::after]:text-[26px] [&_.swiper-button-next::after]:text-[26px]",
+    "[&_.swiper-pagination-bullet]:mx-[5px] [&_.swiper-pagination-bullet]:h-2.5 [&_.swiper-pagination-bullet]:w-2.5",
+    "[&_.swiper-pagination-bullet]:bg-surface [&_.swiper-pagination-bullet]:opacity-70",
+    "[&_.swiper-pagination-bullet.swiper-pagination-bullet-active]:scale-[1.2] [&_.swiper-pagination-bullet.swiper-pagination-bullet-active]:bg-brand [&_.swiper-pagination-bullet.swiper-pagination-bullet-active]:opacity-100",
+  );
+  const linkIconClass = (thumb) =>
+    cn(
+      "absolute z-10 flex cursor-pointer items-center justify-center rounded-chip bg-surface/80 text-brand shadow-soft",
+      "transition-all duration-calm hover:scale-110 hover:bg-surface hover:shadow-lift",
+      thumb
+        ? m
+          ? "left-[5px] top-[5px] h-6 w-6 [&_svg]:h-3.5 [&_svg]:w-3.5"
+          : "left-2 top-2 h-[30px] w-[30px] [&_svg]:h-[18px] [&_svg]:w-[18px]"
+        : m
+          ? "left-2 top-2 h-8 w-8"
+          : "left-3 top-3 h-10 w-10",
+    );
+
   return (
-    <div className="w-full enhanced-slide-container">
+    <div className="relative w-full">
       {loading ? (
         // 高度必須與 .slide-image-container-v2 完全一致，資料回來時才不會跳動
         <Skeleton
-          rounded={isMobile ? "rounded-xl" : "rounded-[20px]"}
+          rounded={isMobile ? "rounded-control" : "rounded-card"}
           className="w-full"
           style={{ height: isMobile ? "40vh" : "650px" }}
         />
@@ -272,25 +301,25 @@ function Slide() {
               carouselRef.current = s;
             }}
             onSlideChange={(s) => setCurrentSlide(s.realIndex)}
-            className="enhanced-carousel-v2"
+            className={swiperClass}
           >
             {slideImage.map((slide, index) => (
               <SwiperSlide key={slide.id}>
-                <div className="slide-image-container-v2">
-                  <div className="image-wrapper-v2">
+                <div className={cn("relative overflow-hidden", m ? "h-[40vh]" : "h-[650px]")}>
+                  <div className="h-full w-full">
                     <img
                       loading="lazy"
-                      className="carousel-image-v2"
+                      className="h-full w-full object-cover"
                       src={getImageSrc(resolveImageUrl(slide.image), "activity")}
                       alt={slide.title || "圖片"}
                       onClick={() => handleImageClick(slide, index)}
                       onError={(e) => handleImageError(e, "activity")}
                       style={{ cursor: slide.link_url ? "pointer" : "zoom-in" }}
                     />
-                    <div className="image-overlay-v2"></div>
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-fg/40 to-transparent"></div>
                     {slide.link_url && (
                       <button
-                        className="link-icon-top-left"
+                        className={linkIconClass(false)}
                         onClick={(e) => {
                           e.stopPropagation();
                           window.open(slide.link_url, "_blank", "noopener,noreferrer");
@@ -302,7 +331,14 @@ function Slide() {
                     )}
                   </div>
                   {(slide.title || slide.description) && (
-                    <div className="enhanced-caption">
+                    <div
+                      className={cn(
+                        "absolute inset-x-0 z-[5] mx-auto max-w-[80%] rounded-control bg-fg/60 text-center text-fg-on-brand transition-all duration-calm [&>h3]:font-bold",
+                        m
+                          ? "bottom-[60px] p-[10px] [&>h3]:text-[18px] [&>p]:text-[14px]"
+                          : "bottom-[50px] p-[15px] [&>h3]:text-[22px] [&>p]:text-[16px]",
+                      )}
+                    >
                       {slide.title && <h3>{slide.title}</h3>}
                       {slide.description && <p>{slide.description}</p>}
                     </div>
@@ -314,7 +350,11 @@ function Slide() {
 
           {slideImage.length > 1 && (
             <button
-              className="thumbnail-control-top-right"
+              className={cn(
+                "absolute z-10 flex cursor-pointer items-center justify-center rounded-chip border border-line bg-surface/70 text-fg shadow-soft backdrop-blur-md",
+                "transition-all duration-calm hover:scale-[1.08] hover:bg-surface hover:shadow-lift",
+                m ? "right-[15px] top-[15px] h-10 w-10" : "right-5 top-5 h-12 w-12",
+              )}
               onClick={() => setShowAllPhotosModal(true)}
               title="查看所有照片"
             >
@@ -331,11 +371,23 @@ function Slide() {
             size="xl"
             variant="showcase"
           >
-            <div className="thumbnails-wrapper">
+            <div
+              className={cn(
+                "grid w-full p-5",
+                m
+                  ? "grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-[15px]"
+                  : "grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-[25px]",
+              )}
+            >
               {slideImage.map((slide, index) => (
                 <div
                   key={slide.id}
-                  className={`thumbnail-item ${index === currentSlide ? "active" : ""}`}
+                  className={cn(
+                    "group relative aspect-square h-auto w-full cursor-pointer overflow-hidden rounded-control border-4 shadow-lift transition-all duration-calm",
+                    index === currentSlide
+                      ? "scale-105 border-brand shadow-pop"
+                      : "border-transparent hover:scale-[1.03] hover:border-brand/60",
+                  )}
                   onClick={() => {
                     setCurrentSlide(index);
                     // 同步移動主輪播至所選張數
@@ -345,16 +397,17 @@ function Slide() {
                 >
                   <img
                     loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-calm group-hover:scale-110"
                     src={getImageSrc(resolveImageUrl(slide.image), "activity")}
                     alt={slide.title || `縮略圖 ${index + 1}`}
                     onError={(e) => handleImageError(e, "activity")}
                   />
-                  <div className="thumbnail-overlay">
+                  <div className="absolute inset-0 flex items-center justify-center bg-fg/40 text-xl font-bold text-fg-on-brand opacity-0 transition-opacity duration-calm group-hover:opacity-100">
                     <span>{index + 1}</span>
                   </div>
                   {slide.link_url && (
                     <button
-                      className="link-icon-top-left thumbnail-link-icon"
+                      className={linkIconClass(true)}
                       onClick={(e) => {
                         e.stopPropagation();
                         window.open(slide.link_url, "_blank", "noopener,noreferrer");
@@ -378,54 +431,69 @@ function Slide() {
         size="xl"
         variant="showcase"
         title={
-          <div className="flex items-center control-buttons">
-            <div className="image-counter mr-2 text-white">
+          <div className="flex items-center">
+            <div className="mr-2 text-fg-on-brand">
               {slideImage.length > 1 && (
                 <span>
                   {selectedIndex + 1} / {slideImage.length}
                 </span>
               )}
             </div>
-            <button
-              className="btn btn-ghost btn-sm text-white mx-1"
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              className="mx-1 !rounded-chip !text-fg-on-brand hover:!bg-surface/20"
               onClick={toggleInfo}
               title="顯示/隱藏資訊"
             >
               <Info size={18} />
-            </button>
-            <button
-              className="btn btn-ghost btn-sm text-white mx-1"
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              className="mx-1 !rounded-chip !text-fg-on-brand hover:!bg-surface/20"
               onClick={handleZoomIn}
               title="放大"
             >
               <ZoomIn size={18} />
-            </button>
-            <button
-              className="btn btn-ghost btn-sm text-white mx-1"
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              className="mx-1 !rounded-chip !text-fg-on-brand hover:!bg-surface/20"
               onClick={handleZoomOut}
               title="縮小"
             >
               <ZoomOut size={18} />
-            </button>
-            <button
-              className="btn btn-ghost btn-sm text-white mx-1"
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              iconOnly
+              className="mx-1 !rounded-chip !text-fg-on-brand hover:!bg-surface/20"
               onClick={handleDownload}
               title="下載圖片"
             >
               <Download size={18} />
-            </button>
+            </Button>
           </div>
         }
         footer={
-          <div className="zoom-controls w-full flex justify-center items-center">
-            <button
-              className="btn btn-sm btn-circle mx-2"
+          <div className="w-full flex justify-center items-center">
+            <Button
+              variant="soft"
+              size="sm"
+              iconOnly
+              className="mx-2 !rounded-chip"
               disabled={zoomLevel <= 0.5}
               onClick={handleZoomOut}
             >
               -
-            </button>
-            <div className="zoom-slider-container mx-2">
+            </Button>
+            <div className="mx-2">
               <input
                 type="range"
                 min="0.5"
@@ -436,56 +504,54 @@ function Slide() {
                   setZoomLevel(parseFloat(e.target.value));
                   setPosition({ x: 0, y: 0 });
                 }}
-                className="range range-primary range-xs zoom-slider"
+                className="w-[150px] cursor-pointer accent-brand"
               />
             </div>
-            <button
-              className="btn btn-sm btn-circle mx-2"
+            <Button
+              variant="soft"
+              size="sm"
+              iconOnly
+              className="mx-2 !rounded-chip"
               disabled={zoomLevel >= 3}
               onClick={handleZoomIn}
             >
               +
-            </button>
+            </Button>
           </div>
         }
       >
-        <div className="relative bg-neutral text-white image-viewer-body">
-          <div className="image-viewer-container" onWheel={handleWheel}>
+        <div className="relative bg-fg text-fg-on-brand">
+          <div onWheel={handleWheel}>
             {selectedImage && (
               <>
                 {slideImage.length > 1 && (
                   <>
-                    <button
-                      className="nav-button prev-button btn btn-circle border-0 text-white"
+                    <Button
+                      variant="ghost"
+                      size="lg"
+                      iconOnly
+                      className="absolute top-1/2 z-10 -translate-y-1/2 left-[10px] !rounded-chip !bg-fg/60 !text-fg-on-brand opacity-70 hover:!bg-fg/80 hover:opacity-100"
                       onClick={handlePrevImage}
                     >
                       <ChevronLeft size={24} />
-                    </button>
-                    <button
-                      className="nav-button next-button btn btn-circle border-0 text-white"
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="lg"
+                      iconOnly
+                      className="absolute top-1/2 z-10 -translate-y-1/2 right-[10px] !rounded-chip !bg-fg/60 !text-fg-on-brand opacity-70 hover:!bg-fg/80 hover:opacity-100"
                       onClick={handleNextImage}
                     >
                       <ChevronRight size={24} />
-                    </button>
+                    </Button>
                   </>
                 )}
-                <div
-                  className="zoom-container"
-                  style={{
-                    overflow: "hidden",
-                    width: "100%",
-                    height: "70vh",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
+                <div className="flex h-[70vh] w-full items-center justify-center overflow-hidden">
                   <img
                     ref={imageRef}
                     src={getImageSrc(selectedImage, "activity")}
                     alt="Selected"
-                    className="viewer-image"
-                    style={{
+                                        style={{
                       transform: `scale(${zoomLevel}) translate(${position.x}px, ${position.y}px)`,
                       transition: isDragging ? "none" : "transform 0.2s ease",
                       cursor: zoomLevel > 1 ? "grab" : "default",
@@ -510,7 +576,7 @@ function Slide() {
                   ((slide) => slide.title || slide.description)(
                     slideImage[selectedIndex],
                   ) && (
-                    <div className="image-info p-3">
+                    <div className="absolute inset-x-0 bottom-0 bg-fg/70 p-[15px] text-fg-on-brand">
                       {slideImage[selectedIndex].title && (
                         <h4>{slideImage[selectedIndex].title}</h4>
                       )}
@@ -522,277 +588,11 @@ function Slide() {
               </>
             )}
           </div>
-          <div className="zoom-level-indicator">
+          <div className="absolute bottom-5 left-5 rounded-control bg-fg/60 px-2.5 py-[5px] text-sm text-fg-on-brand">
             {zoomLevel !== 1 && `${Math.round(zoomLevel * 100)}%`}
           </div>
         </div>
       </AppModal>
-
-      <style jsx>{`
-        .enhanced-slide-container {
-          position: relative;
-          width: 100%;
-        }
-        .enhanced-carousel-v2 {
-          border-radius: ${isMobile ? "12px" : "20px"};
-          overflow: hidden;
-          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-          position: relative;
-          background: #e6f3ff;
-        }
-        .slide-image-container-v2 {
-          position: relative;
-          overflow: hidden;
-          height: ${isMobile ? "40vh" : "650px"};
-        }
-        .image-wrapper-v2 {
-          width: 100%;
-          height: 100%;
-        }
-        .carousel-image-v2 {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-        }
-        .image-overlay-v2 {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: linear-gradient(
-            to top,
-            rgba(0, 0, 0, 0.4) 0%,
-            rgba(0, 0, 0, 0) 50%
-          );
-          pointer-events: none;
-        }
-        .enhanced-caption {
-          position: absolute;
-          left: 0;
-          right: 0;
-          z-index: 5;
-          text-align: center;
-          background-color: rgba(0, 0, 0, 0.6);
-          color: white;
-          padding: ${isMobile ? "10px" : "15px"};
-          border-radius: 8px;
-          max-width: 80%;
-          margin: 0 auto;
-          bottom: ${isMobile ? "60px" : "50px"};
-          transition: all 0.3s ease;
-        }
-        .enhanced-caption h3 {
-          font-size: ${isMobile ? "18px" : "22px"};
-          font-weight: bold;
-        }
-        .enhanced-caption p {
-          font-size: ${isMobile ? "14px" : "16px"};
-        }
-
-        .link-icon-top-left {
-          position: absolute;
-          top: ${isMobile ? "8px" : "12px"};
-          left: ${isMobile ? "8px" : "12px"};
-          z-index: 10;
-          background: rgba(255, 255, 255, 0.8);
-          border: none;
-          border-radius: 50%;
-          width: ${isMobile ? "32px" : "40px"};
-          height: ${isMobile ? "32px" : "40px"};
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-          transition: all 0.3s ease;
-          color: #007bff;
-        }
-        .link-icon-top-left:hover {
-          background: white;
-          transform: scale(1.1);
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-        .thumbnail-link-icon {
-          top: ${isMobile ? "5px" : "8px"};
-          left: ${isMobile ? "5px" : "8px"};
-          width: ${isMobile ? "24px" : "30px"};
-          height: ${isMobile ? "24px" : "30px"};
-        }
-        .thumbnail-link-icon svg {
-          width: ${isMobile ? "14px" : "18px"};
-          height: ${isMobile ? "14px" : "18px"};
-        }
-
-        .thumbnail-control-top-right {
-          position: absolute;
-          top: ${isMobile ? "15px" : "20px"};
-          right: ${isMobile ? "15px" : "20px"};
-          z-index: 10;
-          background: rgba(255, 255, 255, 0.7);
-          border: 1px solid rgba(0, 0, 0, 0.05);
-          border-radius: 50%;
-          width: ${isMobile ? "40px" : "48px"};
-          height: ${isMobile ? "40px" : "48px"};
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          backdrop-filter: blur(10px);
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-          transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-          color: #2c3e50;
-        }
-        .thumbnail-control-top-right:hover {
-          background: white;
-          transform: scale(1.08);
-          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-        }
-
-        .thumbnails-wrapper {
-          display: grid;
-          grid-template-columns: repeat(
-            auto-fill,
-            minmax(${isMobile ? "120px" : "200px"}, 1fr)
-          );
-          gap: ${isMobile ? "15px" : "25px"};
-          width: 100%;
-          padding: 20px;
-        }
-        .thumbnail-item {
-          position: relative;
-          width: 100%;
-          height: auto;
-          aspect-ratio: 1 / 1;
-          border-radius: 12px;
-          overflow: hidden;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          border: 4px solid transparent;
-          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-        .thumbnail-item.active {
-          border-color: #3498db;
-          transform: scale(1.05);
-          box-shadow: 0 0 25px rgba(52, 152, 219, 0.8);
-        }
-        .thumbnail-item:hover {
-          transform: scale(1.03);
-          border-color: rgba(52, 152, 219, 0.6);
-        }
-        .thumbnail-item img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          transition: transform 0.3s ease;
-        }
-        .thumbnail-item:hover img {
-          transform: scale(1.1);
-        }
-        .thumbnail-overlay {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background: rgba(0, 0, 0, 0.4);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: white;
-          font-size: 20px;
-          font-weight: bold;
-          opacity: 0;
-          transition: opacity 0.3s ease;
-        }
-        .thumbnail-item:hover .thumbnail-overlay {
-          opacity: 1;
-        }
-
-        /* Swiper 控制器樣式（深藍/高級風） */
-        :global(.enhanced-carousel-v2 .swiper-button-prev),
-        :global(.enhanced-carousel-v2 .swiper-button-next) {
-          color: #fff;
-          opacity: 0.5;
-          transition: opacity 0.3s ease;
-        }
-        :global(.enhanced-carousel-v2:hover .swiper-button-prev),
-        :global(.enhanced-carousel-v2:hover .swiper-button-next) {
-          opacity: 0.85;
-        }
-        :global(.enhanced-carousel-v2 .swiper-button-prev::after),
-        :global(.enhanced-carousel-v2 .swiper-button-next::after) {
-          font-size: ${isMobile ? "20px" : "26px"};
-          background-color: rgba(0, 0, 0, 0.3);
-          border-radius: 50%;
-          padding: ${isMobile ? "14px" : "18px"};
-        }
-        :global(.enhanced-carousel-v2 .swiper-pagination-bullet) {
-          background-color: #fff;
-          opacity: 0.7;
-          width: 10px;
-          height: 10px;
-          margin: 0 5px;
-        }
-        :global(.enhanced-carousel-v2 .swiper-pagination-bullet-active) {
-          opacity: 1;
-          transform: scale(1.2);
-          background-color: #1d4ed8;
-        }
-
-        .image-viewer-body {
-          position: relative;
-        }
-        .nav-button {
-          position: absolute;
-          top: 50%;
-          transform: translateY(-50%);
-          z-index: 10;
-          opacity: 0.7;
-          background-color: rgba(0, 0, 0, 0.6);
-        }
-        .nav-button:hover {
-          opacity: 1;
-          background-color: rgba(0, 0, 0, 0.8);
-        }
-        .prev-button {
-          left: 10px;
-        }
-        .next-button {
-          right: 10px;
-        }
-        .zoom-level-indicator {
-          position: absolute;
-          bottom: 20px;
-          left: 20px;
-          background-color: rgba(0, 0, 0, 0.6);
-          color: white;
-          padding: 5px 10px;
-          border-radius: 12px;
-          font-size: 14px;
-        }
-        .image-info {
-          position: absolute;
-          bottom: 0;
-          left: 0;
-          right: 0;
-          background-color: rgba(0, 0, 0, 0.7);
-          color: white;
-          padding: 15px;
-        }
-        .zoom-slider {
-          width: 150px;
-        }
-        .control-buttons button {
-          border-radius: 50%;
-          width: 36px;
-          height: 36px;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          padding: 0;
-        }
-      `}</style>
     </div>
   );
 }

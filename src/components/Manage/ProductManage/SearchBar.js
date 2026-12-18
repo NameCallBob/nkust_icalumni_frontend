@@ -1,5 +1,6 @@
 import React from 'react';
 import { Search } from 'lucide-react';
+import { Input } from 'ui';
 
 function SearchBar({ onSearch }) {
     const handleSearchChange = (e) => {
@@ -14,12 +15,12 @@ function SearchBar({ onSearch }) {
         >
             <div className="relative w-full sm:w-80">
                 <Search
-                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                    className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle"
                     aria-hidden="true"
                 />
-                <input
+                <Input
                     type="text"
-                    className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-800 placeholder-slate-400 shadow-sm transition focus:border-[#1d4ed8] focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/20"
+                    className="w-full pl-10 pr-4"
                     placeholder="搜尋產品..."
                     onChange={handleSearchChange}
                     aria-label="搜尋產品"

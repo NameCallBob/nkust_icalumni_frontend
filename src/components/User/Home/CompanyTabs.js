@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import AppModal from 'components/common/AppModal';
+import { Modal as AppModal } from 'ui';
 import { Layers } from 'lucide-react';
+import { Chip, Button } from 'ui';
 const MAX_VISIBLE_CATEGORIES = 5; // 設定最多顯示多少個分類
 
 const TabsComponent = ({ categories, onCategorySelect, activeCategory }) => {
@@ -10,36 +11,30 @@ const TabsComponent = ({ categories, onCategorySelect, activeCategory }) => {
     onCategorySelect(categoryId); // 呼叫父組件的 callback，傳遞選擇的分類
   };
 
-  const baseTab =
-    'inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium ' +
-    'transition-all duration-200 border focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/30 ' +
-    'whitespace-nowrap';
-  const activeTab =
-    'bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-md shadow-[#1d4ed8]/20';
-  const inactiveTab =
-    'bg-white text-[#0f172a] border-slate-200 hover:border-[#1d4ed8]/40 hover:text-[#1d4ed8] hover:shadow-sm';
+  const tabClass = 'justify-center whitespace-nowrap px-5 py-2.5';
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
       {categories.slice(0, MAX_VISIBLE_CATEGORIES).map((category) => (
-        <button
+        <Chip
           type="button"
-          className={`${baseTab} ${category.id === activeCategory ? activeTab : inactiveTab}`}
+          active={category.id === activeCategory}
+          className={tabClass}
           key={category.id}
           onClick={() => handleCategoryClick(category.id)}
         >
           {category.title}
-        </button>
+        </Chip>
       ))}
       {categories.length > MAX_VISIBLE_CATEGORIES && (
-        <button
+        <Chip
           type="button"
-          className={`${baseTab} ${inactiveTab} gap-1.5`}
+          className={tabClass}
           onClick={() => setShowModal(true)}
         >
-          <Layers size={16} className="text-[#2563eb]" />
+          <Layers size={16} className="text-brand" />
           其他
-        </button>
+        </Chip>
       )}
 
       {/* Modal to show all categories */}
@@ -52,16 +47,10 @@ const TabsComponent = ({ categories, onCategorySelect, activeCategory }) => {
       >
         <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
           {categories.map((category) => (
-            <button
+            <Button
               type="button"
-              className={
-                'w-full rounded-xl px-4 py-3 text-sm font-medium text-center ' +
-                'transition-all duration-200 border break-words ' +
-                'focus:outline-none focus:ring-2 focus:ring-[#1d4ed8]/30 ' +
-                (category.id === activeCategory
-                  ? 'bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-md shadow-[#1d4ed8]/20'
-                  : 'bg-white text-[#0f172a] border-slate-200 hover:border-[#1d4ed8]/40 hover:text-[#1d4ed8] hover:bg-slate-50')
-              }
+              variant={category.id === activeCategory ? 'primary' : 'outline'}
+              className="!h-auto w-full !whitespace-normal break-words px-4 py-3 text-center"
               key={category.id}
               onClick={() => {
                 handleCategoryClick(category.id);
@@ -69,7 +58,7 @@ const TabsComponent = ({ categories, onCategorySelect, activeCategory }) => {
               }}
             >
               {category.title}
-            </button>
+            </Button>
           ))}
         </div>
       </AppModal>

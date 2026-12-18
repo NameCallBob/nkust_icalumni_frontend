@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Award, X, Check } from 'lucide-react';
-import AppModal from 'components/common/AppModal';
-import { Button, Field, ModalSection, ModalGrid } from 'components/common/ui';
+import { Button, Field, ModalSection, ModalGrid, Switch, Modal } from 'ui';
 import Axios from 'common/Axios';
 
 const EditOutstandingAlumniModal = ({ show, onClose, data, onSubmit }) => {
@@ -34,7 +33,7 @@ const EditOutstandingAlumniModal = ({ show, onClose, data, onSubmit }) => {
     };
 
     return (
-        <AppModal
+        <Modal
             show={show}
             onHide={onClose}
             title="編輯傑出校友資料"
@@ -88,20 +87,21 @@ const EditOutstandingAlumniModal = ({ show, onClose, data, onSubmit }) => {
                         onChange={(e) => handleChange('sort_order', parseInt(e.target.value) || 0)}
                         help="順序數字越小，在列表中顯示越前面"
                     />
-                    <div className="form-control">
-                        <label className="label cursor-pointer justify-start gap-3">
-                            <input
+                    <div className="flex flex-col">
+                        <label className="flex cursor-pointer items-center justify-start gap-3 px-1 py-2">
+                            <Switch
+                                
                                 type="checkbox"
-                                className="toggle toggle-primary"
+                                
                                 checked={alumniData.is_featured}
                                 onChange={(e) => handleChange('is_featured', e.target.checked)}
                             />
-                            <span className="label-text font-medium">展示於官網</span>
+                            <span className="text-sm font-medium text-fg">展示於官網</span>
                         </label>
                     </div>
                 </ModalGrid>
             </ModalSection>
-        </AppModal>
+        </Modal>
     );
 };
 

@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from "react";
 import DOMPurify from 'dompurify';
-import { Section, Card, Button, EmptyState } from "components/common/ui";
-import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
+import { Section, Card, Button, EmptyState, Prose, PageHero, SkeletonImage, SkeletonText } from "ui";
 import { ScrollText, FileText, Eye, EyeOff, AlertTriangle } from "lucide-react";
 import Axios from "common/Axios";
 import { getErrorMessage } from 'utils/errorMessage';
 import SEO from "SEO";
-import PageHero from "components/common/PageHero";
 
 const AlumniAssociationBylaws = () => {
   const [pdfFile, setPdfFile] = useState(null);
@@ -54,7 +52,7 @@ const AlumniAssociationBylaws = () => {
   }
 
   return (
-    <div className="bg-base-200/40">
+    <div className="bg-surface">
       <SEO
         main={false}
         title="章程"
@@ -70,17 +68,17 @@ const AlumniAssociationBylaws = () => {
 
       <Section width="default" className="pt-12 sm:pt-16">
         {/* 介紹文字區塊 */}
-        <Card padding="lg" className="overflow-hidden card-lift">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-base-200 pb-5">
+        <Card padding="lg" hover className="overflow-hidden">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-line pb-5">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand">
                 <FileText className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-serif text-xl sm:text-2xl font-bold text-base-content">
+                <h2 className="font-serif text-xl sm:text-2xl font-bold text-fg">
                   章程內容
                 </h2>
-                <p className="text-sm text-base-content/60">系友會組織與運作之依據</p>
+                <p className="text-sm text-fg-muted">系友會組織與運作之依據</p>
               </div>
             </div>
             {pdfFile && (
@@ -102,8 +100,8 @@ const AlumniAssociationBylaws = () => {
             )}
           </div>
 
-          <div
-            className="prose prose-slate mt-6 max-w-none leading-loose text-base-content/80 break-words prose-headings:font-serif prose-headings:text-primary prose-a:text-primary"
+          <Prose
+            className="mt-6 max-w-none leading-loose"
             dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyContent) }}
           />
         </Card>
@@ -111,11 +109,11 @@ const AlumniAssociationBylaws = () => {
         {/* PDF 顯示區：使用原生內建 PDF 檢視器 */}
         {pdfFile && showPDF && (
           <Card padding="none" className="mt-8 overflow-hidden">
-            <div className="flex items-center gap-3 bg-gradient-to-r from-primary to-neutral px-5 py-4 text-primary-content">
-              <ScrollText className="h-5 w-5 text-secondary" />
+            <div className="flex items-center gap-3 bg-brand-soft px-5 py-4 text-brand-soft-fg">
+              <ScrollText className="h-5 w-5 text-brand" />
               <h3 className="font-serif text-lg font-semibold">章程文件預覽</h3>
             </div>
-            <div className="h-[80vh] w-full bg-base-200">
+            <div className="h-[80vh] w-full bg-surface-muted">
               <object
                 data={`${pdfFile}#toolbar=0`}
                 type="application/pdf"
@@ -123,8 +121,8 @@ const AlumniAssociationBylaws = () => {
                 height="100%"
                 className="h-full w-full"
               >
-                <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-base-content/60">
-                  <AlertTriangle className="h-8 w-8 text-secondary" />
+                <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center text-fg-muted">
+                  <AlertTriangle className="h-8 w-8 text-brand" />
                   <p>您的瀏覽器不支援 PDF 檢視，請下載 PDF 檔案後再行檢視。</p>
                   <a
                     href={pdfFile}

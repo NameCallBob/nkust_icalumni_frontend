@@ -1,0 +1,78 @@
+/* ============================================================
+   tokens.css — 全站「唯一」允許出現原始值（色碼、px/rem、陰影）的地方。
+   風格：柔和圓潤 — 純白底、大圓角、低透明度柔影、淡藍色 chip、單一藍色主色。
+   色彩以「R G B」三原色空白分隔存放，tailwind 以 rgb(var(--x) / <alpha-value>) 讀取，
+   因此 bg-brand/10 之類的透明度修飾詞可正常運作。
+   不支援深色模式：color-scheme 固定 light。
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  /* ── 表面（頁面底色永遠純白） ── */
+  --c-surface: 255 255 255;        /* 頁面 / 卡片底 */
+  --c-surface-muted: 247 250 255;  /* 淡藍白：區塊底、表頭、hover */
+  --c-surface-sunken: 238 244 255; /* 更深一階：輸入框 disabled、skeleton */
+
+  /* ── 文字 ── */
+  --c-fg: 15 23 42;                /* 主要文字 */
+  --c-fg-muted: 71 85 105;         /* 次要文字 */
+  --c-fg-subtle: 120 134 156;      /* 說明 / placeholder */
+  --c-fg-on-brand: 255 255 255;    /* 主色底上的文字 */
+
+  /* ── 邊線（帶藍調的淡灰藍） ── */
+  --c-line: 224 232 245;
+  --c-line-strong: 196 210 235;
+
+  /* ── 唯一主色：藍 ── */
+  --c-brand: 37 99 235;
+  --c-brand-strong: 29 78 216;     /* hover / pressed */
+  --c-brand-soft: 234 241 255;     /* chip / 淡藍底 */
+  --c-brand-soft-fg: 29 78 216;    /* 淡藍底上的字 */
+
+  /* ── 狀態色（各自含 soft 底） ── */
+  --c-ok: 5 150 105;
+  --c-ok-soft: 232 248 241;
+  --c-warn: 202 112 8;
+  --c-warn-soft: 255 245 227;
+  --c-danger: 220 38 38;
+  --c-danger-soft: 254 238 238;
+  --c-notice: 2 132 199;
+  --c-notice-soft: 232 245 253;
+
+  /* ── 圓角（偏大） ── */
+  --r-control: 0.875rem;  /* 按鈕 / 輸入框 */
+  --r-card: 1.5rem;       /* 卡片 / 區塊 */
+  --r-modal: 1.75rem;     /* 對話框 */
+  --r-chip: 9999px;       /* Badge / Chip / 圓形 */
+
+  /* ── 柔影（低透明度、帶藍） ── */
+  --shadow-soft: 0 2px 14px -2px rgb(30 64 140 / 0.07), 0 1px 3px rgb(30 64 140 / 0.04);
+  --shadow-lift: 0 14px 36px -14px rgb(30 64 140 / 0.22), 0 2px 8px rgb(30 64 140 / 0.05);
+  --shadow-pop: 0 28px 70px -18px rgb(15 30 70 / 0.28), 0 6px 20px rgb(30 64 140 / 0.08);
+  --shadow-focus: 0 0 0 4px rgb(37 99 235 / 0.16);
+
+  /* ── 遮罩 / 漸層 ── */
+  --backdrop: rgb(15 30 70 / 0.32);
+  --gradient-hero:
+    radial-gradient(60% 80% at 85% 0%, rgb(37 99 235 / 0.09) 0%, transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, rgb(125 170 255 / 0.14) 0%, transparent 60%),
+    rgb(255 255 255);
+  --gradient-brand-text: linear-gradient(100deg, rgb(29 78 216) 0%, rgb(59 130 246) 100%);
+  --gradient-shine: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  --grid-line: rgb(29 78 216 / 0.05);
+
+  /* ── 字型 ── */
+  --font-sans: 'Noto Sans TC', 'Noto Sans CJK TC', 'Source Han Sans TC', system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+
+  /* ── 動態 ── */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 400ms;
+
+  /* ── 層級 ── */
+  --z-nav: 40;
+  --z-modal: 1050;
+  --z-toast: 10000;
+}

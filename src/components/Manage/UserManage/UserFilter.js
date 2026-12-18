@@ -1,6 +1,6 @@
 import Axios from 'common/Axios';
 import React, { useState, useEffect } from 'react';
-import { Button, Field, Card } from 'components/common/ui';
+import { Button, Field, Card } from 'ui';
 
 function UserFilter({ filters, setFilters, applyFilters,
    handleAddUser_easy, handleAddUser_complex,handleAccountModal,
@@ -27,7 +27,7 @@ function UserFilter({ filters, setFilters, applyFilters,
   }, []);
 
   const sectionTitle = (text) => (
-    <h5 className="mb-3 border-l-4 border-primary pl-2.5 text-base font-semibold text-base-content">{text}</h5>
+    <h5 className="mb-3 border-l-4 border-brand pl-2.5 text-base font-semibold text-fg">{text}</h5>
   );
 
   return (

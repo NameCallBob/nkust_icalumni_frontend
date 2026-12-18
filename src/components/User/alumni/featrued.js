@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button } from 'components/common/ui';
+import { Button, Card } from 'ui';
 import { handleImageError, getImageSrc } from '../../../utils/imageDefaults';
 
 const FeaturedAlumni = ({ featuredAlumni }) => {
@@ -35,57 +35,60 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
         <div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
                 {currentAlumni.map((alumni) => (
-                    <article
+                    <Card
+                        as="article"
+                        padding="none"
+                        interactive
                         key={alumni.id}
                         onClick={() => (window.location.href = `/alumni/${alumni.member}`)}
-                        className="group relative flex flex-col sm:flex-row overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#1d4ed8]/30 hover:shadow-xl cursor-pointer"
+                        className="group relative flex flex-col sm:flex-row overflow-hidden"
                     >
                         {/* 左側金色裝飾線 */}
-                        <span className="absolute left-0 top-0 h-full w-1 bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                        <span className="absolute left-0 top-0 h-full w-1 bg-brand opacity-0 transition-opacity duration-calm group-hover:opacity-100" />
 
                         {/* 人物照片 */}
-                        <div className="relative w-full sm:w-44 lg:w-48 shrink-0 overflow-hidden bg-slate-100">
+                        <div className="relative w-full sm:w-44 lg:w-48 shrink-0 overflow-hidden bg-surface-sunken">
                             <div className="aspect-[4/3] sm:aspect-auto sm:h-full">
                                 <img
                                     src={getImageSrc(alumni.photo, 'avatar')}
                                     alt={alumni.name}
-                                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                    className="h-full w-full object-cover transition-transform duration-slow group-hover:scale-105"
                                     onError={(e) => handleImageError(e, 'avatar')}
                                 />
                             </div>
-                            <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/30 to-transparent" />
+                            <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-fg/10 to-transparent" />
                         </div>
 
                         {/* 內容 */}
                         <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
                             <div>
-                                <h2 className="font-serif text-xl font-bold text-[#0f172a] break-words">
+                                <h2 className="font-serif text-xl font-bold text-fg break-words">
                                     {alumni.name}
                                     {alumni?.position?.title && (
-                                        <span className="ml-2 align-middle text-sm font-medium text-[#2563eb]">
+                                        <span className="ml-2 align-middle text-sm font-medium text-brand">
                                             {alumni.position.title}
                                         </span>
                                     )}
                                 </h2>
                                 {/* 強調的成就 */}
                                 {alumni.achievements && (
-                                    <p className="mt-1.5 text-sm font-semibold text-[#1d4ed8] break-words">
+                                    <p className="mt-1.5 text-sm font-semibold text-brand-soft-fg break-words">
                                         {alumni.achievements}
                                     </p>
                                 )}
                             </div>
 
                             {/* 可滾動的亮點描述 */}
-                            <p className="max-h-24 overflow-y-auto rounded-xl border border-slate-100 bg-slate-50/80 p-3 text-sm leading-relaxed text-slate-600 break-words">
+                            <p className="max-h-24 overflow-y-auto rounded-control border border-line bg-surface-muted p-3 text-sm leading-relaxed text-fg-muted break-words">
                                 {alumni.highlight}
                             </p>
 
-                            <div className="mt-auto flex items-center gap-1.5 pt-1 text-sm font-medium text-[#1d4ed8] opacity-70 transition-opacity group-hover:opacity-100">
+                            <div className="mt-auto flex items-center gap-1.5 pt-1 text-sm font-medium text-brand-soft-fg opacity-70 transition-opacity group-hover:opacity-100">
                                 查看系友介紹
                                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                             </div>
                         </div>
-                    </article>
+                    </Card>
                 ))}
             </div>
 
@@ -99,7 +102,7 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
                         <ChevronLeft className="h-4 w-4" />
                         上一頁
                     </Button>
-                    <span className="text-sm font-medium text-slate-500">
+                    <span className="text-sm font-medium text-fg-muted">
                         第 {currentPage} / {Math.ceil(sortedAlumni.length / itemsPerPage)} 頁
                     </span>
                     <Button

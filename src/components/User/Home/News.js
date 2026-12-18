@@ -2,8 +2,9 @@ import React, { useState, useEffect } from "react";
 import Axios from "common/Axios";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ArrowUpRight, Newspaper } from "lucide-react";
-import { Section, EmptyState } from "components/common/ui";
-import { Skeleton } from "components/common/skeleton";
+import { Section, EmptyState } from 'ui';
+import { Skeleton } from 'ui';
+import { PageButton } from "ui";
 
 /**
  * 單個文章項目組件，顯示完整年月日
@@ -24,21 +25,21 @@ const NewsItem = ({ time, title, onClick, index }) => {
     <button
       type="button"
       onClick={onClick}
-      className="group flex w-full items-stretch overflow-hidden border-b border-base-200 bg-base-100 text-left transition-colors duration-200 last:border-b-0 hover:bg-primary/[0.03] focus:outline-none focus-visible:bg-primary/[0.05]"
+      className="group flex w-full items-stretch overflow-hidden border-b border-line bg-surface text-left transition-colors duration-200 last:border-b-0 hover:bg-brand/[0.03] focus:outline-none focus-visible:bg-brand/[0.05]"
     >
       {/* 日期區塊 */}
-      <div className="flex w-20 flex-shrink-0 flex-col items-center justify-center border-r border-base-200 bg-base-200/40 px-2 py-3 transition-colors group-hover:bg-primary/[0.06] sm:w-24">
-        <span className="text-[11px] font-medium leading-none text-base-content/50">{year}</span>
-        <span className="my-1 font-serif text-2xl font-bold leading-none text-primary sm:text-3xl">{day}</span>
-        <span className="text-xs font-medium leading-none text-base-content/60">{monthName}</span>
+      <div className="flex w-20 flex-shrink-0 flex-col items-center justify-center border-r border-line bg-surface-muted px-2 py-3 transition-colors group-hover:bg-brand/[0.06] sm:w-24">
+        <span className="text-[11px] font-medium leading-none text-fg-subtle">{year}</span>
+        <span className="my-1 font-serif text-2xl font-bold leading-none text-brand sm:text-3xl">{day}</span>
+        <span className="text-xs font-medium leading-none text-fg-muted">{monthName}</span>
       </div>
 
       {/* 內容區塊 */}
       <div className="flex flex-1 items-center justify-between gap-3 px-4 py-4 sm:px-6">
-        <span className="line-clamp-2 text-sm font-medium leading-relaxed text-base-content transition-colors group-hover:text-primary sm:text-base">
+        <span className="line-clamp-2 text-sm font-medium leading-relaxed text-fg transition-colors group-hover:text-brand sm:text-base">
           {title}
         </span>
-        <ArrowUpRight className="h-5 w-5 flex-shrink-0 text-base-content/0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-secondary" />
+        <ArrowUpRight className="h-5 w-5 flex-shrink-0 text-fg/0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-brand" />
       </div>
     </button>
   );
@@ -46,8 +47,8 @@ const NewsItem = ({ time, title, onClick, index }) => {
 
 /** 與 NewsItem 同結構的骨架列（日期區塊的 padding / 字級行高相同 → 列高一致） */
 const NewsItemSkeleton = () => (
-  <div className="flex w-full items-stretch overflow-hidden border-b border-base-200 last:border-b-0" aria-hidden="true">
-    <div className="flex w-20 flex-shrink-0 flex-col items-center justify-center border-r border-base-200 bg-base-200/40 px-2 py-3 sm:w-24">
+  <div className="flex w-full items-stretch overflow-hidden border-b border-line last:border-b-0" aria-hidden="true">
+    <div className="flex w-20 flex-shrink-0 flex-col items-center justify-center border-r border-line bg-surface-muted px-2 py-3 sm:w-24">
       <Skeleton className="h-[11px] w-8" />
       <Skeleton className="my-1 h-6 w-9 sm:h-[30px]" />
       <Skeleton className="h-3 w-7" />
@@ -94,11 +95,11 @@ function News() {
   const currentData = article.slice(startIndex, startIndex + itemsPerPage);
 
   const pageBtn =
-    "inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-base-300 bg-base-100 px-2.5 text-sm font-medium text-primary transition-colors hover:border-primary/40 hover:bg-primary/5 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-base-300 disabled:hover:bg-base-100";
+    "!h-9 !min-w-9 !px-2.5";
 
   return (
     <Section title="最新消息" eyebrow="最新動態" width="default">
-      <div className="overflow-hidden rounded-2xl border border-base-300/70 bg-base-100 shadow-sm">
+      <div className="overflow-hidden rounded-card border border-line bg-surface shadow-soft">
         {loading ? (
           <div role="status" aria-label="載入中" aria-busy="true">
             {Array.from({ length: itemsPerPage }).map((_, i) => (
@@ -128,7 +129,7 @@ function News() {
 
       {totalPages > 1 && (
         <nav className="mt-8 flex flex-wrap items-center justify-center gap-1.5" aria-label="最新消息分頁">
-          <button
+          <PageButton
             type="button"
             className={pageBtn}
             onClick={() => handlePageChange(1)}
@@ -136,8 +137,8 @@ function News() {
             aria-label="第一頁"
           >
             <ChevronsLeft className="h-4 w-4" />
-          </button>
-          <button
+          </PageButton>
+          <PageButton
             type="button"
             className={pageBtn}
             onClick={() => handlePageChange(currentPage - 1)}
@@ -145,23 +146,20 @@ function News() {
             aria-label="上一頁"
           >
             <ChevronLeft className="h-4 w-4" />
-          </button>
+          </PageButton>
           {Array.from({ length: totalPages }, (_, i) => (
-            <button
+            <PageButton
               type="button"
               key={i + 1}
-              className={
-                i + 1 === currentPage
-                  ? "inline-flex h-9 min-w-9 items-center justify-center rounded-lg border border-primary bg-primary px-2.5 text-sm font-semibold text-primary-content shadow-sm"
-                  : pageBtn
-              }
+              className={pageBtn}
+              active={i + 1 === currentPage}
               onClick={() => handlePageChange(i + 1)}
               aria-current={i + 1 === currentPage ? "page" : undefined}
             >
               {i + 1}
-            </button>
+            </PageButton>
           ))}
-          <button
+          <PageButton
             type="button"
             className={pageBtn}
             onClick={() => handlePageChange(currentPage + 1)}
@@ -169,8 +167,8 @@ function News() {
             aria-label="下一頁"
           >
             <ChevronRight className="h-4 w-4" />
-          </button>
-          <button
+          </PageButton>
+          <PageButton
             type="button"
             className={pageBtn}
             onClick={() => handlePageChange(totalPages)}
@@ -178,7 +176,7 @@ function News() {
             aria-label="最後一頁"
           >
             <ChevronsRight className="h-4 w-4" />
-          </button>
+          </PageButton>
         </nav>
       )}
     </Section>

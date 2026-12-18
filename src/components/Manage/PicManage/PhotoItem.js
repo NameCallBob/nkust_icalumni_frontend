@@ -1,9 +1,9 @@
 import Axios from 'common/Axios';
 import React from 'react';
-import { Button, Card, Badge } from 'components/common/ui';
 import { Power, Trash2 } from 'lucide-react';
 import { toast } from "react-toastify";
 import { getErrorMessage } from "../../../utils/errorMessage";
+import { Button, Card, Badge } from 'ui';
 
 const PhotoItem = ({ photo, type, refresh }) => {
   let apiname;
@@ -53,7 +53,7 @@ const PhotoItem = ({ photo, type, refresh }) => {
       hover
       className="flex flex-col overflow-hidden"
     >
-      <div className="relative bg-slate-100">
+      <div className="relative bg-surface-muted">
         <img
           src={`${process.env.REACT_APP_BASE_URL}${photo.image}`}
           className="aspect-[4/3] w-full object-cover"
@@ -67,14 +67,14 @@ const PhotoItem = ({ photo, type, refresh }) => {
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
-        <h2 className="text-base font-semibold text-[#0f172a] line-clamp-1">
+        <h2 className="text-base font-semibold text-fg line-clamp-1">
           {photo.title}
         </h2>
-        <p className="flex-1 text-sm leading-relaxed text-slate-500">
+        <p className="flex-1 text-sm leading-relaxed text-fg-muted">
           {truncatedDescription}
         </p>
 
-        <div className="mt-2 flex flex-wrap gap-2 border-t border-base-300/70 pt-3">
+        <div className="mt-2 flex flex-wrap gap-2 border-t border-line pt-3">
           <Button
             variant={photo.active ? "outline" : "success"}  // 使用不同顏色的按鈕
             size="sm"

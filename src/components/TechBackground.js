@@ -172,36 +172,30 @@ const TechBackground = () => {
       {/* 動態粒子畫布 */}
       <canvas
         ref={canvasRef}
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          zIndex: -1,
-          pointerEvents: 'none',
-          background: 'transparent'
-        }}
+        className="pointer-events-none fixed left-0 top-0 -z-10 h-full w-full bg-transparent"
       />
 
-      {/* 靜態背景效果 */}
-      <div className="tech-background">
+      {/* 靜態背景效果（柔和版：淡藍線條，無霓虹） */}
+      <div className="pointer-events-none fixed left-0 top-0 -z-10 h-full w-full overflow-hidden">
         {/* 粒子效果 */}
-        <div className="tech-particles"></div>
+        <div className="absolute h-full w-full opacity-10"></div>
 
         {/* 數據流 */}
         {[...Array(5)].map((_, i) => (
-          <div key={i} className="data-stream"></div>
+          <div
+            key={i}
+            className={`absolute h-[50px] w-px bg-gradient-to-b from-transparent via-brand to-transparent opacity-60 min-[769px]:h-[100px] ${['left-[10%]', 'left-[25%]', 'left-[45%]', 'left-[65%]', 'left-[85%]'][i]}`}
+          ></div>
         ))}
 
         {/* 電路線條 */}
-        <div className="circuit-lines"></div>
+        <div className="absolute h-full w-full opacity-10"></div>
 
         {/* 矩陣雨效果 */}
         {[...Array(10)].map((_, i) => (
           <div
             key={i}
-            className="matrix-rain"
+            className="absolute font-mono text-[10px] leading-[1.2] text-brand opacity-70 min-[769px]:text-xs"
             style={{
               left: `${Math.random() * 100}%`,
               animationDelay: `${Math.random() * 2}s`,
@@ -216,7 +210,7 @@ const TechBackground = () => {
         {[...Array(3)].map((_, i) => (
           <div
             key={i}
-            className="light-beam"
+            className="absolute h-full w-0.5 bg-gradient-to-t from-transparent via-brand to-transparent opacity-30"
             style={{
               left: `${20 + i * 30}%`,
               animationDelay: `${i * 0.5}s`
@@ -224,152 +218,6 @@ const TechBackground = () => {
           ></div>
         ))}
       </div>
-
-      {/* 樣式 */}
-      <style jsx>{`
-        .tech-background {
-          position: fixed;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          z-index: -1;
-          overflow: hidden;
-          pointer-events: none;
-        }
-
-        .tech-particles {
-          position: absolute;
-          width: 100%;
-          height: 100%;
-          background:
-            radial-gradient(2px 2px at 20px 30px, #00ffff, transparent),
-            radial-gradient(2px 2px at 40px 70px, #00bcd4, transparent),
-            radial-gradient(1px 1px at 90px 40px, #2196f3, transparent),
-            radial-gradient(1px 1px at 130px 80px, #4caf50, transparent),
-            radial-gradient(2px 2px at 160px 30px, #ff6ec7, transparent);
-          background-repeat: repeat;
-          background-size: 200px 100px;
-          animation: particleFloat 2.4s linear infinite;
-          opacity: 0.1;
-        }
-
-        @keyframes particleFloat {
-          0% { transform: translateY(0px) rotate(0deg); }
-          100% { transform: translateY(-100px) rotate(360deg); }
-        }
-
-        .data-stream {
-          position: absolute;
-          width: 1px;
-          height: 100px;
-          background: linear-gradient(180deg, transparent, #00ffff, transparent);
-          animation: dataFlow 1.2s linear infinite;
-          opacity: 0.6;
-        }
-
-        .data-stream:nth-child(2) { left: 10%; animation-delay: 0s; }
-        .data-stream:nth-child(3) { left: 25%; animation-delay: 0.5s; }
-        .data-stream:nth-child(4) { left: 45%; animation-delay: 1s; }
-        .data-stream:nth-child(5) { left: 65%; animation-delay: 1.5s; }
-        .data-stream:nth-child(6) { left: 85%; animation-delay: 2s; }
-
-        @keyframes dataFlow {
-          0% {
-            transform: translateY(-100px);
-            opacity: 0;
-          }
-          50% {
-            opacity: 1;
-          }
-          100% {
-            transform: translateY(100vh);
-            opacity: 0;
-          }
-        }
-
-        .circuit-lines {
-          position: absolute;
-          width: 100%;
-          height: 100%;
-          background-image:
-            linear-gradient(90deg, #00bcd4 1px, transparent 1px),
-            linear-gradient(180deg, #00bcd4 1px, transparent 1px);
-          background-size: 50px 50px;
-          opacity: 0.1;
-          animation: circuitPulse 2.4s ease-in-out infinite;
-        }
-
-        @keyframes circuitPulse {
-          0%, 100% { opacity: 0.1; }
-          50% { opacity: 0.3; }
-        }
-
-        .matrix-rain {
-          position: absolute;
-          color: #4caf50;
-          font-family: ui-monospace, 'Noto Sans Mono', monospace;
-          font-size: 12px;
-          line-height: 1.2;
-          animation: matrixDrop 1.2s linear infinite;
-          opacity: 0.7;
-        }
-
-        @keyframes matrixDrop {
-          0% {
-            transform: translateY(-100px);
-            opacity: 0;
-          }
-          10% {
-            opacity: 1;
-          }
-          90% {
-            opacity: 1;
-          }
-          100% {
-            transform: translateY(100vh);
-            opacity: 0;
-          }
-        }
-
-        .light-beam {
-          position: absolute;
-          width: 2px;
-          height: 100%;
-          background: linear-gradient(
-            0deg,
-            transparent,
-            #00ffff,
-            transparent
-          );
-          animation: beamPulse 1.2s ease-in-out infinite;
-        }
-
-        @keyframes beamPulse {
-          0%, 100% { opacity: 0; transform: scaleY(0); }
-          50% { opacity: 1; transform: scaleY(1); }
-        }
-
-        @media (max-width: 768px) {
-          .data-stream {
-            height: 50px;
-          }
-
-          .matrix-rain {
-            font-size: 10px;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .tech-particles,
-          .data-stream,
-          .circuit-lines,
-          .matrix-rain,
-          .light-beam {
-            animation: none;
-          }
-        }
-      `}</style>
     </>
   );
 };

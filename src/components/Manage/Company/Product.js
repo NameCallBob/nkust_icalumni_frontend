@@ -1,20 +1,20 @@
 import React from "react";
 import { ShoppingCart, FileText, Lightbulb } from "lucide-react";
-import { Card, Field } from "components/common/ui";
+import { Card, Field } from 'ui';
 
 const ProductInfo = ({ company, handleInputChange }) => {
   return (
     <div className="space-y-6">
       <Card padding="md">
         <div className="flex items-center gap-2 mb-4">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#1d4ed8]/10 text-[#1d4ed8]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-control bg-brand-soft text-brand">
             <ShoppingCart size={18} />
           </span>
           <div>
-            <h3 className="text-base font-semibold text-[#0f172a]">
+            <h3 className="text-base font-semibold text-fg">
               產品與服務
             </h3>
-            <p className="text-sm text-base-content/60">
+            <p className="text-sm text-fg-muted">
               填寫您主要的產品或服務資訊
             </p>
           </div>
@@ -56,30 +56,30 @@ const ProductInfo = ({ company, handleInputChange }) => {
       </Card>
 
       {/* 產品描述撰寫小技巧 */}
-      <Card padding="md" className="border border-[#2563eb]/20 bg-[#2563eb]/5">
+      <Card padding="md" className="border border-brand/20 bg-brand/5">
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#2563eb]/15 text-[#2563eb]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand">
             <Lightbulb size={18} />
           </span>
           <div>
-            <h3 className="text-base font-semibold text-[#0f172a] mb-2">
+            <h3 className="text-base font-semibold text-fg mb-2">
               產品描述撰寫小技巧
             </h3>
-            <ul className="space-y-1.5 text-sm text-base-content/70">
+            <ul className="space-y-1.5 text-sm text-fg-muted">
               <li className="flex gap-2">
-                <FileText size={16} className="mt-0.5 shrink-0 text-[#2563eb]" />
+                <FileText size={16} className="mt-0.5 shrink-0 text-brand" />
                 簡單明瞭地說明產品或服務的主要功能
               </li>
               <li className="flex gap-2">
-                <FileText size={16} className="mt-0.5 shrink-0 text-[#2563eb]" />
+                <FileText size={16} className="mt-0.5 shrink-0 text-brand" />
                 提及您與競爭對手的差異化優勢
               </li>
               <li className="flex gap-2">
-                <FileText size={16} className="mt-0.5 shrink-0 text-[#2563eb]" />
+                <FileText size={16} className="mt-0.5 shrink-0 text-brand" />
                 說明產品或服務如何解決客戶的問題
               </li>
               <li className="flex gap-2">
-                <FileText size={16} className="mt-0.5 shrink-0 text-[#2563eb]" />
+                <FileText size={16} className="mt-0.5 shrink-0 text-brand" />
                 避免使用太多專業術語，讓一般人也能理解
               </li>
             </ul>

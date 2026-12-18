@@ -4,9 +4,9 @@ import { saveSession, clearSession, purgeLegacyToken } from 'common/auth';
 import { getErrorMessage } from 'utils/errorMessage';
 import { useNavigate } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import { Eye, EyeOff } from 'lucide-react';
 import SEO from 'SEO';
+import { Button, Input, Checkbox, Alert, Spinner } from 'ui';
 
 const BLOCK_TIME_SECONDS = 300; // 封鎖持續時間：5分鐘
 
@@ -170,19 +170,19 @@ const Login = () => {
       />
 
       {/* 全頁分割版面：左側品牌、右側表單；手機自動堆疊 */}
-      <div className="min-h-screen w-full flex flex-col lg:flex-row bg-base-100">
+      <div className="min-h-screen w-full flex flex-col lg:flex-row bg-surface">
         {/* 左側品牌面板（白底 + 淡藍光暈 + 藍色重點） */}
-        <div className="hero-light relative lg:w-5/12 overflow-hidden border-b lg:border-b-0 lg:border-r border-base-300/70 px-8 py-12 lg:px-12 lg:py-0 flex flex-col justify-center">
-          <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/15 blur-3xl animate-floaty" aria-hidden="true" />
-          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-sky-200/70 blur-3xl animate-floaty [animation-delay:-3s]" aria-hidden="true" />
+        <div className="bg-hero relative lg:w-5/12 overflow-hidden border-b lg:border-b-0 lg:border-r border-line px-8 py-12 lg:px-12 lg:py-0 flex flex-col justify-center">
+          <div className="pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-chip bg-brand/15 blur-3xl animate-floaty" aria-hidden="true" />
+          <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-chip bg-brand-soft blur-3xl animate-floaty [animation-delay:-3s]" aria-hidden="true" />
           <div className="relative max-w-md mx-auto lg:mx-0">
-            <p className="text-sm font-medium text-primary mb-3">NKUST 智慧商務系系友會</p>
-            <h1 className="font-serif text-3xl lg:text-4xl font-bold leading-tight text-base-content">
+            <p className="text-sm font-medium text-brand mb-3">NKUST 智慧商務系系友會</p>
+            <h1 className="font-serif text-3xl lg:text-4xl font-bold leading-tight text-fg">
               國立高雄科技大學<br />智慧商務系系友會
             </h1>
-            <div className="mt-5 h-1 w-16 rounded-full bg-primary" />
-            <p className="mt-5 text-base-content/70 leading-relaxed max-w-sm">
+            <div className="mt-5 h-1 w-16 rounded-chip bg-brand" />
+            <p className="mt-5 text-fg-muted leading-relaxed max-w-sm">
               連結系友、共享商務資源，登入以管理您的個人資料、發布消息與職缺。
             </p>
           </div>
@@ -192,18 +192,18 @@ const Login = () => {
         <div className="flex-1 flex items-center justify-center px-5 py-10 sm:px-8">
           <div className="login-container w-full max-w-md">
             <div className="text-center mb-8">
-              <h2 className="font-serif text-2xl font-bold text-base-content">
+              <h2 className="font-serif text-2xl font-bold text-fg">
                 {loginStage === 'email' ? '歡迎回來' : welcomeMessage || '歡迎回來'}
               </h2>
-              <p className="mt-2 text-sm text-base-content/60">
+              <p className="mt-2 text-sm text-fg-muted">
                 {loginStage === 'email' ? '請輸入您的電子郵件以繼續' : '請輸入您的密碼完成登入'}
               </p>
             </div>
 
-            {error && <div className="alert alert-error mb-4 text-sm">{error}</div>}
+            {error && <Alert variant="error" className="mb-4">{error}</Alert>}
 
             {blockTimeLeft > 0 && (
-              <div className="alert alert-warning mb-4">
+              <Alert variant="warning" className="mb-4">
                 <div className="text-sm">
                   <strong>基於安全考量，登入暫時受限。</strong>
                   <div className="mt-1">
@@ -211,7 +211,7 @@ const Login = () => {
                     <span className="font-bold"> {blockTimeLeft % 60}</span> 秒後再試
                   </div>
                 </div>
-              </div>
+              </Alert>
             )}
 
             <form
@@ -220,114 +220,113 @@ const Login = () => {
             >
               {loginStage === 'email' ? (
                 <>
-                  <div className="form-control">
-                    <label htmlFor="formBasicEmail" className="label pb-1.5">
-                      <span className="label-text font-medium">電子郵件 <span className="text-error">*</span></span>
+                  <div className="flex w-full flex-col">
+                    <label htmlFor="formBasicEmail" className="flex items-center justify-between px-1 pb-1.5 pt-2">
+                      <span className="text-sm font-medium">電子郵件 <span className="text-danger">*</span></span>
                     </label>
-                    <label className="input input-bordered flex items-center gap-2 focus-within:border-primary">
-                      <input
+                      <Input
                         id="formBasicEmail"
                         type="email"
                         placeholder="請輸入您的電子郵件"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         required
-                        className="grow bg-transparent outline-none"
                         autoFocus
                       />
-                    </label>
-                    <span className="label-text-alt text-base-content/50 mt-1.5">
+                    <span className="text-xs text-fg-subtle mt-1.5">
                       請輸入您註冊時使用的電子郵件地址
                     </span>
                   </div>
 
-                  <button
+                  <Button
                     type="submit"
-                    className="btn btn-primary w-full"
+                    variant="primary"
+                    block
                     disabled={!email || blockTimeLeft > 0}
                   >
                     繼續
-                  </button>
+                  </Button>
                 </>
               ) : (
                 <>
-                  <button
+                  <Button
                     type="button"
+                    variant="soft"
                     onClick={handleBackToEmail}
-                    className="w-full flex items-center gap-3 rounded-xl border border-base-300 bg-base-200/50 px-4 py-3 text-left hover:border-primary transition-colors"
+                    className="w-full !h-auto justify-start gap-3 px-4 py-3 text-left"
                   >
                     <div className="min-w-0">
-                      <div className="truncate font-medium text-base-content">{email}</div>
-                      <div className="flex items-center gap-1 text-xs text-primary">
+                      <div className="truncate font-medium text-fg">{email}</div>
+                      <div className="flex items-center gap-1 text-xs text-brand">
                         更換帳號
                       </div>
                     </div>
-                  </button>
+                  </Button>
 
-                  <div className="form-control">
-                    <label htmlFor="formBasicPassword" className="label pb-1.5">
-                      <span className="label-text font-medium">密碼 <span className="text-error">*</span></span>
+                  <div className="flex w-full flex-col">
+                    <label htmlFor="formBasicPassword" className="flex items-center justify-between px-1 pb-1.5 pt-2">
+                      <span className="text-sm font-medium">密碼 <span className="text-danger">*</span></span>
                     </label>
-                    <label className="input input-bordered flex items-center gap-2 focus-within:border-primary">
-                      <input
+                    <div className="relative">
+                      <Input
                         id="formBasicPassword"
                         type={passwordVisible ? 'text' : 'password'}
                         placeholder="請輸入您的密碼"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
-                        className="grow bg-transparent outline-none"
+                        className="pr-11"
                         autoFocus
                       />
                       <button
                         type="button"
                         onClick={() => setPasswordVisible(!passwordVisible)}
                         aria-label="切換密碼顯示"
-                        className="text-base-content/50 hover:text-primary"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-brand transition-colors"
                       >
                         {passwordVisible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                       </button>
-                    </label>
+                    </div>
                   </div>
 
                   <div className="flex justify-between items-center">
-                    <label className="label cursor-pointer gap-2 p-0">
-                      <input
+                    <label className="flex cursor-pointer items-center gap-2">
+                      <Checkbox
                         type="checkbox"
-                        className="checkbox checkbox-sm checkbox-primary"
                         checked={rememberMe}
                         onChange={(e) => setRememberMe(e.target.checked)}
                       />
-                      <span className="label-text">記住我</span>
+                      <span className="text-sm">記住我</span>
                     </label>
                     <button
                       type="button"
-                      className="text-sm text-primary hover:underline"
+                      className="text-sm text-brand hover:underline"
                       onClick={() => navigator('/forgot')}
                     >
                       忘記密碼？
                     </button>
                   </div>
 
-                  <button
+                  <Button
                     type="submit"
-                    className="btn btn-primary w-full"
+                    variant="primary"
+                    block
                     disabled={isLoading || blockTimeLeft > 0}
                   >
                     {isLoading ? (
                       <>
-                        <span className="loading loading-spinner loading-sm" />
+                        <Spinner size="sm" />
                         登入中...
                       </>
                     ) : (
                       '登入'
                     )}
-                  </button>
+                  </Button>
                 </>
               )}
             </form>
 
-            <p className="mt-8 text-center text-xs text-base-content/40">
+            <p className="mt-8 text-center text-xs text-fg-subtle">
               © 2026 國立高雄科技大學 智慧商務系系友會
             </p>
           </div>

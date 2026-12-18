@@ -1,6 +1,6 @@
 import React from 'react';
 import useRWD from '../../hooks/useRWD';
-import './RWDTable.css';
+import { Table, TableWrap } from 'ui';
 
 /**
  * RWDTable Component
@@ -35,7 +35,7 @@ const RWDTable = ({ columns, data, renderActions }) => {
               </td>
             ))}
             {renderActions && (
-              <td className="actions-cell">{renderActions(row)}</td>
+              <td className="text-right">{renderActions(row)}</td>
             )}
           </tr>
         ))}
@@ -45,19 +45,19 @@ const RWDTable = ({ columns, data, renderActions }) => {
 
   const renderCardList = () => {
     return (
-      <ul className="rwd-card-list">
+      <ul className="m-0 list-none p-0">
         {data.map((row, rowIndex) => (
-          <li key={rowIndex} className="rwd-card">
+          <li key={rowIndex} className="border-b border-line p-[15px] last:border-b-0">
             {columns.map((col) => (
-              <div key={col.key} className="rwd-card-item">
-                <span className="rwd-card-item-label">{col.label}</span>
-                <span className="rwd-card-item-value">{row[col.key]}</span>
+              <div key={col.key} className="flex items-center py-2">
+                <span className="mr-[15px] w-[100px] shrink-0 font-semibold text-fg-muted">{col.label}</span>
+                <span className="grow break-words text-base text-fg">{row[col.key]}</span>
               </div>
             ))}
             {renderActions && (
-              <div className="rwd-card-item">
-                <span className="rwd-card-item-label">Actions</span>
-                <span className="rwd-card-item-value">{renderActions(row)}</span>
+              <div className="flex items-center py-2">
+                <span className="mr-[15px] w-[100px] shrink-0 font-semibold text-fg-muted">Actions</span>
+                <span className="grow break-words text-base text-fg">{renderActions(row)}</span>
               </div>
             )}
           </li>
@@ -67,16 +67,16 @@ const RWDTable = ({ columns, data, renderActions }) => {
   };
 
   return (
-    <div className="rwd-table-container">
+    <TableWrap className="my-5 w-full">
       {isMobile ? (
         renderCardList()
       ) : (
-        <table className="rwd-table">
+        <Table>
           {renderTableHeader()}
           {renderTableBody()}
-        </table>
+        </Table>
       )}
-    </div>
+    </TableWrap>
   );
 };
 

@@ -1,6 +1,5 @@
 import axios from "axios";
 import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import { getErrorMessage } from "../utils/errorMessage";
 
 import { getCsrf, updateCsrf, clearSession, isSafeMethod } from "./auth";

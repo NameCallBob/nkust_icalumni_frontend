@@ -85,7 +85,10 @@ async function run() {
       rootChildren = await page.evaluate(() => document.querySelector('#root')?.children.length || 0);
       // 預渲染用的暫時伺服器網址不可寫進正式 HTML（modulepreload / stylesheet 會被解析成 localhost:PORT），改成相對路徑。
       const html = ('<!DOCTYPE html>' + (await page.evaluate(() => document.documentElement.outerHTML)))
-        .replaceAll(`http://localhost:${PORT}`, '');
+        .replaceAll(`http://localhost:${PORT}`, '')
+        // 標記這份 HTML 屬於哪個路由，src/index.js 只在路由吻合時才 hydrate
+        .replace('<div id="root">', `<div id="root" data-prerender-route="${route}">`);
+      if (!html.includes('data-prerender-route=')) throw new Error(`找不到 #root，無法標記路由 ${route}`);
       const outDir = route === '/' ? BUILD : path.join(BUILD, route);
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.join(outDir, 'index.html'), html);

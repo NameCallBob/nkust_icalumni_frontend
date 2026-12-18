@@ -2,9 +2,8 @@ import React, { useState } from "react";
 import Axios from "common/Axios";
 import { toast } from "react-toastify";
 import { ImagePlus } from "lucide-react";
-import AppModal from "components/common/AppModal";
-import { Button, Field, Spinner, ModalSection } from "components/common/ui";
 import { getErrorMessage } from "../../../utils/errorMessage";
+import { Button, Field, Spinner, ModalSection, Modal } from 'ui';
 
 const UploadImageModal = ({ show, onClose, onUploadSuccess , page_type }) => {
   const [base64Image, setBase64Image] = useState("");
@@ -51,7 +50,7 @@ const UploadImageModal = ({ show, onClose, onUploadSuccess , page_type }) => {
   };
 
   return (
-    <AppModal
+    <Modal
       show={show}
       onHide={onClose}
       title="新增照片"
@@ -93,10 +92,10 @@ const UploadImageModal = ({ show, onClose, onUploadSuccess , page_type }) => {
           label="選擇圖片檔案"
           accept="image/*"
           onChange={handleFileChange}
-          className="file-input file-input-bordered"
+          className="h-auto py-2"
         />
       </ModalSection>
-    </AppModal>
+    </Modal>
   );
 };
 

@@ -2,8 +2,7 @@ import Axios from 'common/Axios';
 import React, { useState } from 'react';
 import { toast } from 'react-toastify';
 import { FileSpreadsheet } from 'lucide-react';
-import AppModal from 'components/common/AppModal';
-import { Button, ModalSection } from 'components/common/ui';
+import { Modal, Button, ModalSection, Input, Table, TableWrap, PageGroup, PageButton } from 'ui';
 import ExampleImage from 'assets/example/ExcelFileExample.png'
 import { getErrorMessage } from "../../../utils/errorMessage";
 
@@ -110,7 +109,7 @@ const UploadExcelModal = ({ show, handleClose }) => {
     const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
     return (
-      <AppModal
+      <Modal
         show={show}
         onHide={handleClose}
         size="lg"
@@ -142,19 +141,20 @@ const UploadExcelModal = ({ show, handleClose }) => {
       >
         {/* 選擇 Excel 檔案區塊 */}
         <ModalSection title="選擇 Excel 檔案" icon={<FileSpreadsheet size={16} />}>
-          <p className="text-sm font-medium text-base-content mb-2">
+          <p className="text-sm font-medium text-fg mb-2">
             選擇您的Excel（只接受 *.xlsx）
           </p>
-          <p className="text-sm text-base-content/60 mb-2">範例如下：</p>
+          <p className="text-sm text-fg-muted mb-2">範例如下：</p>
           <img
             src={ExampleImage}
-            className="h-[200px] w-auto max-w-full rounded-lg border border-base-300 mb-3"
+            className="h-[200px] w-auto max-w-full rounded-control border border-line mb-3"
             alt="Excel 範例"
           />
-          <input
+          <Input
             type="file"
             onChange={handleFileChange}
-            className="file-input file-input-bordered w-full"
+            size="lg"
+            className="w-full"
           />
           <div className="mt-4">
             <Button variant="primary" onClick={handleUpload} loading={loading}>
@@ -165,8 +165,8 @@ const UploadExcelModal = ({ show, handleClose }) => {
 
         {filteredData.failure.length > 0 && (
           <ModalSection title="無法新增的Email">
-            <div className="overflow-x-auto">
-              <table className="table table-zebra table-bordered w-full">
+            <TableWrap>
+              <Table zebra>
                 <thead>
                   <tr>
                     <th>Email</th>
@@ -175,21 +175,21 @@ const UploadExcelModal = ({ show, handleClose }) => {
                 </thead>
                 <tbody>
                   {filteredData.failure.map((item, index) => (
-                    <tr key={index} className="text-error">
+                    <tr key={index} className="text-danger">
                       <td>{item.email}</td>
                       <td>{item.status}</td>
                     </tr>
                   ))}
                 </tbody>
-              </table>
-            </div>
+              </Table>
+            </TableWrap>
           </ModalSection>
         )}
 
         {emailData.length > 0 && (
           <ModalSection title="可新增的Email">
-            <div className="overflow-x-auto">
-              <table className="table table-zebra table-bordered w-full">
+            <TableWrap>
+              <Table zebra>
                 <thead>
                   <tr>
                     <th>#</th>
@@ -202,9 +202,9 @@ const UploadExcelModal = ({ show, handleClose }) => {
                     <tr key={indexOfFirstItem + index}>
                       <td>{indexOfFirstItem + index + 1}</td>
                       <td>
-                        <input
+                        <Input
                           type="text"
-                          className="input input-bordered input-sm w-full"
+                          size="sm"
                           value={email}
                           onChange={(e) => handleEmailChange(indexOfFirstItem + index, e.target.value)}
                         />
@@ -221,23 +221,23 @@ const UploadExcelModal = ({ show, handleClose }) => {
                     </tr>
                   ))}
                 </tbody>
-              </table>
-            </div>
+              </Table>
+            </TableWrap>
 
-            <div className="join mt-3">
+            <PageGroup className="mt-3">
               {[...Array(totalPages)].map((_, index) => (
-                <button
+                <PageButton
                   key={index + 1}
-                  className={`join-item btn btn-sm ${index + 1 === currentPage ? 'btn-active btn-primary' : ''}`}
+                  active={index + 1 === currentPage}
                   onClick={() => paginate(index + 1)}
                 >
                   {index + 1}
-                </button>
+                </PageButton>
               ))}
-            </div>
+            </PageGroup>
           </ModalSection>
         )}
-      </AppModal>
+      </Modal>
     );
   };
 

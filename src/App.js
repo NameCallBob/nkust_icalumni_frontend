@@ -1,7 +1,7 @@
 // App.js - 優化版本，使用 React.lazy() 進行代碼分割
 import React, { Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { SkeletonPage } from 'components/common/skeleton';
+import { SkeletonPage } from 'ui';
 import ErrorBoundary from 'components/common/ErrorBoundary';
 import PageLoader from 'components/common/PageLoader';
 import Footer from 'components/User/UserFooter';
@@ -9,7 +9,6 @@ import GoogleAnalyticsWrapper from 'GA';
 import PosterModal from 'components/User/Home/PosterModal';
 import CookieNotice from 'components/common/CookieNotice';
 import ScrollManager from 'components/common/ScrollManager';
-import "./App.css"
 
 // 核心導航組件 - 立即載入
 import UserNav from 'components/User/UserNav';

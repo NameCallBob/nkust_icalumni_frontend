@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button } from 'components/common/ui';
+import { Button } from 'ui';
 import SEO from 'SEO';
 import Reveal from 'components/common/Reveal';
 
@@ -38,8 +38,8 @@ const NotFoundPage = () => {
   }, [seconds]);
 
   return (
-    <div className="hero-light relative overflow-hidden">
-    <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+    <div className="bg-hero relative overflow-hidden">
+    <div className="pointer-events-none absolute inset-0" aria-hidden="true" />
     <div className="relative container mx-auto px-4 text-center py-12" style={{ paddingTop: '50px', minHeight: '80vh' }}>
       <SEO
         main={false}
@@ -48,22 +48,22 @@ const NotFoundPage = () => {
         keywords={["404", "頁面未找到", "錯誤頁面"]}
       />
 
-      <Reveal className="card border border-base-300/70 bg-white shadow-lg p-4">
-        <div className="card-body">
+      <Reveal className="relative flex flex-col rounded-card border border-line bg-surface shadow-lift p-4">
+        <div className="flex flex-1 flex-col gap-2 p-8">
           <div className="mb-4">
             {/* 可以替換成實際的SVG或圖片 */}
-            <div style={{ fontSize: '120px', color: '#1d4ed8' }}>
+            <div className="text-[120px] text-brand">
               4😵4
             </div>
           </div>
 
-          <h1 className="text-4xl md:text-5xl font-bold mb-3 text-base-content">哎呀！頁面走失了</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-3 text-fg">哎呀！頁面走失了</h1>
 
           <p className="text-xl mb-4">{randomJoke}</p>
 
           <div className="mb-4">
             <p>您可能是通過過期的連結或輸入了錯誤的地址來到這裡的。</p>
-            <p className="text-base-content/60">別擔心，我們會在{seconds > 0 ? `${seconds}秒後` : '立刻'}帶您回家！</p>
+            <p className="text-fg-muted">別擔心，我們會在{seconds > 0 ? `${seconds}秒後` : '立刻'}帶您回家！</p>
           </div>
 
           <div className="flex justify-center">
@@ -71,8 +71,10 @@ const NotFoundPage = () => {
               <Button
                 variant="primary"
                 size="lg"
+                block
+                shine
                 onClick={goHome}
-                className="w-full mb-3 btn-shine"
+                className="mb-3"
               >
                 <i className="fas fa-home mr-2"></i> 讓我們回家吧！
               </Button>
@@ -80,9 +82,9 @@ const NotFoundPage = () => {
           </div>
 
           <div className="mt-4">
-            <p className="text-base-content/60 text-sm">
+            <p className="text-fg-muted text-sm">
               如果您認為這是一個錯誤，請
-              <a href="/contact" className="text-primary hover:underline"> 聯繫我們</a>
+              <a href="/contact" className="text-brand hover:underline"> 聯繫我們</a>
             </p>
           </div>
         </div>

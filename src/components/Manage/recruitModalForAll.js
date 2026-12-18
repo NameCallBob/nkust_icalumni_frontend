@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import { HelpCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.snow.css';
-import AppModal from 'components/common/AppModal';
-import { Button, Field, ModalSection, ModalGrid } from 'components/common/ui';
+import { Button, Field, ModalSection, ModalGrid, Modal, Alert, Input } from 'ui';
 
 const RecruitFormModal = ({
   show,
@@ -204,10 +202,9 @@ const RecruitFormModal = ({
       case 0: // 職缺基本資訊
         return (
           <ModalSection title={steps[0].title} icon={steps[0].icon}>
-            <div className="alert alert-info mb-3">
-              <HelpCircle size={20} />
+            <Alert variant="info" className="mb-3" icon={<HelpCircle size={20} />}>
               <span>{steps[0].description}</span>
-            </div>
+            </Alert>
 
             <Field
               label="職位名稱"
@@ -261,10 +258,9 @@ const RecruitFormModal = ({
       case 1: // 聯絡資訊
         return (
           <ModalSection title={steps[1].title} icon={steps[1].icon}>
-            <div className="alert alert-info mb-3">
-              <HelpCircle size={20} />
+            <Alert variant="info" className="mb-3" icon={<HelpCircle size={20} />}>
               <span>{steps[1].description}</span>
-            </div>
+            </Alert>
 
             <Field
               label="聯絡人姓名"
@@ -281,16 +277,17 @@ const RecruitFormModal = ({
             />
 
             {/* 聯絡人 Email：保留 @ 前綴（原 InputGroup） */}
-            <div className="form-control w-full mb-4">
-              <label className="label pb-1">
-                <span className="label-text font-medium text-base-content">
-                  聯絡人 Email <span className="text-error ml-0.5">*</span>
+            <div className="flex w-full flex-col mb-4">
+              <label className="flex items-center justify-between px-1 pb-1 pt-2">
+                <span className="text-sm font-medium text-fg">
+                  聯絡人 Email <span className="text-danger ml-0.5">*</span>
                 </span>
               </label>
-              <div className="join w-full">
-                <span className="join-item flex items-center px-3 bg-base-200 border border-base-300">@</span>
-                <input
-                  className={`join-item input input-bordered w-full ${validated && stepErrors.contactEmail ? 'border-error' : ''}`}
+              <div className="flex w-full">
+                <span className="flex shrink-0 items-center rounded-l-control border border-r-0 border-line bg-surface-muted px-3">@</span>
+                <Input
+                  invalid={Boolean(validated && stepErrors.contactEmail)}
+                  className="min-w-0 flex-1 rounded-l-none"
                   type="email"
                   name="contact.email"
                   value={(formData.contact?.email) || ''}
@@ -302,11 +299,11 @@ const RecruitFormModal = ({
                 />
               </div>
               {validated && stepErrors.contactEmail ? (
-                <span className="label-text-alt text-error mt-1">
+                <span className="text-xs text-danger mt-1">
                   {stepErrors.contactEmail || "請輸入有效的 Email 地址"}
                 </span>
               ) : (
-                <span className="label-text-alt text-base-content/60 mt-1">
+                <span className="text-xs text-fg-muted mt-1">
                   此 Email 將用於接收求職者的應徵訊息
                 </span>
               )}
@@ -331,10 +328,9 @@ const RecruitFormModal = ({
       case 2: // 職缺詳細說明
         return (
           <ModalSection title={steps[2].title} icon={steps[2].icon}>
-            <div className="alert alert-info mb-3">
-              <HelpCircle size={20} />
+            <Alert variant="info" className="mb-3" icon={<HelpCircle size={20} />}>
               <span>{steps[2].description}</span>
-            </div>
+            </Alert>
 
             <ModalSection title="填寫技巧">
               <p>優秀的職缺說明應包含以下部分：</p>
@@ -347,13 +343,13 @@ const RecruitFormModal = ({
             </ModalSection>
 
             {/* 詳細資料說明：保留 ReactQuill 編輯器 */}
-            <div className="form-control w-full mb-3">
-              <label className="label pb-1">
-                <span className="label-text font-medium text-base-content">
-                  詳細資料說明 <span className="text-error ml-0.5">*</span>
+            <div className="flex w-full flex-col mb-3">
+              <label className="flex items-center justify-between px-1 pb-1 pt-2">
+                <span className="text-sm font-medium text-fg">
+                  詳細資料說明 <span className="text-danger ml-0.5">*</span>
                 </span>
               </label>
-              <div className="border border-base-300 rounded-lg min-h-[300px]">
+              <div className="border border-line rounded-control min-h-[300px]">
                 <ReactQuill
                   value={formData.intro || ''}
                   onChange={handleQuillChange}
@@ -362,11 +358,11 @@ const RecruitFormModal = ({
                 />
               </div>
               {validated && stepErrors.intro && (
-                <div className="text-error mt-1 text-sm">
+                <div className="text-danger mt-1 text-sm">
                   {stepErrors.intro}
                 </div>
               )}
-              <span className="label-text-alt text-base-content/60 mt-1">
+              <span className="text-xs text-fg-muted mt-1">
                 使用上方的編輯工具可以格式化文字，添加列表、標題等
               </span>
             </div>
@@ -376,10 +372,9 @@ const RecruitFormModal = ({
       case 3: // 上傳圖片
         return (
           <ModalSection title={steps[3].title} icon={steps[3].icon}>
-            <div className="alert alert-info mb-3">
-              <HelpCircle size={20} />
+            <Alert variant="info" className="mb-3" icon={<HelpCircle size={20} />}>
               <span>{steps[3].description}</span>
-            </div>
+            </Alert>
 
             <ModalSection title="圖片上傳指南">
               <p>您可以上傳與職缺相關的圖片，例如：</p>
@@ -391,18 +386,18 @@ const RecruitFormModal = ({
               <p className="mb-0">建議上傳清晰、專業的圖片，尺寸不超過 2MB</p>
             </ModalSection>
 
-            <div className="form-control w-full mb-3">
-              <label className="label pb-1">
-                <span className="label-text font-medium text-base-content">上傳照片</span>
+            <div className="flex w-full flex-col mb-3">
+              <label className="flex items-center justify-between px-1 pb-1 pt-2">
+                <span className="text-sm font-medium text-fg">上傳照片</span>
               </label>
-              <input
-                className="file-input file-input-bordered w-full"
+              <Input
+                className="h-auto cursor-pointer py-2"
                 type="file"
                 multiple
                 accept="image/*"
                 onChange={handleImageChange}
               />
-              <span className="label-text-alt text-base-content/60 mt-1">
+              <span className="text-xs text-fg-muted mt-1">
                 可選擇多張圖片一起上傳
               </span>
             </div>
@@ -416,7 +411,7 @@ const RecruitFormModal = ({
                       <img
                         src={typeof src === 'string' ? src : (src.image ? process.env.REACT_APP_BASE_URL + src.image : src)}
                         alt="預覽照片"
-                        className="w-[120px] h-[120px] object-cover rounded-lg border border-base-300 bg-base-100 p-1"
+                        className="w-[120px] h-[120px] object-cover rounded-control border border-line bg-surface p-1"
                       />
                     </div>
                   ))}
@@ -471,7 +466,7 @@ const RecruitFormModal = ({
   );
 
   return (
-    <AppModal
+    <Modal
       show={show}
       onHide={onHide}
       size="lg"
@@ -485,7 +480,7 @@ const RecruitFormModal = ({
       <form id="recruit-form" noValidate onSubmit={handleFormSubmit}>
         {renderStepContent()}
       </form>
-    </AppModal>
+    </Modal>
   );
 };
 

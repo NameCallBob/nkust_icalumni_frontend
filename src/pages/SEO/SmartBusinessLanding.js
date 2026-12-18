@@ -1,4 +1,5 @@
 import React from 'react';
+import { FAQ_ITEM, FAQ_INPUT, FAQ_TITLE, FAQ_BODY } from './faqStyles';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import {
@@ -10,8 +11,7 @@ import {
   BsRocket,
   BsCheckCircleFill,
 } from 'react-icons/bs';
-import { Section, Card } from 'components/common/ui';
-import PageHero from 'components/common/PageHero';
+import { Section, Card, Button, GradientText, PageHero } from 'ui';
 import Reveal, { Stagger, StaggerItem } from 'components/common/Reveal';
 
 const SmartBusinessLanding = () => {
@@ -58,60 +58,58 @@ const SmartBusinessLanding = () => {
         <link rel="canonical" href="https://aaic.nkust.edu.tw/smart-business-department" />
       </Helmet>
 
-      <div className="w-full bg-white">
+      <div className="w-full bg-surface">
         {/* Hero Section */}
         <PageHero
           align="left"
           size="lg"
           eyebrow="NKUST · 智慧商務系系友會"
-          title={<>智慧商務系<span className="block mt-2 text-gradient-blue">培育未來數位商務領袖</span></>}
+          title={<>智慧商務系<GradientText className="block mt-2">培育未來數位商務領袖</GradientText></>}
           subtitle="國立高雄科技大學智慧商務系致力於培育具備電子商務、數位行銷、商業智慧分析能力的專業人才。透過產學合作與實務導向的課程設計，讓學生具備迎接數位經濟時代的核心競爭力。"
         >
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <Link
+            <Button as={Link}
               to="/IC/joinUs"
-              className="btn btn-lg btn-primary rounded-xl border-0 text-white shadow-lg shadow-primary/20"
-            >
+               variant="primary" size="lg">
               加入系友會
-            </Link>
-            <Link
+            </Button>
+            <Button as={Link}
               to="/IC/intro"
-              className="btn btn-lg btn-outline btn-primary rounded-xl"
-            >
+               variant="outline" size="lg">
               了解更多
-            </Link>
+            </Button>
           </div>
         </PageHero>
 
         {/* 系所特色 Section */}
-        <Section title="智慧商務系核心特色" eyebrow="Core Strengths" center width="wide" className="bg-base-100">
+        <Section title="智慧商務系核心特色" eyebrow="Core Strengths" center width="wide" className="bg-surface">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 icon: BsLaptop,
-                color: 'from-primary to-secondary',
+                color: 'bg-brand',
                 title: '電子商務專業',
                 desc: '深入學習電商平台經營、網路行銷策略、跨境電商等實務技能，培養智慧商務系學生具備完整的電商營運能力。',
               },
               {
                 icon: BsGraphUp,
-                color: 'from-emerald-600 to-emerald-800',
+                color: 'bg-ok',
                 title: '商業智慧分析',
                 desc: '運用大數據分析、機器學習等技術，培養智慧商務系學生具備數據驅動的商業決策能力，成為企業數位轉型的重要推手。',
               },
               {
                 icon: BsPeople,
-                color: 'from-sky-500 to-secondary',
+                color: 'bg-notice',
                 title: '產學合作實務',
                 desc: '與知名企業建立緊密的產學合作關係，提供智慧商務系學生實習機會與就業管道，確保理論與實務的完美結合。',
               },
             ].map(({ icon: Icon, color, title, desc }) => (
-              <Card key={title} hover padding="lg" className="card-lift text-center h-full">
-                <div className={`mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br ${color} text-white shadow-md`}>
+              <Card key={title} hover padding="lg" className="transition-all duration-calm hover:-translate-y-0.5 hover:shadow-lift text-center h-full">
+                <div className={`mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-card ${color} text-fg-on-brand shadow-soft`}>
                   <Icon className="text-2xl" />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-base-content mb-3">{title}</h3>
-                <p className="text-sm leading-relaxed text-base-content/60">{desc}</p>
+                <h3 className="font-serif text-xl font-bold text-fg mb-3">{title}</h3>
+                <p className="text-sm leading-relaxed text-fg-muted">{desc}</p>
               </Card>
             ))}
           </div>
@@ -143,17 +141,17 @@ const SmartBusinessLanding = () => {
               },
             ].map(({ heading, items }) => (
               <Card key={heading} padding="lg" className="h-full">
-                <h3 className="font-serif text-xl font-bold text-primary mb-5 flex items-center gap-3">
-                  <span className="h-6 w-1.5 rounded-full bg-gradient-to-b from-secondary to-primary" />
+                <h3 className="font-serif text-xl font-bold text-brand mb-5 flex items-center gap-3">
+                  <span className="h-6 w-1.5 rounded-chip bg-brand" />
                   {heading}
                 </h3>
-                <ul className="divide-y divide-base-300/70">
+                <ul className="divide-y divide-line">
                   {items.map(([name, info]) => (
                     <li key={name} className="flex gap-3 py-3.5">
-                      <BsCheckCircleFill className="mt-1 shrink-0 text-secondary" />
-                      <span className="text-sm leading-relaxed text-base-content/80">
-                        <strong className="text-base-content">{name}</strong>
-                        <span className="text-base-content/50"> － {info}</span>
+                      <BsCheckCircleFill className="mt-1 shrink-0 text-brand" />
+                      <span className="text-sm leading-relaxed text-fg-muted">
+                        <strong className="text-fg">{name}</strong>
+                        <span className="text-fg-subtle"> － {info}</span>
                       </span>
                     </li>
                   ))}
@@ -164,47 +162,47 @@ const SmartBusinessLanding = () => {
         </Section>
 
         {/* 就業前景 Section */}
-        <Section title="智慧商務系就業前景" eyebrow="Career Prospects" center width="wide" className="bg-base-100">
+        <Section title="智慧商務系就業前景" eyebrow="Career Prospects" center width="wide" className="bg-surface">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 icon: BsBriefcase,
-                color: 'from-primary to-secondary',
+                color: 'bg-brand',
                 title: '就業領域廣泛',
                 desc: '智慧商務系畢業生可投入電商平台、數位行銷公司、科技業、金融業、零售業等多元領域，職涯發展空間寬廣。',
               },
               {
                 icon: BsGraphUpArrow,
-                color: 'from-emerald-600 to-emerald-800',
+                color: 'bg-ok',
                 title: '薪資競爭力佳',
                 desc: '因應數位轉型趨勢，智慧商務系專業人才需求持續增長，起薪與發展前景均優於一般商管科系。',
               },
               {
                 icon: BsRocket,
-                color: 'from-sky-500 to-secondary',
+                color: 'bg-notice',
                 title: '創業機會豐富',
                 desc: '智慧商務系培養的創新思維與實務技能，為學生創業提供堅實基礎，許多系友已成功創立事業。',
               },
             ].map(({ icon: Icon, color, title, desc }) => (
-              <Card key={title} hover padding="lg" className="card-lift text-center h-full">
-                <div className={`mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br ${color} text-white shadow-lg`}>
+              <Card key={title} hover padding="lg" className="transition-all duration-calm hover:-translate-y-0.5 hover:shadow-lift text-center h-full">
+                <div className={`mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-chip ${color} text-fg-on-brand shadow-lift`}>
                   <Icon className="text-3xl" />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-base-content mb-3">{title}</h3>
-                <p className="text-sm leading-relaxed text-base-content/60">{desc}</p>
+                <h3 className="font-serif text-xl font-bold text-fg mb-3">{title}</h3>
+                <p className="text-sm leading-relaxed text-fg-muted">{desc}</p>
               </Card>
             ))}
           </div>
         </Section>
 
         {/* 系友會介紹 Section */}
-        <section className="bg-base-200">
+        <section className="bg-surface-muted">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 sm:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-center">
               <Reveal className="lg:col-span-2">
-                <p className="mb-3 text-sm font-medium text-primary">系友網絡</p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-5 text-base-content">加入智慧商務系系友會</h2>
-                <p className="text-base sm:text-lg leading-relaxed text-base-content/70 mb-8">
+                <p className="mb-3 text-sm font-medium text-brand">系友網絡</p>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-5 text-fg">加入智慧商務系系友會</h2>
+                <p className="text-base sm:text-lg leading-relaxed text-fg-muted mb-8">
                   國立高雄科技大學智慧商務系系友會匯聚了各行各業的優秀系友，
                   提供職涯諮詢、人脈拓展、創業資源等多元服務。
                   無論您是在學生、畢業系友或是對智慧商務系有興趣的朋友，
@@ -212,20 +210,19 @@ const SmartBusinessLanding = () => {
                 </p>
                 <Stagger className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {['職涯發展諮詢', '產業趨勢分享', '人脈網絡建立', '創業資源媒合'].map((item) => (
-                    <StaggerItem key={item} className="card-lift flex items-center gap-3 rounded-xl border border-base-300/70 bg-white px-4 py-3">
-                      <BsCheckCircleFill className="shrink-0 text-primary" />
-                      <span className="text-sm font-medium text-base-content">{item}</span>
+                    <StaggerItem key={item} className="transition-all duration-calm hover:-translate-y-0.5 hover:shadow-lift flex items-center gap-3 rounded-control border border-line bg-surface px-4 py-3">
+                      <BsCheckCircleFill className="shrink-0 text-brand" />
+                      <span className="text-sm font-medium text-fg">{item}</span>
                     </StaggerItem>
                   ))}
                 </Stagger>
               </Reveal>
               <div className="text-center lg:text-right">
-                <Link
+                <Button as={Link}
                   to="/IC/joinUs"
-                  className="btn btn-lg btn-primary rounded-xl border-0 px-8 text-white shadow-lg shadow-primary/20"
-                >
+                   variant="primary" size="lg">
                   立即加入
-                </Link>
+                </Button>
               </div>
             </div>
           </div>
@@ -233,40 +230,40 @@ const SmartBusinessLanding = () => {
 
         {/* FAQ Section */}
         <Section title="常見問題" eyebrow="FAQ" center width="default">
-          <div className="mx-auto max-w-3xl join join-vertical w-full">
-            <div className="collapse collapse-arrow join-item rounded-xl border border-base-300/70 bg-base-100 mb-3">
-              <input type="radio" name="faqAccordion" defaultChecked />
-              <h3 className="collapse-title text-base sm:text-lg font-semibold text-base-content m-0">
+          <div className="mx-auto max-w-3xl flex flex-col w-full">
+            <div className={`${FAQ_ITEM} rounded-control border border-line bg-surface mb-3`}>
+              <input className={FAQ_INPUT} type="radio" name="faqAccordion" defaultChecked />
+              <h3 className={`${FAQ_TITLE} text-base sm:text-lg font-semibold text-fg m-0`}>
                 智慧商務系與一般商管系的差異是什麼？
               </h3>
-              <div className="collapse-content">
-                <p className="text-sm leading-relaxed text-base-content/70">
+              <div className={FAQ_BODY}>
+                <p className="text-sm leading-relaxed text-fg-muted">
                   智慧商務系更注重數位科技與商業的結合，課程涵蓋電子商務、數位行銷、商業智慧分析等新興領域。
                   相較於傳統商管系，智慧商務系學生更具備數位時代所需的技術能力與創新思維。
                 </p>
               </div>
             </div>
 
-            <div className="collapse collapse-arrow join-item rounded-xl border border-base-300/70 bg-base-100 mb-3">
-              <input type="radio" name="faqAccordion" />
-              <h3 className="collapse-title text-base sm:text-lg font-semibold text-base-content m-0">
+            <div className={`${FAQ_ITEM} rounded-control border border-line bg-surface mb-3`}>
+              <input className={FAQ_INPUT} type="radio" name="faqAccordion" />
+              <h3 className={`${FAQ_TITLE} text-base sm:text-lg font-semibold text-fg m-0`}>
                 智慧商務系畢業生主要從事哪些工作？
               </h3>
-              <div className="collapse-content">
-                <p className="text-sm leading-relaxed text-base-content/70">
+              <div className={FAQ_BODY}>
+                <p className="text-sm leading-relaxed text-fg-muted">
                   智慧商務系畢業生可從事電商經理、數位行銷專員、商業分析師、產品經理、創業家等職務。
                   隨著企業數位轉型需求增加，智慧商務系專業人才在各行各業都有很好的發展機會。
                 </p>
               </div>
             </div>
 
-            <div className="collapse collapse-arrow join-item rounded-xl border border-base-300/70 bg-base-100">
-              <input type="radio" name="faqAccordion" />
-              <h3 className="collapse-title text-base sm:text-lg font-semibold text-base-content m-0">
+            <div className={`${FAQ_ITEM} rounded-control border border-line bg-surface`}>
+              <input className={FAQ_INPUT} type="radio" name="faqAccordion" />
+              <h3 className={`${FAQ_TITLE} text-base sm:text-lg font-semibold text-fg m-0`}>
                 如何加入國立高雄科技大學智慧商務系系友會？
               </h3>
-              <div className="collapse-content">
-                <p className="text-sm leading-relaxed text-base-content/70">
+              <div className={FAQ_BODY}>
+                <p className="text-sm leading-relaxed text-fg-muted">
                   歡迎智慧商務系在校生、畢業系友及相關產業人士加入我們的系友會。
                   您可以透過線上申請表單加入，或是聯繫系友會幹部了解更多詳情。
                 </p>
@@ -278,24 +275,24 @@ const SmartBusinessLanding = () => {
         {/* Call to Action Section */}
         <section className="px-4 sm:px-6 pb-16">
           <div className="mx-auto max-w-5xl">
-            <Reveal className="relative overflow-hidden rounded-3xl bg-primary px-6 sm:px-10 py-12 sm:py-16 text-center text-white shadow-xl">
-              <div className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full bg-white/10 blur-3xl" />
+            <Reveal className="relative overflow-hidden rounded-modal bg-brand px-6 sm:px-10 py-12 sm:py-16 text-center text-fg-on-brand shadow-pop">
+              <div className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-chip bg-fg-on-brand/10 blur-3xl" />
               <div className="relative">
                 <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-4">準備加入智慧商務系的未來嗎？</h2>
-                <p className="text-base sm:text-lg leading-relaxed text-white/90 mb-8 max-w-2xl mx-auto">
+                <p className="text-base sm:text-lg leading-relaxed text-fg-on-brand/90 mb-8 max-w-2xl mx-auto">
                   探索更多關於國立高雄科技大學智慧商務系的資訊，
                   或與我們的系友會聯繫，開啟您的數位商務職涯之路！
                 </p>
                 <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
-                  <Link to="/IC/contactUs" className="btn btn-lg rounded-xl border-0 bg-white text-primary hover:bg-base-200">
+                  <Button as={Link} to="/IC/contactUs"  variant="outline" size="lg">
                     聯繫我們
-                  </Link>
-                  <Link to="/alumnilist" className="btn btn-lg rounded-xl border-white/60 bg-transparent text-white hover:bg-white hover:text-primary">
+                  </Button>
+                  <Button as={Link} to="/alumnilist"  variant="outline" size="lg">
                     查看系友名單
-                  </Link>
-                  <Link to="/recruit" className="btn btn-lg rounded-xl border-white/60 bg-transparent text-white hover:bg-white hover:text-primary">
+                  </Button>
+                  <Button as={Link} to="/recruit"  variant="outline" size="lg">
                     職涯機會
-                  </Link>
+                  </Button>
                 </div>
               </div>
             </Reveal>

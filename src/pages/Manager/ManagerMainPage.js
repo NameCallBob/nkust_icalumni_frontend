@@ -1,15 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Button, PageHeader, Card, Badge } from 'components/common/ui';
+import { Button, PageHeader, Card, Badge, SkeletonText, Skeleton } from 'ui';
 import { useNavigate } from 'react-router-dom';
 import useRWD from 'hooks/useRWD';
 import MemberModal from 'components/Manage/Center/EditModal';
 import Axios from 'common/Axios';
 import { getErrorMessage } from 'utils/errorMessage';
 import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import PwdUpdateModal from 'components/Manage/Center/PwdUpdateModal';
 import ThankYouModal from 'components/Manage/Center/introModal';
-import { SkeletonText, Skeleton } from 'components/common/skeleton';
 import { BsPencilSquare, BsKey, BsMortarboardFill } from 'react-icons/bs';
 
 /**
@@ -89,9 +87,9 @@ function MemberCenter() {
 
     // 個人基本資訊列
     const InfoRow = ({ label, value }) => (
-        <div className="flex items-start gap-3 py-2.5 border-b border-base-200 last:border-0">
-            <span className="w-24 shrink-0 text-sm text-base-content/50">{label}</span>
-            <span className="text-sm font-medium text-base-content break-words">{value}</span>
+        <div className="flex items-start gap-3 py-2.5 border-b border-line last:border-0">
+            <span className="w-24 shrink-0 text-sm text-fg-subtle">{label}</span>
+            <span className="text-sm font-medium text-fg break-words">{value}</span>
         </div>
     );
 
@@ -101,13 +99,13 @@ function MemberCenter() {
             {/* 深藍封面 */}
             <div className="relative">
                 <div
-                    className="bg-gradient-to-br from-[#1d4ed8] to-[#0f172a] h-[120px]"
+                    className="bg-hero h-[120px]"
                 ></div>
                 <div className="absolute inset-x-0 -bottom-12 flex justify-center">
                     <img
                         src={loading || error ? 'https://placehold.co/400' : process.env.REACT_APP_BASE_URL + userData.photo}
                         alt={userData.name}
-                        className="rounded-full border-4 border-white shadow-md bg-white"
+                        className="rounded-chip border-4 border-surface shadow-lift bg-surface"
                         style={{ width: '120px', height: '120px', objectFit: 'cover' }}
                     />
                 </div>
@@ -118,14 +116,14 @@ function MemberCenter() {
                     <div className="flex flex-col items-center gap-3 py-2" role="status" aria-label="載入中" aria-busy="true">
                         <Skeleton className="h-6 w-40" />
                         <Skeleton className="h-4 w-56" />
-                        <Skeleton className="h-6 w-24" rounded="rounded-full" />
+                        <Skeleton className="h-6 w-24" rounded="rounded-chip" />
                         <SkeletonText lines={2} className="mt-4 w-full" />
                     </div>
                 ) : (
                     <>
                         <div className="text-center mb-5">
-                            <h2 className="text-xl font-bold text-base-content">{userData.name}</h2>
-                            <p className="text-sm text-base-content/60 mt-1 break-words">{userData.email}</p>
+                            <h2 className="text-xl font-bold text-fg">{userData.name}</h2>
+                            <p className="text-sm text-fg-muted mt-1 break-words">{userData.email}</p>
                             <div className="mt-3 flex justify-center">
                                 <Badge variant={isEditMode ? 'success' : 'warning'}>
                                     {isEditMode ? '資料已建立' : '尚未填寫資料'}
@@ -156,7 +154,7 @@ function MemberCenter() {
 
                         {/* 基本資訊列表 */}
                         <div>
-                            <h3 className="text-xs font-semibold uppercase tracking-wide text-base-content/40 mb-1">
+                            <h3 className="text-xs font-semibold uppercase tracking-wide text-fg-subtle mb-1">
                                 個人基本資訊
                             </h3>
                             <InfoRow label="性別" value={userData.gender === 'M' ? '男性' : userData.gender === 'F' ? '女性' : '其他'} />
@@ -180,17 +178,17 @@ function MemberCenter() {
     const renderWelcomeCard = () => (
         <Card padding="lg" className="overflow-hidden">
             <div className="flex items-center gap-4 mb-4">
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand">
                     <BsMortarboardFill className="text-2xl" />
                 </span>
                 <div className="min-w-0">
-                    <h2 className="text-lg font-bold text-base-content truncate">
+                    <h2 className="text-lg font-bold text-fg truncate">
                         歡迎回來，{userData.name || '系友'}！
                     </h2>
-                    <p className="text-sm text-base-content/60">高科大智慧商務系 系友專區</p>
+                    <p className="text-sm text-fg-muted">高科大智慧商務系 系友專區</p>
                 </div>
             </div>
-            <p className="text-sm leading-relaxed text-base-content/80">
+            <p className="text-sm leading-relaxed text-fg-muted">
                 感謝您回到系友專區！在這裡您可以隨時更新個人資料、查看系上最新動態，以及與其他系友保持聯繫。
                 若您有任何問題或建議，請隨時與系辦聯絡。
             </p>
@@ -199,7 +197,7 @@ function MemberCenter() {
 
 
     return (
-        <div className="min-h-screen bg-base-200/40">
+        <div className="min-h-screen bg-surface">
             <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
                 <PageHeader
                     title="會員中心"

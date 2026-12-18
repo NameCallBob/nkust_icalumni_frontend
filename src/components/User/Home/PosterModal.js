@@ -3,10 +3,8 @@ import React, { useState, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
 import { Megaphone } from 'lucide-react';
-import 'swiper/css';
-import 'swiper/css/pagination';
-import AppModal from 'components/common/AppModal';
-import { SkeletonImage } from 'components/common/skeleton';
+import { Modal as AppModal } from 'ui';
+import { SkeletonImage } from 'ui';
 
 const PosterModal = () => {
   const [show, setShow] = useState(false); // 控制 Modal 顯示
@@ -82,7 +80,7 @@ const PosterModal = () => {
               <img
                 src={process.env.REACT_APP_BASE_URL + image.image} // 假設 API 回傳的物件有 `image` 欄位
                 alt={`Poster ${index + 1}`}
-                className="block w-full max-h-[70vh] object-contain bg-base-200"
+                className="block w-full max-h-[70vh] object-contain bg-surface-muted"
                 onError={() => {
                   // 圖片載入失敗時，移除該圖片
                   const newImages = [...posterImages];

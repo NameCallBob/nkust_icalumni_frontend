@@ -1,17 +1,12 @@
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 import DOMPurify from 'dompurify';
 import Axios from 'common/Axios';
 import { getImageSrc } from 'utils/imageDefaults';
 import React, { useState, useEffect } from 'react';
-import { Section, Card } from 'components/common/ui';
-import { SkeletonImage, SkeletonText } from 'components/common/skeleton';
+import { Section, Card, Prose, PageHero, SkeletonImage, SkeletonText } from 'ui';
 import { AlertCircle } from 'lucide-react';
 import SEO from 'SEO';
-import PageHero from 'components/common/PageHero';
 import Reveal from 'components/common/Reveal';
 
 const StructurePage = () => {
@@ -65,19 +60,19 @@ const StructurePage = () => {
   if (error) {
     return (
       <div className="min-h-[60vh] flex items-center justify-center px-4">
-        <Card padding="lg" className="max-w-md w-full text-center border border-error/20">
-          <span className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-error/10 text-error">
+        <Card padding="lg" className="max-w-md w-full text-center border border-danger/20">
+          <span className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-card bg-danger-soft text-danger">
             <AlertCircle className="h-7 w-7" />
           </span>
-          <p className="font-serif text-lg font-bold text-base-content">載入失敗</p>
-          <p className="mt-2 text-sm text-base-content/60">{error}</p>
+          <p className="font-serif text-lg font-bold text-fg">載入失敗</p>
+          <p className="mt-2 text-sm text-fg-muted">{error}</p>
         </Card>
       </div>
     );
   }
 
   return (
-    <div className="bg-base-200/40 min-h-screen">
+    <div className="bg-surface min-h-screen">
       <SEO
         main={false}
         title="組織架構"
@@ -100,11 +95,11 @@ const StructurePage = () => {
               navigation={slides.largeImages.length > 1}
               pagination={slides.largeImages.length > 1 ? { clickable: true } : false}
               loop={slides.largeImages.length > 1}
-              className="rounded-2xl overflow-hidden"
+              className="rounded-card overflow-hidden"
             >
               {slides.largeImages.map((image, index) => (
                 <SwiperSlide key={`large-${index}`}>
-                  <div className="relative aspect-[16/7] w-full bg-primary/5">
+                  <div className="relative aspect-[16/7] w-full bg-brand-soft">
                     <img
                       className="absolute inset-0 h-full w-full object-cover"
                       src={getImageSrc(image.file)}
@@ -112,9 +107,9 @@ const StructurePage = () => {
                     />
                     {image.caption && (
                       <>
-                        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0f172a]/80 to-transparent" />
+                        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-fg/80 to-transparent" />
                         <div className="absolute bottom-6 left-0 right-0 px-6 text-center">
-                          <h3 className="font-serif text-lg sm:text-2xl font-semibold text-white drop-shadow break-words">
+                          <h3 className="font-serif text-lg sm:text-2xl font-semibold text-fg-on-brand drop-shadow break-words">
                             {image.caption}
                           </h3>
                         </div>
@@ -133,8 +128,8 @@ const StructurePage = () => {
         <Section width="default" className="!py-6">
           <Reveal>
           <Card padding="lg">
-            <div
-              className="prose prose-slate max-w-none prose-headings:font-serif prose-headings:text-primary prose-a:text-primary prose-img:rounded-xl break-words leading-[1.8]"
+            <Prose
+              className="max-w-none leading-[1.8]"
               dangerouslySetInnerHTML={{ __html: bodyContent }}
             />
           </Card>
@@ -148,9 +143,9 @@ const StructurePage = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {slides.smallImages.map((image, index) => (
               <Card key={`small-${index}`} hover padding="none" className="overflow-hidden">
-                <div className="bg-base-200 p-3">
+                <div className="bg-surface-muted p-3">
                   <img
-                    className="block w-full rounded-lg object-contain"
+                    className="block w-full rounded-control object-contain"
                     src={getImageSrc(image.file)}
                     alt={image.alt || `Small Image ${index + 1}`}
                   />

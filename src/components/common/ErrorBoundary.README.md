@@ -2,7 +2,7 @@
 
 ## 概述
 
-ErrorBoundary 採用「**先自動重整、仍失敗才顯示維護中**」的策略，並以本專案的**深藍 / 金色**品牌風格（對齊 `AppModal`、`PageLoader`）呈現，使用 CSS Modules 進行樣式隔離。
+ErrorBoundary 採用「**先自動重整、仍失敗才顯示維護中**」的策略，並以本專案的白底 / 藍色柔和圓潤風格（對齊 `Modal`、`PageLoader`）呈現，樣式一律使用 `src/ui` primitive 與語義 token utility（不再使用 CSS Modules）。
 
 ## 錯誤處理流程
 
@@ -62,7 +62,6 @@ function App() {
 ```
 src/components/common/
 ├── ErrorBoundary.js          # 主要元件邏輯（自動重整 / 維護中判定）
-├── ErrorBoundary.module.css  # 深藍 / 金色品牌樣式（CSS Modules）
 └── ErrorBoundary.README.md   # 說明文件
 ```
 

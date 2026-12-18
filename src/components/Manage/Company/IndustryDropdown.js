@@ -1,6 +1,6 @@
 import React from "react";
 import { Building2, Info, CheckCircle2 } from "lucide-react";
-import { Field, Card } from "components/common/ui";
+import { Field, Card } from 'ui';
 
 const IndustryDropdown = ({ industries, company, handleInputChange }) => {
   // 產業分類分組顯示
@@ -18,7 +18,7 @@ const IndustryDropdown = ({ industries, company, handleInputChange }) => {
         as="select"
         label={
           <span className="inline-flex items-center gap-2">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#1d4ed8]/10 text-[#1d4ed8]">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-control bg-brand-soft text-brand">
               <Building2 className="h-4 w-4" />
             </span>
             行業分類
@@ -30,7 +30,7 @@ const IndustryDropdown = ({ industries, company, handleInputChange }) => {
         onChange={handleInputChange}
         help={
           <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+            <CheckCircle2 className="h-3.5 w-3.5 text-ok" />
             提示：選擇最能代表您公司的產業類型，這將幫助潛在客戶更容易找到您。
           </span>
         }
@@ -51,23 +51,23 @@ const IndustryDropdown = ({ industries, company, handleInputChange }) => {
       </Field>
 
       {/* 說明卡片 */}
-      <Card padding="md" className="border border-slate-200 bg-slate-50">
-        <h2 className="flex items-center gap-2 text-base font-semibold text-[#0f172a]">
-          <Info className="h-4 w-4 text-[#2563eb]" />
+      <Card padding="md" className="border border-line bg-surface-muted">
+        <h2 className="flex items-center gap-2 text-base font-semibold text-fg">
+          <Info className="h-4 w-4 text-brand" />
           為什麼選擇產業分類很重要？
         </h2>
-        <p className="mt-2 text-sm text-slate-600">正確選擇產業分類有助於：</p>
-        <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-fg-muted">正確選擇產業分類有助於：</p>
+        <ul className="mt-2 space-y-1.5 text-sm text-fg-muted">
           <li className="flex items-start gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1d4ed8]" />
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-chip bg-brand" />
             提高在相關搜尋中的曝光率
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1d4ed8]" />
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-chip bg-brand" />
             讓有興趣的客戶更容易找到您
           </li>
           <li className="flex items-start gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1d4ed8]" />
+            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-chip bg-brand" />
             與同產業公司建立更多合作機會
           </li>
         </ul>

@@ -1,14 +1,20 @@
 import Axios from "common/Axios";
-import { SkeletonTable } from "components/common/skeleton";
 import React, { useState, useEffect } from "react";
-import AppModal from "components/common/AppModal";
 import {
   Button,
   Field,
   ModalSection,
   ModalGrid,
   InfoItem,
-} from "components/common/ui";
+  Input,
+  Switch,
+  Table,
+  TableWrap,
+  PageGroup,
+  PageButton,
+  Modal,
+  SkeletonTable,
+} from "ui";
 import {
   Award,
   X,
@@ -115,7 +121,7 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
   );
 
   return (
-    <AppModal
+    <Modal
       show={show}
       onHide={resetForm}
       title={step === 1 ? "選擇系友" : "填寫傑出系友資料"}
@@ -131,10 +137,10 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
           <div className="relative mb-3">
             <Search
               size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-base-content/50"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle"
             />
-            <input
-              className="input input-bordered w-full pl-9"
+            <Input
+              className="pl-9"
               placeholder="輸入名稱查詢..."
               value={searchQuery}
               onChange={(e) => {
@@ -148,8 +154,8 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
             <SkeletonTable rows={5} cols={3} />
           ) : (
             <>
-              <div className="overflow-x-auto">
-                <table className="table table-zebra w-full">
+              <TableWrap>
+                <Table zebra>
                   <thead>
                     <tr>
                       <th>名稱</th>
@@ -181,43 +187,39 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
                       ))
                     ) : (
                       <tr>
-                        <td colSpan="3" className="text-center text-base-content/60">
+                        <td colSpan="3" className="text-center text-fg-muted">
                           無符合條件的系友
                         </td>
                       </tr>
                     )}
                   </tbody>
-                </table>
-              </div>
+                </Table>
+              </TableWrap>
 
               {totalPages > 1 && (
-                <div className="join flex justify-center mt-3">
-                  <button
-                    className="join-item btn btn-sm"
+                <PageGroup className="mt-3 w-full">
+                  <PageButton
                     onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
                     disabled={page === 1}
                   >
                     «
-                  </button>
+                  </PageButton>
                   {[...Array(totalPages)].map((_, index) => (
-                    <button
+                    <PageButton
                       key={index + 1}
-                      className={`join-item btn btn-sm ${
-                        index + 1 === page ? "btn-primary" : ""
-                      }`}
+                      active={index + 1 === page}
                       onClick={() => setPage(index + 1)}
                     >
                       {index + 1}
-                    </button>
+                    </PageButton>
                   ))}
-                  <button
-                    className="join-item btn btn-sm"
+                  <PageButton
                     onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
                     disabled={page === totalPages}
                   >
                     »
-                  </button>
-                </div>
+                  </PageButton>
+                </PageGroup>
               )}
             </>
           )}
@@ -258,17 +260,18 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
                 }
                 help="順序數字越小，在列表中顯示越前面"
               />
-              <div className="form-control">
-                <label className="label cursor-pointer justify-start gap-3">
-                  <input
+              <div className="flex flex-col">
+                <label className="flex cursor-pointer items-center justify-start gap-3 px-1 py-2">
+                  <Switch
+                    
                     type="checkbox"
-                    className="toggle toggle-primary"
+                    
                     checked={alumniData.is_featured}
                     onChange={(e) =>
                       setAlumniData({ ...alumniData, is_featured: e.target.checked })
                     }
                   />
-                  <span className="label-text">展示於官網</span>
+                  <span className="text-sm text-fg">展示於官網</span>
                 </label>
               </div>
             </ModalGrid>
@@ -283,7 +286,7 @@ const AddOutstandingAlumniModal = ({ show, onClose, onSubmit }) => {
           )}
         </>
       )}
-    </AppModal>
+    </Modal>
   );
 };
 

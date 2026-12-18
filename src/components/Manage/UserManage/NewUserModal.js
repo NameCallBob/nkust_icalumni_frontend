@@ -1,12 +1,9 @@
 import React, { useState, useEffect } from "react";
 import Axios from "common/Axios";
 import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import { modes } from "react-transition-group/SwitchTransition";
 import { UserPlus } from "lucide-react";
-import AppModal from "components/common/AppModal";
-import { SkeletonForm } from "components/common/skeleton";
-import { Button, Field, Spinner, ModalSection, ModalGrid } from "components/common/ui";
+import { Modal, SkeletonForm, Button, Field, Spinner, ModalSection, ModalGrid, Checkbox, Alert } from 'ui';
 import { getErrorMessage } from "../../../utils/errorMessage";
 
 function NewUserModal({
@@ -262,7 +259,7 @@ function NewUserModal({
   );
 
   return (
-    <AppModal
+    <Modal
       show={showModal}
       onHide={handleClose}
       size="lg"
@@ -273,7 +270,7 @@ function NewUserModal({
     >
       {/* 輸入提示區域 */}
       {hint && (
-        <div className="p-2 mb-3 bg-base-200 text-base-content/70 border border-base-300 rounded">
+        <div className="p-2 mb-3 bg-surface-muted text-fg-muted border border-line rounded-control">
           {hint}
         </div>
       )}
@@ -435,11 +432,10 @@ function NewUserModal({
                 />
               )}
             </ModalGrid>
-            <div className="form-control mb-3">
-              <label className="label cursor-pointer justify-start gap-3">
-                <input
+            <div className="mb-3 flex flex-col">
+              <label className="flex cursor-pointer items-center justify-start gap-3 px-1 py-2">
+                <Checkbox
                   type="checkbox"
-                  className="checkbox checkbox-primary"
                   name="is_paid"
                   checked={formData.is_paid}
                   onChange={(e) =>
@@ -449,14 +445,13 @@ function NewUserModal({
                     }))
                   }
                 />
-                <span className="label-text">是否繳費</span>
+                <span className="text-sm text-fg">是否繳費</span>
               </label>
             </div>
-            <div className="form-control mb-3">
-              <label className="label cursor-pointer justify-start gap-3">
-                <input
+            <div className="mb-3 flex flex-col">
+              <label className="flex cursor-pointer items-center justify-start gap-3 px-1 py-2">
+                <Checkbox
                   type="checkbox"
-                  className="checkbox checkbox-primary"
                   name="is_show"
                   checked={formData.is_show}
                   onChange={(e) =>
@@ -466,7 +461,7 @@ function NewUserModal({
                     }))
                   }
                 />
-                <span className="label-text">是否展現於官網</span>
+                <span className="text-sm text-fg">是否展現於官網</span>
               </label>
             </div>
           </ModalSection>
@@ -494,13 +489,13 @@ function NewUserModal({
               <option value="N">否</option>
               <option value="Y">是</option>
             </Field>
-            <div className="alert alert-info py-2 my-2 text-sm">
+            <Alert variant="info" className="!py-2 my-2">
               ℹ️ 基於安全考量，系統不會以郵件寄送密碼。帳號建立後，請通知使用者至登入頁點選「忘記密碼」，輸入此 Email 取得驗證碼並設定自己的密碼。
-            </div>
+            </Alert>
           </ModalSection>
         </form>
       )}
-    </AppModal>
+    </Modal>
   );
 }
 

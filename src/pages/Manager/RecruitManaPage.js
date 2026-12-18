@@ -4,14 +4,10 @@ import {
   AlertTriangle, Edit, Trash2, Briefcase
 } from 'lucide-react';
 import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import Axios from 'common/Axios';
 import { getErrorMessage } from 'utils/errorMessage';
 import RecruitFormModal from 'components/Manage/recruitModal'; // 引入剛才優化的表單元件
-import AppModal from 'components/common/AppModal';
-import {
-  Button, Card, PageHeader, Toolbar, DataTable, Badge, EmptyState, Field,
-} from 'components/common/ui';
+import { Modal, PageGroup, PageButton, Spinner, Alert, Card, Button, PageHeader, Toolbar, DataTable, Badge, EmptyState, Field } from 'ui';
 
 function RecruitManaPage() {
   const [jobs, setJobs] = useState([]);
@@ -414,38 +410,35 @@ function RecruitManaPage() {
 
     for (let i = 1; i <= totalPages; i++) {
       pages.push(
-        <button
+        <PageButton
           key={i}
           type="button"
-          className={`join-item btn btn-sm ${i === currentPage ? 'btn-primary' : ''}`}
           onClick={() => setCurrentPage(i)}
-        >
+          active={i === currentPage}>
           {i}
-        </button>
+        </PageButton>
       );
     }
 
     return (
       <div className="flex justify-center mt-4">
-        <div className="join">
-          <button
+        <PageGroup>
+          <PageButton
             type="button"
-            className="join-item btn btn-sm"
             onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
             disabled={currentPage === 1}
           >
             «
-          </button>
+          </PageButton>
           {pages}
-          <button
+          <PageButton
             type="button"
-            className="join-item btn btn-sm"
             onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
             disabled={currentPage === totalPages}
           >
             »
-          </button>
-        </div>
+          </PageButton>
+        </PageGroup>
       </div>
     );
   };
@@ -462,14 +455,14 @@ function RecruitManaPage() {
       key: 'id',
       header: 'ID',
       hideOnMobile: true,
-      className: 'w-16 text-base-content/50',
+      className: 'w-16 text-fg-subtle',
       render: (job) => `#${job.id}`,
     },
     {
       key: 'title',
       header: '職位名稱',
       render: (job) => (
-        <span className="font-semibold text-base-content">{job.title}</span>
+        <span className="font-semibold text-fg">{job.title}</span>
       ),
     },
     {
@@ -481,8 +474,8 @@ function RecruitManaPage() {
       key: 'release_date',
       header: '發布日期',
       render: (job) => (
-        <span className="inline-flex items-center gap-1.5 text-base-content/80">
-          <Calendar size={14} className="text-base-content/40" />
+        <span className="inline-flex items-center gap-1.5 text-fg-muted">
+          <Calendar size={14} className="text-fg-subtle" />
           {formatDate(job.release_date)}
         </span>
       ),
@@ -491,8 +484,8 @@ function RecruitManaPage() {
       key: 'deadline',
       header: '截止日期',
       render: (job) => (
-        <span className="inline-flex items-center gap-1.5 text-base-content/80">
-          <Calendar size={14} className="text-base-content/40" />
+        <span className="inline-flex items-center gap-1.5 text-fg-muted">
+          <Calendar size={14} className="text-fg-subtle" />
           {formatDate(job.deadline)}
         </span>
       ),
@@ -564,7 +557,7 @@ function RecruitManaPage() {
             <div className="relative w-full sm:w-72">
               <Search
                 size={16}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-base-content/40"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle"
               />
               <Field
                 className="pl-9 mb-0"
@@ -587,8 +580,8 @@ function RecruitManaPage() {
           </>
         }
         right={
-          <span className="text-sm text-base-content/60">
-            共 <span className="font-semibold text-base-content">{filteredJobs.length}</span> 個職缺
+          <span className="text-sm text-fg-muted">
+            共 <span className="font-semibold text-fg">{filteredJobs.length}</span> 個職缺
           </span>
         }
       />
@@ -623,7 +616,7 @@ function RecruitManaPage() {
 
         {/* 分頁 */}
         {filteredJobs.length > 0 && totalPages > 1 && (
-          <div className="border-t border-base-300/70 px-4 py-3">
+          <div className="border-t border-line px-4 py-3">
             {renderPagination()}
           </div>
         )}
@@ -664,7 +657,7 @@ function RecruitManaPage() {
       />
 
       {/* 刪除確認模態框 */}
-      <AppModal
+      <Modal
         show={showDeleteModal}
         onHide={() => setShowDeleteModal(false)}
         title="確認刪除"
@@ -685,7 +678,7 @@ function RecruitManaPage() {
             >
               {loading ? (
                 <>
-                  <span className="loading loading-spinner loading-sm mr-1" />
+                  <Spinner size="sm" className="mr-1" />
                   處理中...
                 </>
               ) : (
@@ -695,15 +688,15 @@ function RecruitManaPage() {
           </>
         }
       >
-        <div className="alert alert-warning">
+        <Alert variant="warning">
           <AlertTriangle className="mr-2" size={20} />
           您確定要刪除此職缺嗎？此操作無法復原。
-        </div>
+        </Alert>
         <p className="mt-3">刪除後，此職缺將不再顯示於網站上，且相關資料將被永久移除。</p>
-      </AppModal>
+      </Modal>
 
       {/* 使用指南模態框 */}
-      <AppModal
+      <Modal
         show={showHelpModal}
         onHide={handleCloseHelpModal}
         title="徵才管理使用指南"
@@ -721,22 +714,22 @@ function RecruitManaPage() {
         <h5 className="font-semibold text-lg">歡迎使用徵才管理！</h5>
         <p>本系統協助您輕鬆管理所有招聘職缺。以下是使用本系統的基本步驟：</p>
 
-        <div className="alert alert-info mb-4 flex-col items-start">
-          <h6 className="alert-heading flex items-center font-semibold">
+        <Alert variant="info" className="mb-4 flex-col items-start">
+          <h6 className="flex items-center font-semibold">
             <Info size={18} className="mr-2" />
             新手小提示
           </h6>
           <p className="mb-0">
             您可以隨時點擊頁面頂部的「使用幫助」來查看此指南。
           </p>
-        </div>
+        </Alert>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
           <div>
-            <div className="card card-bordered bg-base-100">
-              <div className="card-body">
+            <Card padding="none">
+              <div className="flex flex-col gap-2 p-6">
                 <h6 className="flex items-center font-semibold">
-                  <PlusCircle size={18} className="mr-2 text-success" />
+                  <PlusCircle size={18} className="mr-2 text-ok" />
                   新增職缺
                 </h6>
                 <ol className="list-decimal list-inside">
@@ -745,14 +738,14 @@ function RecruitManaPage() {
                   <li>完成所有欄位後發布職缺</li>
                 </ol>
               </div>
-            </div>
+            </Card>
           </div>
 
           <div>
-            <div className="card card-bordered bg-base-100">
-              <div className="card-body">
+            <Card padding="none">
+              <div className="flex flex-col gap-2 p-6">
                 <h6 className="flex items-center font-semibold">
-                  <Edit size={18} className="mr-2 text-primary" />
+                  <Edit size={18} className="mr-2 text-brand" />
                   管理職缺
                 </h6>
                 <ol className="list-decimal list-inside">
@@ -761,14 +754,14 @@ function RecruitManaPage() {
                   <li>點擊「刪除」可移除職缺</li>
                 </ol>
               </div>
-            </div>
+            </Card>
           </div>
         </div>
 
-        <div className="card card-bordered bg-base-100 mb-3">
-          <div className="card-body">
+        <Card padding="none" className="mb-3">
+          <div className="flex flex-col gap-2 p-6">
             <h6 className="flex items-center font-semibold">
-              <CheckCircle size={18} className="mr-2 text-success" />
+              <CheckCircle size={18} className="mr-2 text-ok" />
               填寫技巧
             </h6>
             <ul className="list-disc list-inside">
@@ -778,8 +771,8 @@ function RecruitManaPage() {
               <li><strong>圖片</strong>：上傳公司環境、團隊活動等相關照片，增加吸引力</li>
             </ul>
           </div>
-        </div>
-      </AppModal>
+        </Card>
+      </Modal>
     </div>
   );
 }

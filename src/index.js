@@ -1,26 +1,33 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { hydrate } from 'react-dom';
-import './index.css';
 import App from './App';
 import reportWebVitals, { reportAdvancedWebVitals } from './reportWebVitals';
 import { fontOptimization } from './utils/FontOptimization';
-import { criticalCSSManager } from './utils/CriticalCSS';
 import './styles/tailwind.css';
+import './styles/vendor';
 
 // 初始化效能優化
-criticalCSSManager.init();
 fontOptimization.init();
 
 const rootElement = document.getElementById('root');
 const app = <App />;
 
-// 支援 react-snap 預渲染
-if (rootElement.hasChildNodes()) {
-  // 如果已經有內容（預渲染的），使用 hydrate
+// 支援預渲染（scripts/prerender.mjs 會在 #root 標記 data-prerender-route）。
+// 只有「預渲染的路由 == 目前網址」才 hydrate；
+// 其餘情況（例如 nginx 對未預渲染路由 fallback 回首頁 HTML）一律清空後重新 render，
+// 否則 React 不會修正內容不符的節點，首頁內容會卡在畫面上且無法操作。
+const normalizePath = (p) => (p.length > 1 ? p.replace(/\/+$/, '') : p);
+const prerenderedRoute = rootElement.getAttribute('data-prerender-route');
+const canHydrate =
+  rootElement.hasChildNodes() &&
+  prerenderedRoute !== null &&
+  normalizePath(prerenderedRoute) === normalizePath(window.location.pathname);
+
+if (canHydrate) {
   hydrate(app, rootElement);
 } else {
-  // 否則使用正常的 render
+  rootElement.innerHTML = '';
   const root = ReactDOM.createRoot(rootElement);
   root.render(app);
 }

@@ -2,8 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { UserCog, UserPlus } from 'lucide-react';
 import { BsArrowLeftCircleFill, BsInfoCircle, BsExclamationTriangle } from 'react-icons/bs';
 import { debounce } from 'lodash';
-import AppModal from 'components/common/AppModal';
-import { Button, Field, Spinner, ModalSection, ModalGrid } from 'components/common/ui';
+import { Button, Field, Spinner, ModalSection, ModalGrid, Modal, Alert, Progress, Input, Checkbox } from 'ui';
 
 const MemberModal = ({ show, handleClose, isEditMode, handleSave, parentData, loading, setLoading }) => {
   const [activeStep, setActiveStep] = useState(1); // 分段表單步驟
@@ -580,7 +579,7 @@ const MemberModal = ({ show, handleClose, isEditMode, handleSave, parentData, lo
     if (shouldShowArrow()) {
       return (
         <div className="absolute -right-7 top-1/2 -translate-y-1/2 z-[1000]">
-          <div className="text-error">
+          <div className="text-danger">
             <BsArrowLeftCircleFill className="text-2xl" />
           </div>
         </div>
@@ -592,8 +591,8 @@ const MemberModal = ({ show, handleClose, isEditMode, handleSave, parentData, lo
   // 修改步驟導航渲染
   const renderStepNavigation = () => (
     <div className="step-indicator mb-4 relative">
-      <progress className="progress progress-primary w-full" value={formSteps[activeStep - 1].percent} max="100" />
-      <div className="text-xs text-right text-base-content/60">{`${formSteps[activeStep - 1].percent}%`}</div>
+      <Progress className="w-full" value={formSteps[activeStep - 1].percent} max="100" />
+      <div className="text-xs text-right text-fg-muted">{`${formSteps[activeStep - 1].percent}%`}</div>
       <div className="flex justify-between mt-2">
         {formSteps.map((step, index) => (
           <div key={index} className="relative">
@@ -634,23 +633,21 @@ const MemberModal = ({ show, handleClose, isEditMode, handleSave, parentData, lo
 
         {/* 欄位提示區 */}
         {focusedField && fieldHints[focusedField] && (
-          <div className="alert alert-info mb-3">
-            <BsInfoCircle />
+          <Alert variant="info" className="mb-3" icon={<BsInfoCircle />}>
             <span>{fieldHints[focusedField]}</span>
-          </div>
+          </Alert>
         )}
 
         {/* 未完成提示 */}
         {!stepCompletionStatus[activeStep] && (
-          <div className="alert alert-warning mb-3">
-            <BsExclamationTriangle />
+          <Alert variant="warning" className="mb-3" icon={<BsExclamationTriangle />}>
             <span>請完成所有必填欄位後再繼續</span>
-          </div>
+          </Alert>
         )}
 
         {/* API錯誤提示 */}
         {Object.keys(apiErrors).length > 0 && (
-          <div className="alert alert-error mb-3 flex-col items-start">
+          <Alert variant="error" className="mb-3">
             <div>
               <BsExclamationTriangle className="mr-2 inline" />
               表單驗證失敗，請檢查以下欄位:
@@ -664,7 +661,7 @@ const MemberModal = ({ show, handleClose, isEditMode, handleSave, parentData, lo
                 </li>
               ))}
             </ul>
-          </div>
+          </Alert>
         )}
 
         {/* 表單欄位 */}
@@ -848,10 +845,10 @@ const MemberModal = ({ show, handleClose, isEditMode, handleSave, parentData, lo
           {currentStep.title === '個人介紹與設定' && (
             <>
               {/* 照片 */}
-              <div className="form-control w-full mb-4 relative">
-                <label className="label pb-1">
-                  <span className="label-text font-medium text-base-content">
-                    照片 <span className="text-error">*</span>
+              <div className="relative mb-4 flex w-full flex-col">
+                <label className="flex items-center justify-between px-1 pb-1 pt-2">
+                  <span className="text-sm font-medium text-fg">
+                    照片 <span className="text-danger">*</span>
                   </span>
                 </label>
                 <div className="flex items-center">
@@ -860,31 +857,32 @@ const MemberModal = ({ show, handleClose, isEditMode, handleSave, parentData, lo
                       <img
                         src={formData.photo.startsWith('data:') ? formData.photo : process.env.REACT_APP_BASE_URL+formData.photo}
                         alt="預覽"
-                        className="rounded-lg border border-base-300 p-1 w-[100px] h-[100px] object-cover"
+                        className="rounded-control border border-line p-1 w-[100px] h-[100px] object-cover"
                       />
                     ) : (
-                      <div className="bg-base-200 flex items-center justify-center w-[100px] h-[100px] border border-dashed border-base-300 rounded-lg">
-                        <span className="text-base-content/50">無照片</span>
+                      <div className="bg-surface-muted flex items-center justify-center w-[100px] h-[100px] border border-dashed border-line rounded-control">
+                        <span className="text-fg-subtle">無照片</span>
                       </div>
                     )}
                   </div>
                   <div className="flex-grow">
-                    <input
+                    <Input
                       type="file"
                       name="photo"
                       onChange={handleChange}
                       onFocus={() => handleFocus("photo")}
                       onBlur={handleBlur}
                       accept="image/*"
-                      className={`file-input file-input-bordered w-full ${((submitAttempted && errors.photo) || apiErrors.photo) ? 'file-input-error' : ''}`}
+                      invalid={Boolean((submitAttempted && errors.photo) || apiErrors.photo)}
+                      className="h-auto cursor-pointer py-2"
                     />
                     <RequiredFieldArrow fieldName="photo" />
                     {((submitAttempted && errors.photo) || apiErrors.photo) && (
-                      <span className="label-text-alt text-error mt-1 block">
+                      <span className="text-xs text-danger mt-1 block">
                         {errors.photo || apiErrors.photo}
                       </span>
                     )}
-                    <span className="label-text-alt text-base-content/60 mt-1 block">
+                    <span className="text-xs text-fg-muted mt-1 block">
                       請上傳不超過2MB的照片
                     </span>
                   </div>
@@ -907,27 +905,26 @@ const MemberModal = ({ show, handleClose, isEditMode, handleSave, parentData, lo
                   maxLength={200}
                 />
                 <RequiredFieldArrow fieldName="intro" />
-                <span className="label-text-alt text-base-content/60 block text-right -mt-2 mb-2">
+                <span className="text-xs text-fg-muted block text-right -mt-2 mb-2">
                   {formData.intro ? formData.intro.length : 0}/200
                 </span>
               </div>
 
               {/* 是否展現於官網 */}
-              <div className="form-control w-full mb-4 relative">
-                <label className="label cursor-pointer justify-start gap-2">
-                  <input
+              <div className="relative mb-4 flex w-full flex-col">
+                <label className="flex cursor-pointer items-center justify-start gap-2 px-1 py-2">
+                  <Checkbox
                     type="checkbox"
                     name="is_show"
-                    className="checkbox checkbox-primary"
                     checked={formData.is_show}
                     onChange={handleChange}
                     onFocus={() => handleFocus("is_show")}
                     onBlur={handleBlur}
                   />
-                  <span className="label-text">是否展現於官網</span>
+                  <span className="text-sm text-fg">是否展現於官網</span>
                 </label>
                 <RequiredFieldArrow fieldName="is_show" />
-                <span className="label-text-alt text-base-content/60 block">
+                <span className="text-xs text-fg-muted block">
                   勾選此項後，您的資料將會顯示在官網上
                 </span>
               </div>
@@ -979,7 +976,7 @@ const MemberModal = ({ show, handleClose, isEditMode, handleSave, parentData, lo
   );
 
   return (
-    <AppModal
+    <Modal
       show={show}
       onHide={handleClose}
       size="lg"
@@ -992,14 +989,13 @@ const MemberModal = ({ show, handleClose, isEditMode, handleSave, parentData, lo
       footer={footer}
     >
       {/* 必填欄位說明 */}
-      <div className="alert alert-info mb-3">
-        <BsInfoCircle />
-        <span>標記 <span className="text-error">*</span> 的欄位為必填項目</span>
-      </div>
+      <Alert variant="info" className="mb-3" icon={<BsInfoCircle />}>
+        <span>標記 <span className="text-danger">*</span> 的欄位為必填項目</span>
+      </Alert>
 
       {/* 表單欄位 */}
       {renderFormFields()}
-    </AppModal>
+    </Modal>
   );
 };
 

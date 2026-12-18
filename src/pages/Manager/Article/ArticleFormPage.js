@@ -1,15 +1,11 @@
 import React, { useState, useEffect } from "react";
-import AppModal from "components/common/AppModal";
-import { Button, Field, Spinner, PageHeader, Card, Badge } from "components/common/ui";
 import Axios from "common/Axios";
 import ReactQuill from "react-quill";
 import { useParams, useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import useRWD from 'hooks/useRWD';
-import "react-quill/dist/quill.snow.css";
-import "react-toastify/dist/ReactToastify.css";
 import { FileText, ArrowLeft, Save, Upload, Trash2, Image as ImageIcon } from "lucide-react";
-import { SkeletonForm, SkeletonText } from "components/common/skeleton";
+import { Button, Field, FormField, Input, Switch, Spinner, PageHeader, Card, Badge, SkeletonForm, SkeletonText, Modal } from 'ui';
 
 const ArticleForm = () => {
   const { id } = useParams();
@@ -161,7 +157,7 @@ const ArticleForm = () => {
   const totalImages = imageFiles.length + newImages.length;
 
   return (
-    <div className="min-h-screen bg-base-200/40">
+    <div className="min-h-screen bg-surface-muted/40">
       <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <PageHeader
           title={id ? "編輯文章" : "新增文章"}
@@ -204,7 +200,7 @@ const ArticleForm = () => {
           <form className="space-y-6">
             {/* 基本資訊 */}
             <Card padding="lg">
-              <h3 className="mb-5 font-serif text-base font-bold text-base-content">
+              <h3 className="mb-5 font-serif text-base font-bold text-fg">
                 基本資訊
               </h3>
 
@@ -219,20 +215,15 @@ const ArticleForm = () => {
 
               <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
                 {/* 是否公開 切換開關 */}
-                <div className="form-control w-full">
-                  <label className="label pb-1">
-                    <span className="label-text font-medium text-base-content">是否公開</span>
-                  </label>
-                  <label className="flex h-12 items-center gap-3 rounded-xl border border-base-300/70 bg-base-100 px-4 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      className="toggle toggle-primary"
+                <FormField label="是否公開" className="mb-0">
+                  <label className="flex h-12 items-center gap-3 rounded-control border border-line bg-surface px-4 cursor-pointer">
+                    <Switch
                       checked={active}
                       onChange={(e) => setActive(e.target.checked)}
                     />
-                    <span className="label-text">{active ? "公開" : "不公開"}</span>
+                    <span className="text-sm text-fg">{active ? "公開" : "不公開"}</span>
                   </label>
-                </div>
+                </FormField>
                 <Field
                   label="發布時間"
                   type="datetime-local"
@@ -260,18 +251,13 @@ const ArticleForm = () => {
 
             {/* 內容 */}
             <Card padding="lg">
-              <div className="form-control w-full">
-                <label className="label pb-1">
-                  <span className="label-text font-medium text-base-content">
-                    內容 <span className="text-error">*</span>
-                  </span>
-                </label>
+              <FormField label={<>內容 <span className="text-danger">*</span></>} className="mb-0">
                 <ReactQuill
                   value={content}
                   onChange={setContent}
                   theme="snow"
                   placeholder="輸入文章內容..."
-                  className="rounded-xl bg-base-100"
+                  className="rounded-control bg-surface"
                   style={{
                     height: rwd.isMobile ? '200px' : '300px',
                     marginBottom: rwd.isMobile ? '50px' : '30px'
@@ -292,15 +278,15 @@ const ArticleForm = () => {
                     ],
                   }}
                 />
-              </div>
+              </FormField>
             </Card>
 
             {/* 圖片管理 */}
             <Card padding="lg">
               <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <h3 className="font-serif text-base font-bold text-base-content">圖片管理</h3>
-                  <p className="mt-1 text-sm text-base-content/60">
+                  <h3 className="font-serif text-base font-bold text-fg">圖片管理</h3>
+                  <p className="mt-1 text-sm text-fg-muted">
                     已加入 {totalImages} 張圖片
                   </p>
                 </div>
@@ -314,7 +300,7 @@ const ArticleForm = () => {
               </div>
 
               {totalImages === 0 ? (
-                <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-base-300 bg-base-200/40 py-10 text-base-content/50">
+                <div className="flex flex-col items-center justify-center rounded-control border border-dashed border-line bg-surface-muted/40 py-10 text-fg-muted">
                   <ImageIcon size={32} className="mb-2" />
                   <span className="text-sm">尚未加入任何圖片</span>
                 </div>
@@ -323,7 +309,7 @@ const ArticleForm = () => {
                   {imageFiles.map((image, index) => (
                     <div
                       key={index}
-                      className="group relative overflow-hidden rounded-xl border border-base-300/70 bg-base-100"
+                      className="group relative overflow-hidden rounded-control border border-line bg-surface"
                     >
                       <img
                         src={image.url}
@@ -348,7 +334,7 @@ const ArticleForm = () => {
                   {newImages.map((image, index) => (
                     <div
                       key={index}
-                      className="group relative overflow-hidden rounded-xl border border-primary/40 bg-base-100"
+                      className="group relative overflow-hidden rounded-control border border-brand/40 bg-surface"
                     >
                       <img
                         src={image.url}
@@ -379,7 +365,7 @@ const ArticleForm = () => {
 
         <ToastContainer position="top-right" autoClose={3000} hideProgressBar />
 
-        <AppModal
+        <Modal
           show={showImageModal}
           onHide={() => setShowImageModal(false)}
           title="上傳圖片"
@@ -402,19 +388,16 @@ const ArticleForm = () => {
             <option value="small">小圖</option>
             <option value="large">大圖</option>
           </Field>
-          <div className="form-control w-full mb-4">
-            <label className="label pb-1">
-              <span className="label-text font-medium text-base-content">選擇圖片</span>
-            </label>
-            <input
+          <FormField label="選擇圖片">
+            <Input
               type="file"
               multiple
               accept="image/*"
-              className="file-input file-input-bordered w-full"
+              className="h-auto py-2"
               onChange={handleImageUpload}
             />
-          </div>
-        </AppModal>
+          </FormField>
+        </Modal>
       </div>
     </div>
   );

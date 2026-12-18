@@ -1,6 +1,6 @@
 {
   "name": "nkust_icalumni",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": false,
   "homepage": "https://aaic.nkust.edu.tw/",
   "dependencies": {
@@ -51,7 +51,6 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
-    "postbuild": "node scripts/prerender.mjs",
     "test": "vitest",
     "test:ci": "vitest run",
     "test:coverage": "vitest run --coverage",
@@ -59,6 +58,10 @@
     "e2e": "npm --prefix e2e test",
     "e2e:smoke": "npm --prefix e2e run test:smoke",
     "lint:strict": "eslint src --ext .js,.jsx --max-warnings=0",
+    "lint:style": "eslint src --ext .js,.jsx --no-eslintrc -c .eslintrc.style.cjs --max-warnings=999999",
+    "guard": "node scripts/guards/run.mjs",
+    "guard:layout": "node scripts/guards/layout-guard.mjs",
+    "guard:logic": "node scripts/guards/logic-guard.mjs",
     "preview": "vite preview"
   },
   "eslintConfig": {
@@ -96,7 +99,6 @@
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
     "autoprefixer": "^10.7.1",
-    "daisyui": "^4.12.24",
     "eslint": "^8.57.1",
     "eslint-config-react-app": "^7.0.1",
     "jsdom": "^31.0.1",

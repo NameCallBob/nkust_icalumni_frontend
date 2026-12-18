@@ -1,13 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { User, Building2, Plus, Images, Info } from 'lucide-react';
-import { Button, PageHeader, Toolbar, Card, EmptyState } from 'components/common/ui';
 import PhotoItem from 'components/Manage/PicManage/PhotoItem';
 import PhotoUploadModal from 'components/Manage/PicManage/PhotoUploadModal';
 import Axios from 'common/Axios';
 import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 import useRWD from 'hooks/useRWD';
-import { SkeletonCards } from 'components/common/skeleton';
+import { Button, PageHeader, Toolbar, Card, EmptyState, SkeletonCards } from 'ui';
 
 const PhotoManager = () => {
   const rwd = useRWD();
@@ -71,7 +69,7 @@ const PhotoManager = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-base-200/40 px-4 py-6 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-surface-muted/40 px-4 py-6 sm:px-6 lg:px-8">
       <ToastContainer />
 
       <div className="mx-auto max-w-7xl">
@@ -95,8 +93,8 @@ const PhotoManager = () => {
           {/* 側邊欄：分類與使用指引 */}
           <div className="lg:col-span-3 min-w-0 space-y-4">
             <Card padding="none" className="overflow-hidden">
-              <div className="border-b border-base-300/70 bg-base-200/40 px-4 py-3">
-                <h2 className="text-sm font-semibold text-base-content">照片分類</h2>
+              <div className="border-b border-line bg-surface-muted/40 px-4 py-3">
+                <h2 className="text-sm font-semibold text-fg">照片分類</h2>
               </div>
               <div className="p-2">
                 {categories.map(({ key, icon: Icon, desc }) => {
@@ -106,15 +104,15 @@ const PhotoManager = () => {
                       key={key}
                       type="button"
                       onClick={() => setSelectedCategory(key)}
-                      className={`mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors ${
+                      className={`mb-1 flex w-full items-center gap-3 rounded-control px-3 py-3 text-left transition-colors ${
                         active
-                          ? 'bg-primary text-primary-content shadow-sm'
-                          : 'text-base-content hover:bg-base-200'
+                          ? 'bg-brand text-fg-on-brand shadow-soft'
+                          : 'text-fg hover:bg-surface-muted'
                       }`}
                     >
                       <span
-                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
-                          active ? 'bg-primary-content/15' : 'bg-base-200 text-primary'
+                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control ${
+                          active ? 'bg-fg-on-brand/15' : 'bg-surface-muted text-brand'
                         }`}
                       >
                         <Icon className="h-5 w-5" />
@@ -123,7 +121,7 @@ const PhotoManager = () => {
                         <span className="block font-semibold">{key}</span>
                         <span
                           className={`block text-xs ${
-                            active ? 'text-primary-content/80' : 'text-base-content/60'
+                            active ? 'text-fg-on-brand' : 'text-fg-muted'
                           }`}
                         >
                           {desc}
@@ -137,25 +135,25 @@ const PhotoManager = () => {
 
             {/* 使用指引區塊 */}
             <Card padding="none" className="overflow-hidden">
-              <div className="flex items-center gap-2 border-b border-base-300/70 bg-base-200/40 px-4 py-3">
-                <Info className="h-4 w-4 text-primary" />
-                <h2 className="text-sm font-semibold text-base-content">使用指引</h2>
+              <div className="flex items-center gap-2 border-b border-line bg-surface-muted/40 px-4 py-3">
+                <Info className="h-4 w-4 text-brand" />
+                <h2 className="text-sm font-semibold text-fg">使用指引</h2>
               </div>
-              <ul className="space-y-2 p-4 text-sm text-base-content/70">
+              <ul className="space-y-2 p-4 text-sm text-fg-muted">
                 <li className="flex gap-2">
-                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
+                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-chip bg-brand/60" />
                   點擊左側分類切換照片類型
                 </li>
                 <li className="flex gap-2">
-                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
+                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-chip bg-brand/60" />
                   點擊「新增照片」上傳新照片
                 </li>
                 <li className="flex gap-2">
-                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
+                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-chip bg-brand/60" />
                   滑鼠懸停在照片上可查看操作選項
                 </li>
                 <li className="flex gap-2">
-                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/60" />
+                  <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-chip bg-brand/60" />
                   建議上傳比例適當、清晰的照片
                 </li>
               </ul>
@@ -170,8 +168,8 @@ const PhotoManager = () => {
                 className="mb-0"
                 left={
                   <div className="min-w-0">
-                    <h3 className="text-lg font-semibold text-base-content">{selectedCategory}</h3>
-                    <p className="mt-1 text-sm text-base-content/60">{getCategoryDescription()}</p>
+                    <h3 className="text-lg font-semibold text-fg">{selectedCategory}</h3>
+                    <p className="mt-1 text-sm text-fg-muted">{getCategoryDescription()}</p>
                   </div>
                 }
                 right={
@@ -235,7 +233,7 @@ const PhotoManager = () => {
                 style={{ gridTemplateColumns: `repeat(${rwd.getCardColumns()}, minmax(0, 1fr))` }}
               >
                 {photos.map((photo) => (
-                  <div key={photo.id} className="overflow-hidden rounded-2xl">
+                  <div key={photo.id} className="overflow-hidden rounded-card">
                     <PhotoItem
                       photo={photo}
                       type={selectedCategory}

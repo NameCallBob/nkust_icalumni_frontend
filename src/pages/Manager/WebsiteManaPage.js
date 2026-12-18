@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { Monitor, Images, Megaphone } from "lucide-react";
 import useRWD from 'hooks/useRWD';
-import { PageHeader, Card } from "components/common/ui";
 import SlideManager from "components/Manage/WebPic/SlideManager";
 import PopupAdManager from "components/Manage/WebPic/Popup";
+import { PageHeader, Card } from 'ui';
 
 const WebPicManager = () => {
   const rwd = useRWD();
@@ -24,7 +24,7 @@ const WebPicManager = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-base-200/40">
+    <div className="min-h-screen bg-surface">
       <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <PageHeader
           title="官網內容管理"
@@ -36,7 +36,7 @@ const WebPicManager = () => {
           {/* 分頁列：深藍 admin 風格，手機可橫向滑動 */}
           <div
             role="tablist"
-            className="flex gap-1 overflow-x-auto border-b border-base-200 px-2 pt-2"
+            className="flex gap-1 overflow-x-auto border-b border-line px-2 pt-2"
           >
             {tabs.map((tab) => {
               const isActive = activeKey === tab.key;
@@ -47,17 +47,17 @@ const WebPicManager = () => {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveKey(tab.key)}
-                  className={`relative inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-t-lg px-4 py-3 text-sm font-medium transition-colors ${
+                  className={`relative inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-t-control px-4 py-3 text-sm font-medium transition-colors ${
                     isActive
-                      ? 'text-primary'
-                      : 'text-base-content/60 hover:bg-base-200/60 hover:text-base-content'
+                      ? 'text-brand'
+                      : 'text-fg-muted hover:bg-surface-muted/60 hover:text-fg'
                   }`}
                 >
                   {tab.icon}
                   {tab.label}
                   <span
-                    className={`absolute inset-x-2 bottom-0 h-0.5 rounded-full transition-colors ${
-                      isActive ? 'bg-primary' : 'bg-transparent'
+                    className={`absolute inset-x-2 bottom-0 h-0.5 rounded-chip transition-colors ${
+                      isActive ? 'bg-brand' : 'bg-transparent'
                     }`}
                   />
                 </button>

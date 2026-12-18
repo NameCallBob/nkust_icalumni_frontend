@@ -3,14 +3,13 @@ import { FaSearch, FaPlus, FaTags, FaInfoCircle } from 'react-icons/fa';
 import { Box, X } from 'lucide-react';
 import useRWD from 'hooks/useRWD';
 import Axios from 'common/Axios';
-import { Button, Field, Card, PageHeader, Toolbar } from 'components/common/ui';
+import { Button, Field, Card, PageHeader, Toolbar, Badge, Input, Tabs, Tab } from 'ui';
 import ProductForm from 'components/Manage/Product/ProductForm';
 import ProductDetailModal from 'components/Manage/Product/ProductDetail';
 import ProductList from 'components/Manage/Product/ProductList';
 import CategoryManagement from 'components/Manage/Product/Category';
 import { toast } from 'react-toastify';
 import Tippy from '@tippyjs/react';
-import 'tippy.js/dist/tippy.css';
 
 const ProductManagement = () => {
     // 響應式設計 hook
@@ -177,17 +176,17 @@ const ProductManagement = () => {
                     )
                     .map((product) => (
                         <div key={product.id} className="col-span-12">
-                            <div className="card card-bordered bg-base-100 h-full shadow-sm" style={{ fontSize: rwd.getFontSize('body') }}>
-                                <div className="card-body" style={{ padding: rwd.getSpacing('medium') }}>
+                            <Card padding="none" className="h-full" style={{ fontSize: rwd.getFontSize('body') }}>
+                                <div className="flex flex-col gap-2" style={{ padding: rwd.getSpacing('medium') }}>
                                     <div className="flex justify-between items-start mb-2">
-                                        <h6 className="card-title mb-1" style={{ fontSize: rwd.getFontSize('h3') }}>
+                                        <h6 className="mb-1 flex items-center gap-2 font-semibold" style={{ fontSize: rwd.getFontSize('h3') }}>
                                             {product.name}
                                         </h6>
-                                        <span className={`badge ${product.is_active ? 'badge-success' : 'badge-ghost'}`}>
+                                        <Badge variant={product.is_active ? 'success' : 'neutral'}>
                                             {product.is_active ? '已啟用' : '未啟用'}
-                                        </span>
+                                        </Badge>
                                     </div>
-                                    <p className="text-base-content/60 text-sm mb-2" style={{ fontSize: rwd.getFontSize('small') }}>
+                                    <p className="text-fg-muted text-sm mb-2" style={{ fontSize: rwd.getFontSize('small') }}>
                                         {product.description}
                                     </p>
                                     <div className="flex flex-col gap-2">
@@ -215,14 +214,14 @@ const ProductManagement = () => {
                                                 variant="error"
                                                 size="sm"
                                                 onClick={() => handleDeleteProduct(product.id)}
-                                                className="btn-outline flex-1"
+                                                className="flex-1"
                                             >
                                                 刪除
                                             </Button>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
+                            </Card>
                         </div>
                     ))
             }
@@ -308,31 +307,33 @@ const ProductManagement = () => {
             />
 
             {isFirstVisit && (
-                <Card padding="none" className="mb-6 overflow-hidden border-l-4 border-l-info">
+                <Card padding="none" className="mb-6 overflow-hidden border-l-4 border-l-notice">
                     <div className="flex items-start gap-3 p-5">
-                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-info/10 text-info">
+                        <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-notice-soft text-notice">
                             <FaInfoCircle />
                         </span>
                         <div className="flex-1 min-w-0">
-                            <h3 className="font-bold text-base-content">歡迎使用產品管理系統</h3>
-                            <p className="mt-1 text-sm text-base-content/70">
+                            <h3 className="font-bold text-fg">歡迎使用產品管理系統</h3>
+                            <p className="mt-1 text-sm text-fg-muted">
                                 這是您的產品管理中心，在這裡您可以管理所有公司產品。
                             </p>
-                            <ul className="list-disc pl-5 mt-2 text-sm text-base-content/70 space-y-1">
+                            <ul className="list-disc pl-5 mt-2 text-sm text-fg-muted space-y-1">
                                 <li>使用<strong>搜尋欄</strong>快速尋找特定產品</li>
                                 <li>點擊<strong>新增商品</strong>按鈕來創建新產品</li>
                                 <li>使用<strong>管理分類</strong>功能組織您的產品</li>
                                 <li>點擊產品卡片查看詳細資訊，或使用編輯和刪除功能</li>
                             </ul>
                         </div>
-                        <button
+                        <Button
                             type="button"
-                            className="btn btn-ghost btn-sm btn-circle"
+                            variant="ghost"
+                            size="sm"
+                            iconOnly
                             onClick={() => setIsFirstVisit(false)}
                             aria-label="關閉"
                         >
                             <X size={16} />
-                        </button>
+                        </Button>
                     </div>
                 </Card>
             )}
@@ -345,7 +346,7 @@ const ProductManagement = () => {
                                 <Field
                                     as="select"
                                     label={(
-                                        <span className="text-base-content/60 text-sm flex items-center">
+                                        <span className="text-fg-muted text-sm flex items-center">
                                             <FaTags className="mr-1" />
                                             依分類篩選
                                         </span>
@@ -373,14 +374,14 @@ const ProductManagement = () => {
                                 </Field>
                             </div>
                             <div className="w-full sm:w-80 md:w-96">
-                                <label className="label pb-1">
-                                    <span className="text-base-content/60 text-sm flex items-center">
+                                <label className="flex items-center justify-between pb-1">
+                                    <span className="text-fg-muted text-sm flex items-center">
                                         <FaSearch className="mr-1" />
                                         搜尋產品
                                     </span>
                                 </label>
-                                <div className="join w-full">
-                                    <input
+                                <div className="flex w-full items-stretch gap-2">
+                                    <Input
                                         type="text"
                                         placeholder="輸入產品名稱關鍵字..."
                                         value={searchTerm}
@@ -390,12 +391,10 @@ const ProductManagement = () => {
                                                 handleSearch();
                                             }
                                         }}
-                                        className="input input-bordered join-item w-full"
                                     />
                                     <Button
                                         variant="primary"
                                         onClick={handleSearch}
-                                        className="join-item"
                                     >
                                         <FaSearch /> 搜尋
                                     </Button>
@@ -406,29 +405,29 @@ const ProductManagement = () => {
                 />
 
                 {/* 標籤頁導覽（分段式 pill），切換邏輯維持 handleTabChange */}
-                <div className="mb-4 inline-flex flex-wrap gap-1 rounded-xl bg-base-200/70 p-1">
-                    <button
+                <Tabs className="mb-4">
+                    <Tab
                         type="button"
-                        className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${activeTab === 'all' ? 'bg-primary text-primary-content shadow-sm' : 'text-base-content/60 hover:text-base-content'}`}
+                        active={activeTab === 'all'}
                         onClick={() => handleTabChange('all')}
                     >
                         所有產品
-                    </button>
-                    <button
+                    </Tab>
+                    <Tab
                         type="button"
-                        className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${activeTab === 'active' ? 'bg-primary text-primary-content shadow-sm' : 'text-base-content/60 hover:text-base-content'}`}
+                        active={activeTab === 'active'}
                         onClick={() => handleTabChange('active')}
                     >
                         已啟用產品
-                    </button>
-                    <button
+                    </Tab>
+                    <Tab
                         type="button"
-                        className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${activeTab === 'inactive' ? 'bg-primary text-primary-content shadow-sm' : 'text-base-content/60 hover:text-base-content'}`}
+                        active={activeTab === 'inactive'}
                         onClick={() => handleTabChange('inactive')}
                     >
                         未啟用產品
-                    </button>
-                </div>
+                    </Tab>
+                </Tabs>
 
                 {productPanel}
             </Card>

@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import ReactQuill from 'react-quill'; // 安裝 react-quill
-import 'react-quill/dist/quill.snow.css';
 import { CalendarClock, ArrowLeft, Save, Send } from 'lucide-react';
-import { Button, Field, PageHeader, Card, Toolbar } from 'components/common/ui';
+import { Button, Field, PageHeader, Card, Toolbar } from 'ui';
 
 const ActivityEdit = () => {
   const { id } = useParams();
@@ -100,14 +99,14 @@ const ActivityEdit = () => {
 
         {/* 活動內容 */}
         <Card padding="lg">
-          <label className="mb-2 block text-sm font-medium text-base-content">
+          <label className="mb-2 block text-sm font-medium text-fg">
             活動內容
           </label>
           <div className="quill-admin">
             <ReactQuill
               value={content}
               onChange={setContent}
-              className="bg-base-100 rounded-lg"
+              className="bg-surface rounded-control"
               style={{ minHeight: '220px' }}
             />
           </div>

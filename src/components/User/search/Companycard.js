@@ -2,174 +2,71 @@
 import React from 'react';
 import { BsBuilding, BsPerson, BsBriefcase, BsGeo, BsArrowRight } from "react-icons/bs";
 import { handleImageError, getImageSrc } from '../../../utils/imageDefaults';
+import { Card, Badge } from 'ui';
 
 const CompanyCard = ({ company, onClick }) => {
   return (
-    <div
-      className="company-card"
+    <Card
+      padding="none"
+      interactive
       onClick={onClick}
-      style={{
-        cursor: 'pointer',
-        borderRadius: '8px',
-        border: '1px solid #e2e8f0',
-        background: '#ffffff',
-        boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        height: '100%',
-        transition: 'transform 0.2s, box-shadow 0.2s',
-      }}
-      onMouseEnter={e => {
-        e.currentTarget.style.transform = 'translateY(-3px)';
-        e.currentTarget.style.boxShadow = '0 6px 20px rgba(0,0,0,0.12)';
-      }}
-      onMouseLeave={e => {
-        e.currentTarget.style.transform = 'translateY(0)';
-        e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.08)';
-      }}
+      className="flex h-full flex-col overflow-hidden"
     >
       {/* Company Image - 16:9 ratio */}
-      <div style={{ position: 'relative', paddingTop: '56.25%', background: '#f8fafc', flexShrink: 0 }}>
+      <div className="relative shrink-0 bg-surface-muted pt-[56.25%]">
         <img
           src={getImageSrc(company.photo, 'company')}
           alt={company.name}
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            backgroundColor: '#f8fafc',
-          }}
+          className="absolute left-0 top-0 h-full w-full bg-surface-muted object-cover"
           onError={(e) => handleImageError(e, 'company')}
         />
         {company.industry_title && (
-          <span
-            style={{
-              position: 'absolute',
-              top: '10px',
-              right: '10px',
-              padding: '3px 8px',
-              background: '#eff6ff',
-              color: '#1d4ed8',
-              border: '1px solid #bfdbfe',
-              borderRadius: '4px',
-              fontSize: '0.75rem',
-              fontWeight: '500',
-            }}
-          >
+          <Badge variant="primary" className="absolute right-2.5 top-2.5">
             {company.industry_title}
-          </span>
+          </Badge>
         )}
       </div>
 
       {/* Card Body */}
-      <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+      <div className="flex flex-1 flex-col p-4">
         {/* Company Name */}
-        <h5
-          style={{
-            margin: '0 0 8px',
-            fontWeight: '600',
-            color: '#0f172a',
-            fontSize: '1.05rem',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-          }}
-        >
-          <BsBuilding style={{ color: '#1d4ed8', flexShrink: 0 }} />
+        <h5 className="mb-2 flex items-center gap-1.5 text-[1.05rem] font-semibold text-fg">
+          <BsBuilding className="shrink-0 text-brand" />
           {company.name}
         </h5>
 
         {/* Address */}
         {company.address && (
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              marginBottom: '8px',
-              fontSize: '0.8rem',
-              color: '#94a3b8',
-            }}
-          >
-            <BsGeo style={{ flexShrink: 0 }} />
+          <div className="mb-2 flex items-center gap-1 text-[0.8rem] text-fg-subtle">
+            <BsGeo className="shrink-0" />
             <span>{company.address}</span>
           </div>
         )}
 
         {/* Description */}
-        <p
-          style={{
-            margin: '0 0 12px',
-            fontSize: '0.875rem',
-            color: '#475569',
-            lineHeight: '1.5',
-            overflow: 'hidden',
-            display: '-webkit-box',
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: 'vertical',
-            flex: 1,
-          }}
-        >
+        <p className="mb-3 line-clamp-2 flex-1 overflow-hidden text-sm leading-normal text-fg-muted">
           {company.description || company.products || '暫無公司描述'}
         </p>
 
         {/* Footer */}
-        <div
-          style={{
-            borderTop: '1px solid #e2e8f0',
-            paddingTop: '12px',
-            marginTop: 'auto',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              fontSize: '0.875rem',
-              color: '#475569',
-              marginBottom: company.position ? '4px' : '0',
-            }}
-          >
-            <BsPerson style={{ flexShrink: 0 }} />
+        <div className="mt-auto border-t border-line pt-3">
+          <div className={`flex items-center gap-1 text-sm text-fg-muted ${company.position ? 'mb-1' : 'mb-0'}`}>
+            <BsPerson className="shrink-0" />
             <span>系友：{company.member_name}</span>
           </div>
           {company.position && (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                fontSize: '0.875rem',
-                color: '#475569',
-                marginBottom: '8px',
-              }}
-            >
-              <BsBriefcase style={{ flexShrink: 0 }} />
+            <div className="mb-2 flex items-center gap-1 text-sm text-fg-muted">
+              <BsBriefcase className="shrink-0" />
               <span>職位：{company.position}</span>
             </div>
           )}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              fontSize: '0.875rem',
-              color: '#2563eb',
-              fontWeight: '500',
-              marginTop: '8px',
-            }}
-          >
+          <div className="mt-2 flex items-center gap-1 text-sm font-medium text-brand">
             了解更多
-            <BsArrowRight style={{ flexShrink: 0 }} />
+            <BsArrowRight className="shrink-0" />
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   );
 };
 

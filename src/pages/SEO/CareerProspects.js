@@ -19,8 +19,7 @@ import {
   BsPersonPlus
 } from 'react-icons/bs';
 import { Network } from 'lucide-react';
-import { Section, Card, Badge } from 'components/common/ui';
-import PageHero from 'components/common/PageHero';
+import { Section, Card, Badge, Button, GradientText, PageHero } from 'ui';
 import Reveal from 'components/common/Reveal';
 import { Stagger, StaggerItem } from 'components/common/Reveal';
 
@@ -73,13 +72,13 @@ const CareerProspects = () => {
         <link rel="canonical" href="https://aaic.nkust.edu.tw/career-prospects" />
       </Helmet>
 
-      <div className="w-full bg-white">
+      <div className="w-full bg-surface">
         {/* Hero Section */}
         <PageHero
           align="left"
           size="lg"
           eyebrow="就業前景"
-          title={<>智慧商務系就業前景<span className="block mt-2 text-gradient-blue">開啟無限職涯可能</span></>}
+          title={<>智慧商務系就業前景<GradientText className="block mt-2">開啟無限職涯可能</GradientText></>}
           subtitle="智慧商務系培育的專業人才在數位經濟時代備受市場青睞。優異的就業率、競爭力十足的薪資水準，以及豐富的職涯發展機會，讓智商系畢業生在各行各業都能發光發熱。"
         >
           <div className="mt-10 grid max-w-3xl grid-cols-1 sm:grid-cols-3 gap-4">
@@ -88,22 +87,22 @@ const CareerProspects = () => {
               { v: '45K+', l: '平均起薪' },
               { v: '25%', l: '創業比例' },
             ].map((x) => (
-              <div key={x.l} className="card-lift rounded-2xl border border-base-300/70 bg-white p-5 text-center shadow-sm">
-                <div className="font-serif text-3xl font-bold text-primary">{x.v}</div>
-                <div className="mt-1 text-sm font-medium text-base-content/70">{x.l}</div>
+              <div key={x.l} className="transition-all duration-calm hover:-translate-y-0.5 hover:shadow-lift rounded-card border border-line bg-surface p-5 text-center shadow-soft">
+                <div className="font-serif text-3xl font-bold text-brand">{x.v}</div>
+                <div className="mt-1 text-sm font-medium text-fg-muted">{x.l}</div>
               </div>
             ))}
           </div>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-3">
-            <Link to="/recruit" className="btn btn-lg btn-primary gap-2 border-none text-white">
+            <Button as={Link} to="/recruit"  variant="primary" size="lg">
               <BsBriefcase />
               查看職缺
-            </Link>
-            <Link to="/IC/joinUs" className="btn btn-lg btn-outline btn-primary gap-2">
+            </Button>
+            <Button as={Link} to="/IC/joinUs"  variant="outline" size="lg">
               <BsPeople />
               加入系友會
-            </Link>
+            </Button>
           </div>
         </PageHero>
 
@@ -113,7 +112,7 @@ const CareerProspects = () => {
           subtitle="數據說話：智商系畢業生的優異就業表現"
           center
           width="wide"
-          className="bg-base-100"
+          className="bg-surface"
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
             {[
@@ -122,43 +121,43 @@ const CareerProspects = () => {
               { value: '85%', label: '專業對口率', desc: '智商系畢業生從事相關專業工作比例', accent: 'warning' },
               { value: '60K', label: '三年後薪資', desc: '智慧商務系畢業生三年後平均月薪', accent: 'info' },
             ].map((s) => (
-              <Card key={s.label} hover padding="lg" className="card-lift text-center">
+              <Card key={s.label} hover padding="lg" className="transition-all duration-calm hover:-translate-y-0.5 hover:shadow-lift text-center">
                 <div
                   className={[
-                    'mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full font-serif text-xl font-bold text-white',
-                    s.accent === 'primary' ? 'bg-primary' : '',
-                    s.accent === 'success' ? 'bg-success' : '',
-                    s.accent === 'warning' ? 'bg-warning' : '',
-                    s.accent === 'info' ? 'bg-info' : '',
+                    'mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-chip font-serif text-xl font-bold text-fg-on-brand',
+                    s.accent === 'primary' ? 'bg-brand' : '',
+                    s.accent === 'success' ? 'bg-ok' : '',
+                    s.accent === 'warning' ? 'bg-warn' : '',
+                    s.accent === 'info' ? 'bg-notice' : '',
                   ].join(' ')}
                 >
                   {s.value}
                 </div>
-                <h5 className="mb-2 font-semibold text-base-content">{s.label}</h5>
-                <p className="text-sm text-base-content/60">{s.desc}</p>
+                <h5 className="mb-2 font-semibold text-fg">{s.label}</h5>
+                <p className="text-sm text-fg-muted">{s.desc}</p>
               </Card>
             ))}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card padding="none" className="overflow-hidden">
-              <div className="bg-primary px-6 py-4">
-                <h4 className="font-serif text-lg font-semibold text-white">薪資成長趨勢</h4>
+              <div className="bg-brand px-6 py-4">
+                <h4 className="font-serif text-lg font-semibold text-fg-on-brand">薪資成長趨勢</h4>
               </div>
               <div className="p-6 space-y-5">
                 {[
-                  { label: '新鮮人（0-1年）', value: '35-50K', width: '60%', color: 'bg-primary' },
-                  { label: '資深專員（2-3年）', value: '45-70K', width: '75%', color: 'bg-success' },
-                  { label: '主管職（5年以上）', value: '70-120K', width: '90%', color: 'bg-warning' },
-                  { label: '高階主管/創業', value: '100K+', width: '100%', color: 'bg-error' },
+                  { label: '新鮮人（0-1年）', value: '35-50K', width: '60%', color: 'bg-brand' },
+                  { label: '資深專員（2-3年）', value: '45-70K', width: '75%', color: 'bg-ok' },
+                  { label: '主管職（5年以上）', value: '70-120K', width: '90%', color: 'bg-warn' },
+                  { label: '高階主管/創業', value: '100K+', width: '100%', color: 'bg-danger' },
                 ].map((row) => (
                   <div key={row.label}>
                     <div className="mb-2 flex items-center justify-between text-sm">
-                      <span className="text-base-content/80">{row.label}</span>
-                      <span className="font-bold text-base-content">{row.value}</span>
+                      <span className="text-fg-muted">{row.label}</span>
+                      <span className="font-bold text-fg">{row.value}</span>
                     </div>
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-base-300">
-                      <div className={`h-full rounded-full ${row.color}`} style={{ width: row.width }} />
+                    <div className="h-2.5 w-full overflow-hidden rounded-chip bg-line">
+                      <div className={`h-full rounded-chip ${row.color}`} style={{ width: row.width }} />
                     </div>
                   </div>
                 ))}
@@ -166,24 +165,24 @@ const CareerProspects = () => {
             </Card>
 
             <Card padding="none" className="overflow-hidden">
-              <div className="bg-success px-6 py-4">
-                <h4 className="font-serif text-lg font-semibold text-white">行業分布比例</h4>
+              <div className="bg-ok px-6 py-4">
+                <h4 className="font-serif text-lg font-semibold text-fg-on-brand">行業分布比例</h4>
               </div>
               <div className="p-6 space-y-5">
                 {[
-                  { label: '科技業', value: '35%', width: '35%', color: 'bg-primary' },
-                  { label: '電商零售業', value: '25%', width: '25%', color: 'bg-success' },
-                  { label: '金融服務業', value: '15%', width: '15%', color: 'bg-warning' },
-                  { label: '創業', value: '15%', width: '15%', color: 'bg-info' },
-                  { label: '其他行業', value: '10%', width: '10%', color: 'bg-secondary' },
+                  { label: '科技業', value: '35%', width: '35%', color: 'bg-brand' },
+                  { label: '電商零售業', value: '25%', width: '25%', color: 'bg-ok' },
+                  { label: '金融服務業', value: '15%', width: '15%', color: 'bg-warn' },
+                  { label: '創業', value: '15%', width: '15%', color: 'bg-notice' },
+                  { label: '其他行業', value: '10%', width: '10%', color: 'bg-brand-strong' },
                 ].map((row) => (
                   <div key={row.label}>
                     <div className="mb-2 flex items-center justify-between text-sm">
-                      <span className="text-base-content/80">{row.label}</span>
-                      <span className="font-bold text-base-content">{row.value}</span>
+                      <span className="text-fg-muted">{row.label}</span>
+                      <span className="font-bold text-fg">{row.value}</span>
                     </div>
-                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-base-300">
-                      <div className={`h-full rounded-full ${row.color}`} style={{ width: row.width }} />
+                    <div className="h-2.5 w-full overflow-hidden rounded-chip bg-line">
+                      <div className={`h-full rounded-chip ${row.color}`} style={{ width: row.width }} />
                     </div>
                   </div>
                 ))}
@@ -201,26 +200,26 @@ const CareerProspects = () => {
         >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              { icon: BsCart, color: 'bg-primary', text: 'text-primary', name: '電商經理', salary: '平均薪資：50-80K', desc: '負責電商平台營運、商品管理、銷售策略規劃等工作。智慧商務系學生在此領域具有強大競爭優勢。', skills: ['電商營運', '數據分析', '專案管理'], fit: 90, bar: 'bg-primary' },
-              { icon: BsMegaphone, color: 'bg-success', text: 'text-success', name: '數位行銷專員', salary: '平均薪資：40-65K', desc: '執行數位行銷策略、管理社群媒體、分析行銷成效。智慧商務系課程完美對應此職位需求。', skills: ['SEO/SEM', '社群經營', '內容行銷'], fit: 95, bar: 'bg-success' },
-              { icon: BsGraphUp, color: 'bg-warning', text: 'text-warning', name: '商業分析師', salary: '平均薪資：55-85K', desc: '運用數據分析技術協助企業決策，發掘商業機會。智慧商務系的數據分析訓練在此展現價值。', skills: ['數據分析', '統計分析', '商業洞察'], fit: 85, bar: 'bg-warning' },
-              { icon: BsKanban, color: 'bg-info', text: 'text-info', name: '產品經理', salary: '平均薪資：60-100K', desc: '負責產品策略規劃、市場分析、跨部門協作。智慧商務系培養的綜合能力在此發揮關鍵作用。', skills: ['產品策略', '市場分析', '專案管理'], fit: 80, bar: 'bg-info' },
-              { icon: BsLightbulb, color: 'bg-error', text: 'text-error', name: '創業家', salary: '收入：依事業規模', desc: '創立自己的事業，在電商、科技服務等領域發揮所長。智慧商務系提供完整的創業知識與技能。', skills: ['商業企劃', '領導管理', '市場開發'], fit: 75, bar: 'bg-error' },
-              { icon: BsPersonGear, color: 'bg-secondary', text: 'text-secondary', name: '管理顧問', salary: '平均薪資：65-120K', desc: '協助企業解決經營問題、數位轉型諮詢。智慧商務系的理論基礎與實務經驗兼備優勢明顯。', skills: ['策略分析', '流程改善', '簡報溝通'], fit: 70, bar: 'bg-secondary' },
+              { icon: BsCart, color: 'bg-brand', text: 'text-brand', name: '電商經理', salary: '平均薪資：50-80K', desc: '負責電商平台營運、商品管理、銷售策略規劃等工作。智慧商務系學生在此領域具有強大競爭優勢。', skills: ['電商營運', '數據分析', '專案管理'], fit: 90, bar: 'bg-brand' },
+              { icon: BsMegaphone, color: 'bg-ok', text: 'text-ok', name: '數位行銷專員', salary: '平均薪資：40-65K', desc: '執行數位行銷策略、管理社群媒體、分析行銷成效。智慧商務系課程完美對應此職位需求。', skills: ['SEO/SEM', '社群經營', '內容行銷'], fit: 95, bar: 'bg-ok' },
+              { icon: BsGraphUp, color: 'bg-warn', text: 'text-warn', name: '商業分析師', salary: '平均薪資：55-85K', desc: '運用數據分析技術協助企業決策，發掘商業機會。智慧商務系的數據分析訓練在此展現價值。', skills: ['數據分析', '統計分析', '商業洞察'], fit: 85, bar: 'bg-warn' },
+              { icon: BsKanban, color: 'bg-notice', text: 'text-notice', name: '產品經理', salary: '平均薪資：60-100K', desc: '負責產品策略規劃、市場分析、跨部門協作。智慧商務系培養的綜合能力在此發揮關鍵作用。', skills: ['產品策略', '市場分析', '專案管理'], fit: 80, bar: 'bg-notice' },
+              { icon: BsLightbulb, color: 'bg-danger', text: 'text-danger', name: '創業家', salary: '收入：依事業規模', desc: '創立自己的事業，在電商、科技服務等領域發揮所長。智慧商務系提供完整的創業知識與技能。', skills: ['商業企劃', '領導管理', '市場開發'], fit: 75, bar: 'bg-danger' },
+              { icon: BsPersonGear, color: 'bg-brand-strong', text: 'text-brand', name: '管理顧問', salary: '平均薪資：65-120K', desc: '協助企業解決經營問題、數位轉型諮詢。智慧商務系的理論基礎與實務經驗兼備優勢明顯。', skills: ['策略分析', '流程改善', '簡報溝通'], fit: 70, bar: 'bg-brand-strong' },
             ].map((job) => {
               const Icon = job.icon;
               return (
                 <Card key={job.name} hover padding="lg" className="flex h-full flex-col">
                   <div className="mb-4 flex items-center gap-3">
-                    <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${job.color}`}>
-                      <Icon className="text-xl text-white" />
+                    <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-control ${job.color}`}>
+                      <Icon className="text-xl text-fg-on-brand" />
                     </div>
                     <div className="min-w-0">
-                      <h5 className="font-semibold text-base-content">{job.name}</h5>
-                      <small className="text-base-content/60">{job.salary}</small>
+                      <h5 className="font-semibold text-fg">{job.name}</h5>
+                      <small className="text-fg-muted">{job.salary}</small>
                     </div>
                   </div>
-                  <p className="mb-4 text-sm leading-relaxed text-base-content/70">{job.desc}</p>
+                  <p className="mb-4 text-sm leading-relaxed text-fg-muted">{job.desc}</p>
                   <div className="mb-4">
                     <h6 className={`mb-2 text-sm font-semibold ${job.text}`}>核心技能需求：</h6>
                     <div className="flex flex-wrap gap-1.5">
@@ -230,10 +229,10 @@ const CareerProspects = () => {
                     </div>
                   </div>
                   <div className="mt-auto">
-                    <div className="mb-2 h-2 w-full overflow-hidden rounded-full bg-base-300">
-                      <div className={`h-full rounded-full ${job.bar}`} style={{ width: `${job.fit}%` }} />
+                    <div className="mb-2 h-2 w-full overflow-hidden rounded-chip bg-line">
+                      <div className={`h-full rounded-chip ${job.bar}`} style={{ width: `${job.fit}%` }} />
                     </div>
-                    <small className="text-base-content/60">智商系適配度：{job.fit}%</small>
+                    <small className="text-fg-muted">智商系適配度：{job.fit}%</small>
                   </div>
                 </Card>
               );
@@ -247,43 +246,43 @@ const CareerProspects = () => {
           subtitle="從新鮮人到企業領導者的完整發展藍圖"
           center
           width="wide"
-          className="bg-base-100"
+          className="bg-surface"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {[
               {
                 header: '技術專業路線',
-                headerBg: 'bg-primary',
+                headerBg: 'bg-brand',
                 steps: [
-                  { n: 1, dot: 'bg-primary', text: 'text-primary', title: '專員/助理（0-2年）', body: '電商專員、數位行銷助理、數據分析專員', salary: '35-50K' },
-                  { n: 2, dot: 'bg-success', text: 'text-success', title: '資深專員（3-5年）', body: '資深電商經理、數位行銷專家、商業分析師', salary: '50-80K' },
-                  { n: 3, dot: 'bg-warning', text: 'text-warning', title: '技術專家（5年以上）', body: '首席分析師、技術總監、產品架構師', salary: '80-150K' },
+                  { n: 1, dot: 'bg-brand', text: 'text-brand', title: '專員/助理（0-2年）', body: '電商專員、數位行銷助理、數據分析專員', salary: '35-50K' },
+                  { n: 2, dot: 'bg-ok', text: 'text-ok', title: '資深專員（3-5年）', body: '資深電商經理、數位行銷專家、商業分析師', salary: '50-80K' },
+                  { n: 3, dot: 'bg-warn', text: 'text-warn', title: '技術專家（5年以上）', body: '首席分析師、技術總監、產品架構師', salary: '80-150K' },
                 ],
               },
               {
                 header: '管理領導路線',
-                headerBg: 'bg-success',
+                headerBg: 'bg-ok',
                 steps: [
-                  { n: 1, dot: 'bg-primary', text: 'text-primary', title: '基層主管（3-5年）', body: '小組長、專案經理、部門副理', salary: '55-75K' },
-                  { n: 2, dot: 'bg-success', text: 'text-success', title: '中階主管（5-8年）', body: '部門經理、營運總監、產品總監', salary: '80-120K' },
-                  { n: 3, dot: 'bg-warning', text: 'text-warning', title: '高階主管（8年以上）', body: 'VP、CTO、CEO、創業家', salary: '120K+' },
+                  { n: 1, dot: 'bg-brand', text: 'text-brand', title: '基層主管（3-5年）', body: '小組長、專案經理、部門副理', salary: '55-75K' },
+                  { n: 2, dot: 'bg-ok', text: 'text-ok', title: '中階主管（5-8年）', body: '部門經理、營運總監、產品總監', salary: '80-120K' },
+                  { n: 3, dot: 'bg-warn', text: 'text-warn', title: '高階主管（8年以上）', body: 'VP、CTO、CEO、創業家', salary: '120K+' },
                 ],
               },
             ].map((path) => (
               <Card key={path.header} padding="none" className="overflow-hidden">
                 <div className={`${path.headerBg} px-6 py-4`}>
-                  <h4 className="font-serif text-lg font-semibold text-white">{path.header}</h4>
+                  <h4 className="font-serif text-lg font-semibold text-fg-on-brand">{path.header}</h4>
                 </div>
                 <div className="p-6">
                   <div className="space-y-6">
                     {path.steps.map((step) => (
                       <div key={step.n} className="flex gap-4">
-                        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${step.dot}`}>
-                          <span className="font-bold text-white">{step.n}</span>
+                        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-chip ${step.dot}`}>
+                          <span className="font-bold text-fg-on-brand">{step.n}</span>
                         </div>
                         <div>
                           <h5 className={`font-semibold ${step.text}`}>{step.title}</h5>
-                          <p className="mt-1 text-sm text-base-content/70">
+                          <p className="mt-1 text-sm text-fg-muted">
                             {step.body}
                             <br />
                             <strong>薪資範圍：</strong>{step.salary}
@@ -307,18 +306,18 @@ const CareerProspects = () => {
         >
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {[
-              { ring: 'bg-primary', text: 'text-primary', name: '陳○○ 學長', cls: '智慧商務系第三屆畢業生', role: '電商平台創業家', story: '畢業三年後創立電商平台，年營收突破億元。智慧商務系的扎實訓練讓我在創業路上更有信心。', now: '某電商平台執行長' },
-              { ring: 'bg-success', text: 'text-success', name: '林○○ 學姊', cls: '智慧商務系第五屆畢業生', role: '科技業產品總監', story: '從數位行銷專員做起，五年內晉升為產品總監。智商系的課程讓我具備全方位的商業思維。', now: '知名科技公司產品總監' },
-              { ring: 'bg-warning', text: 'text-warning', name: '王○○ 學長', cls: '智慧商務系第二屆畢業生', role: '數據分析專家', story: '現為某金融集團首席數據科學家，年薪超過200萬。智慧商務系的數據分析課程奠定了基礎。', now: '金融集團首席數據科學家' },
+              { ring: 'bg-brand', text: 'text-brand', name: '陳○○ 學長', cls: '智慧商務系第三屆畢業生', role: '電商平台創業家', story: '畢業三年後創立電商平台，年營收突破億元。智慧商務系的扎實訓練讓我在創業路上更有信心。', now: '某電商平台執行長' },
+              { ring: 'bg-ok', text: 'text-ok', name: '林○○ 學姊', cls: '智慧商務系第五屆畢業生', role: '科技業產品總監', story: '從數位行銷專員做起，五年內晉升為產品總監。智商系的課程讓我具備全方位的商業思維。', now: '知名科技公司產品總監' },
+              { ring: 'bg-warn', text: 'text-warn', name: '王○○ 學長', cls: '智慧商務系第二屆畢業生', role: '數據分析專家', story: '現為某金融集團首席數據科學家，年薪超過200萬。智慧商務系的數據分析課程奠定了基礎。', now: '金融集團首席數據科學家' },
             ].map((p) => (
               <Card key={p.name} hover padding="lg" className="text-center">
-                <div className={`mx-auto mb-4 h-20 w-20 rounded-full ${p.ring}`} />
-                <h5 className="font-semibold text-base-content">{p.name}</h5>
-                <p className="mb-3 text-sm text-base-content/60">{p.cls}</p>
+                <div className={`mx-auto mb-4 h-20 w-20 rounded-chip ${p.ring}`} />
+                <h5 className="font-semibold text-fg">{p.name}</h5>
+                <p className="mb-3 text-sm text-fg-muted">{p.cls}</p>
                 <h6 className={`mb-2 font-semibold ${p.text}`}>{p.role}</h6>
-                <p className="mb-4 text-sm leading-relaxed text-base-content/70">{p.story}</p>
-                <div className="rounded-xl bg-base-200 p-3">
-                  <small className="text-base-content/80"><strong>現職：</strong>{p.now}</small>
+                <p className="mb-4 text-sm leading-relaxed text-fg-muted">{p.story}</p>
+                <div className="rounded-control bg-surface-muted p-3">
+                  <small className="text-fg-muted"><strong>現職：</strong>{p.now}</small>
                 </div>
               </Card>
             ))}
@@ -326,12 +325,12 @@ const CareerProspects = () => {
         </Section>
 
         {/* 就業資源與支援 Section */}
-        <section className="bg-primary text-white">
+        <section className="bg-brand text-fg-on-brand">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
             <Reveal className="mb-12 text-center">
               <h2 className="font-serif text-2xl sm:text-3xl font-bold">智慧商務系就業支援</h2>
-              <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-white/70" />
-              <p className="mx-auto mt-4 max-w-2xl text-white/90">
+              <div className="mx-auto mt-3 h-1 w-16 rounded-chip bg-surface/70" />
+              <p className="mx-auto mt-4 max-w-2xl text-fg-on-brand/90">
                 完整的職涯發展資源，助力學生成功就業
               </p>
             </Reveal>
@@ -345,10 +344,10 @@ const CareerProspects = () => {
               ].map((item) => {
                 const Icon = item.Icon;
                 return (
-                  <StaggerItem key={item.title} className="rounded-2xl border border-white/20 bg-white/10 p-6 text-center">
-                    <Icon className="mx-auto mb-3 text-4xl text-white" size={40} />
+                  <StaggerItem key={item.title} className="rounded-card border border-fg-on-brand/20 bg-fg-on-brand/10 p-6 text-center">
+                    <Icon className="mx-auto mb-3 text-4xl text-fg-on-brand" size={40} />
                     <h5 className="font-semibold">{item.title}</h5>
-                    <p className="mt-1 text-sm text-white/90">{item.desc}</p>
+                    <p className="mt-1 text-sm text-fg-on-brand/90">{item.desc}</p>
                   </StaggerItem>
                 );
               })}
@@ -357,55 +356,53 @@ const CareerProspects = () => {
             <div className="mt-14 text-center">
               <h3 className="mb-6 font-serif text-xl sm:text-2xl font-bold">立即開啟您的智慧商務職涯</h3>
               <div className="flex flex-col sm:flex-row justify-center gap-3">
-                <Link
+                <Button as={Link}
                   to="/recruit"
-                  className="btn btn-lg gap-2 border-none bg-white text-primary hover:bg-base-200"
-                >
+                   variant="outline" size="lg">
                   <BsSearch />
                   瀏覽職缺
-                </Link>
-                <Link
+                </Button>
+                <Button as={Link}
                   to="/IC/joinUs"
-                  className="btn btn-lg gap-2 border-white/60 bg-transparent text-white hover:bg-white hover:text-primary"
-                >
+                   variant="outline" size="lg">
                   <BsPeople />
                   加入系友會
-                </Link>
+                </Button>
               </div>
             </div>
           </div>
         </section>
 
         {/* Call to Action Section */}
-        <Section width="default" center className="bg-base-100">
+        <Section width="default" center className="bg-surface">
           <div className="text-center">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-base-content">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-fg">
               準備開始您的智慧商務職涯嗎？
             </h2>
-            <p className="mx-auto mt-4 mb-10 max-w-2xl text-base-content/60">
+            <p className="mx-auto mt-4 mb-10 max-w-2xl text-fg-muted">
               了解更多就業資訊，或聯繫我們獲得職涯諮詢
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              <Link to="/recruit" className="btn btn-primary btn-lg w-full gap-2">
+              <Button as={Link} to="/recruit"  variant="primary" size="lg" block>
                 <BsBriefcase />
                 查看職缺
-              </Link>
-              <Link to="/IC/contactUs" className="btn btn-primary btn-lg w-full gap-2">
+              </Button>
+              <Button as={Link} to="/IC/contactUs"  variant="primary" size="lg" block>
                 <BsTelephone />
                 職涯諮詢
-              </Link>
-              <Link to="/alumnilist" className="btn btn-lg w-full gap-2 border-none bg-secondary text-white hover:brightness-110">
+              </Button>
+              <Button as={Link} to="/alumnilist"  variant="primary" size="lg" block>
                 <BsPeople />
                 系友網絡
-              </Link>
-              <Link to="/IC/intro" className="btn btn-info btn-lg w-full gap-2">
+              </Button>
+              <Button as={Link} to="/IC/intro"  variant="secondary" size="lg" block>
                 <BsInfoCircle />
                 系所介紹
-              </Link>
-              <Link to="/IC/joinUs" className="btn btn-outline btn-primary btn-lg w-full gap-2">
+              </Button>
+              <Button as={Link} to="/IC/joinUs"  variant="outline" size="lg" block>
                 <BsPersonPlus />
                 加入我們
-              </Link>
+              </Button>
             </div>
           </div>
         </Section>

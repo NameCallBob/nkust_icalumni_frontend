@@ -1,11 +1,9 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { toast } from 'react-toastify';
 import Axios from 'common/Axios';
-import 'react-toastify/dist/ReactToastify.css';
 import { FiUpload, FiX, FiImage } from 'react-icons/fi';
-import AppModal from 'components/common/AppModal';
-import { Button, Field, ModalSection, Spinner } from 'components/common/ui';
 import { getErrorMessage } from "../../../utils/errorMessage";
+import { Button, Field, ModalSection, Spinner, Modal, Alert, Progress } from 'ui';
 
 const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
   const [selectedFiles, setSelectedFiles] = useState([]);
@@ -169,7 +167,7 @@ const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
   };
 
   return (
-    <AppModal
+    <Modal
       show={show}
       onHide={loading ? null : onHide}
       size="lg"
@@ -199,7 +197,7 @@ const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
         </>
       }
     >
-      {error && <div className="alert alert-error mb-3">{error}</div>}
+      {error && <Alert variant="error" className="mb-3">{error}</Alert>}
 
       <ModalSection title="照片資訊" icon={<FiImage size={16} />}>
         <Field
@@ -226,10 +224,10 @@ const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
 
       <ModalSection title="選擇照片" icon={<FiUpload size={16} />}>
         <div
-          className={`flex flex-col items-center justify-center p-8 min-h-[200px] rounded-lg border-2 border-dashed cursor-pointer transition-all duration-300 ${
+          className={`flex flex-col items-center justify-center p-8 min-h-[200px] rounded-control border-2 border-dashed cursor-pointer transition-all duration-300 ${
             dragActive
-              ? 'border-primary bg-primary/5'
-              : 'border-base-300 bg-base-200'
+              ? 'border-brand bg-brand/5'
+              : 'border-line bg-surface-muted'
           }`}
           onDragEnter={handleDrag}
           onDragOver={handleDrag}
@@ -247,9 +245,9 @@ const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
             disabled={loading}
           />
 
-          <FiUpload size={32} className="text-base-content/40" />
-          <p className="mt-3 text-base-content">拖曳照片至此處或點擊上傳</p>
-          <small className="text-base-content/60">
+          <FiUpload size={32} className="text-fg-subtle" />
+          <p className="mt-3 text-fg">拖曳照片至此處或點擊上傳</p>
+          <small className="text-fg-muted">
             支援 JPG、PNG、GIF 格式，單檔大小不超過 5MB
           </small>
         </div>
@@ -260,8 +258,8 @@ const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
 
             {loading && uploadProgress > 0 && (
               <div className="mb-3">
-                <progress
-                  className="progress progress-info w-full"
+                <Progress
+                  className="w-full"
                   value={uploadProgress}
                   max="100"
                 />
@@ -273,14 +271,14 @@ const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
               {selectedFiles.map((file, index) => (
                 <div
                   key={index}
-                  className="relative w-28 h-28 sm:w-[150px] sm:h-[150px] rounded-lg overflow-hidden shadow-md"
+                  className="relative w-28 h-28 sm:w-[150px] sm:h-[150px] rounded-control overflow-hidden shadow-soft"
                 >
                   <img
                     src={URL.createObjectURL(file)}
                     alt={`Preview ${index}`}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between gap-1 p-2 bg-black/60 text-white">
+                  <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between gap-1 p-2 bg-fg/60 text-fg-on-brand">
                     <p className="m-0 max-w-[80%] truncate text-xs">{file.name}</p>
                     {!loading && (
                       <button
@@ -288,7 +286,7 @@ const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
                           e.stopPropagation();
                           removeFile(index);
                         }}
-                        className="flex items-center justify-center p-1 rounded-full text-white hover:bg-white/20 transition-colors"
+                        className="flex items-center justify-center p-1 rounded-chip text-fg-on-brand hover:bg-fg-on-brand/20 transition-colors"
                         title="移除此照片"
                       >
                         <FiX />
@@ -301,7 +299,7 @@ const PhotoUploadModal = ({ show, onHide, onUpload, type }) => {
           </div>
         )}
       </ModalSection>
-    </AppModal>
+    </Modal>
   );
 };
 

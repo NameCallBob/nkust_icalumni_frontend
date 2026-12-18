@@ -1,4 +1,5 @@
 import React from 'react';
+import { FAQ_ITEM, FAQ_INPUT, FAQ_TITLE, FAQ_BODY } from './faqStyles';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import {
@@ -21,8 +22,7 @@ import {
   BsBuildingsFill,
   BsPersonBadgeFill,
 } from 'react-icons/bs';
-import { Section, Card, StatCard, Badge } from 'components/common/ui';
-import PageHero from 'components/common/PageHero';
+import { Section, Card, StatCard, Badge, Button, PageHero } from 'ui';
 import { Stagger, StaggerItem } from 'components/common/Reveal';
 
 const ICDepartmentLanding = () => {
@@ -69,7 +69,7 @@ const ICDepartmentLanding = () => {
         <link rel="canonical" href="https://aaic.nkust.edu.tw/ic-department" />
       </Helmet>
 
-      <div className="w-full bg-white">
+      <div className="w-full bg-surface">
         {/* Hero Section */}
         <PageHero
           align="left"
@@ -79,20 +79,18 @@ const ICDepartmentLanding = () => {
           subtitle="高科大智商系（智慧商務系）是南台灣培育數位商務領袖的重要基地。我們致力於培養具備創新思維、科技應用與商業洞察力的新世代人才，讓智商系學生在瞬息萬變的數位經濟中脫穎而出。"
         >
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
-            <Link
+            <Button as={Link}
               to="/IC/joinUs"
-              className="btn btn-lg btn-primary rounded-xl border-0 text-white shadow-lg shadow-primary/20"
-            >
+               variant="primary" size="lg">
               <BsPersonPlus className="mr-2 text-lg" />
               加入智商系友會
-            </Link>
-            <Link
+            </Button>
+            <Button as={Link}
               to="/IC/intro"
-              className="btn btn-lg btn-outline btn-primary rounded-xl"
-            >
+               variant="outline" size="lg">
               <BsInfoCircle className="mr-2 text-lg" />
               認識智商系
-            </Link>
+            </Button>
           </div>
         </PageHero>
 
@@ -101,11 +99,11 @@ const ICDepartmentLanding = () => {
           eyebrow="About"
           title="關於智商系"
           width="wide"
-          className="bg-base-100"
+          className="bg-surface"
         >
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div>
-              <p className="text-base sm:text-lg leading-relaxed text-base-content/70 mb-8">
+              <p className="text-base sm:text-lg leading-relaxed text-fg-muted mb-8">
                 國立高雄科技大學智商系（智慧商務系）成立於數位轉型的關鍵時刻，
                 專注於培育具備智慧商務專業知識與實務技能的人才。
               </p>
@@ -137,24 +135,24 @@ const ICDepartmentLanding = () => {
               </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-2xl bg-primary p-7 sm:p-9 text-white shadow-xl">
-              <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+            <div className="relative overflow-hidden rounded-card bg-brand p-7 sm:p-9 text-fg-on-brand shadow-pop">
+              <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-chip bg-fg-on-brand/10 blur-2xl" />
               <h3 className="relative font-serif text-2xl font-bold mb-6">智商系核心價值</h3>
               <ul className="relative space-y-4">
                 <li className="flex gap-3">
-                  <BsCheckCircleFill className="mt-1 shrink-0 text-white" />
+                  <BsCheckCircleFill className="mt-1 shrink-0 text-fg-on-brand" />
                   <span><strong>創新思維：</strong>培養智商系學生具備創新創業精神</span>
                 </li>
                 <li className="flex gap-3">
-                  <BsCheckCircleFill className="mt-1 shrink-0 text-white" />
+                  <BsCheckCircleFill className="mt-1 shrink-0 text-fg-on-brand" />
                   <span><strong>科技整合：</strong>結合最新科技與商業應用</span>
                 </li>
                 <li className="flex gap-3">
-                  <BsCheckCircleFill className="mt-1 shrink-0 text-white" />
+                  <BsCheckCircleFill className="mt-1 shrink-0 text-fg-on-brand" />
                   <span><strong>實務導向：</strong>強調理論與實作並重的學習模式</span>
                 </li>
                 <li className="flex gap-3">
-                  <BsCheckCircleFill className="mt-1 shrink-0 text-white" />
+                  <BsCheckCircleFill className="mt-1 shrink-0 text-fg-on-brand" />
                   <span><strong>國際視野：</strong>拓展智商系學生全球競爭力</span>
                 </li>
               </ul>
@@ -173,35 +171,35 @@ const ICDepartmentLanding = () => {
             {[
               {
                 icon: <BsCart className="text-2xl" />,
-                accent: 'bg-primary',
+                accent: 'bg-brand',
                 title: '電子商務',
                 desc: '智商系電商課程涵蓋平台經營、網路行銷、消費者行為分析等核心技能，培養學生成為電商產業的專業人才。',
               },
               {
                 icon: <BsGraphUpArrow className="text-2xl" />,
-                accent: 'bg-success',
+                accent: 'bg-ok',
                 title: '數據分析',
                 desc: '運用大數據技術進行商業智慧分析，讓智商系學生具備數據驅動決策的專業能力，成為企業數位轉型的關鍵人才。',
               },
               {
                 icon: <BsMegaphone className="text-2xl" />,
-                accent: 'bg-warning',
+                accent: 'bg-warn',
                 title: '數位行銷',
                 desc: '掌握社群媒體經營、內容行銷、搜尋引擎優化等數位行銷策略，讓智商系畢業生在行銷領域具備競爭優勢。',
               },
               {
                 icon: <BsLightbulb className="text-2xl" />,
-                accent: 'bg-secondary',
+                accent: 'bg-brand-strong',
                 title: '創新創業',
                 desc: '培養創業思維與創新能力，提供智商系學生創業育成資源，協助實現創業夢想與事業發展。',
               },
             ].map((item) => (
               <Card key={item.title} hover className="h-full text-center">
-                <div className={`mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl text-white shadow-md ${item.accent}`}>
+                <div className={`mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-card text-fg-on-brand shadow-soft ${item.accent}`}>
                   {item.icon}
                 </div>
-                <h4 className="font-serif text-lg font-bold text-base-content mb-3">{item.title}</h4>
-                <p className="text-sm leading-relaxed text-base-content/60">{item.desc}</p>
+                <h4 className="font-serif text-lg font-bold text-fg mb-3">{item.title}</h4>
+                <p className="text-sm leading-relaxed text-fg-muted">{item.desc}</p>
               </Card>
             ))}
           </div>
@@ -213,24 +211,24 @@ const ICDepartmentLanding = () => {
           title="智商系系友風采"
           center
           width="wide"
-          className="bg-base-100"
+          className="bg-surface"
         >
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {[
               {
-                badge: 'bg-primary',
+                badge: 'bg-brand',
                 name: '電商創業家',
                 role: '智商系第一屆畢業生',
                 quote: '「智商系的實務訓練讓我在創業路上更有信心。從課程中學到的電商營運知識，成為我創立公司的重要基礎。」',
               },
               {
-                badge: 'bg-success',
+                badge: 'bg-ok',
                 name: '數據分析師',
                 role: '知名科技公司',
                 quote: '「智商系的數據分析課程非常實用，讓我能夠快速適應職場需求。現在我負責公司的商業智慧分析工作，發展順利。」',
               },
               {
-                badge: 'bg-secondary',
+                badge: 'bg-brand-strong',
                 name: '行銷總監',
                 role: '國際企業',
                 quote: '「智商系的數位行銷課程讓我具備國際競爭力。系友會的人脈網絡也對我的職涯發展有很大幫助。」',
@@ -238,14 +236,14 @@ const ICDepartmentLanding = () => {
             ].map((p) => (
               <Card key={p.name} hover className="h-full flex flex-col">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className={`h-12 w-12 shrink-0 rounded-full ${p.badge}`} />
+                  <div className={`h-12 w-12 shrink-0 rounded-chip ${p.badge}`} />
                   <div className="min-w-0">
-                    <h5 className="font-semibold text-base-content truncate">{p.name}</h5>
-                    <small className="text-base-content/60">{p.role}</small>
+                    <h5 className="font-semibold text-fg truncate">{p.name}</h5>
+                    <small className="text-fg-muted">{p.role}</small>
                   </div>
                 </div>
-                <p className="flex-1 text-sm leading-relaxed text-base-content/70 mb-4">{p.quote}</p>
-                <div className="flex gap-0.5 text-secondary">
+                <p className="flex-1 text-sm leading-relaxed text-fg-muted mb-4">{p.quote}</p>
+                <div className="flex gap-0.5 text-brand">
                   <BsStarFill />
                   <BsStarFill />
                   <BsStarFill />
@@ -258,14 +256,14 @@ const ICDepartmentLanding = () => {
         </Section>
 
         {/* 智商系學習資源 Section */}
-        <section className="bg-base-200 px-4 sm:px-6 py-14 sm:py-20">
+        <section className="bg-surface-muted px-4 sm:px-6 py-14 sm:py-20">
           <div className="mx-auto max-w-7xl">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
               <div>
-                <p className="mb-2 text-sm font-medium text-primary">學習資源</p>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-3 text-base-content">智商系學習資源</h2>
-                <div className="mb-6 h-1 w-16 rounded-full bg-primary" />
-                <p className="text-base sm:text-lg text-base-content/70 leading-relaxed mb-8">
+                <p className="mb-2 text-sm font-medium text-brand">學習資源</p>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-3 text-fg">智商系學習資源</h2>
+                <div className="mb-6 h-1 w-16 rounded-chip bg-brand" />
+                <p className="text-base sm:text-lg text-fg-muted leading-relaxed mb-8">
                   高科大智商系提供豐富的學習資源與設施，讓學生在優質的環境中學習成長。
                 </p>
                 <Stagger className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -275,21 +273,21 @@ const ICDepartmentLanding = () => {
                     { icon: <BsBook className="text-xl" />, title: '專業圖書館', desc: '豐富的學術資源' },
                     { icon: <BsPeople className="text-xl" />, title: '師生交流空間', desc: '促進學習互動' },
                   ].map((r) => (
-                    <StaggerItem key={r.title} className="card-lift flex items-center gap-3 rounded-xl border border-base-300/70 bg-white p-4">
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <StaggerItem key={r.title} className="transition-all duration-calm hover:-translate-y-0.5 hover:shadow-lift flex items-center gap-3 rounded-control border border-line bg-surface p-4">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand">
                         {r.icon}
                       </span>
                       <div className="min-w-0">
-                        <h5 className="font-semibold leading-tight text-base-content">{r.title}</h5>
-                        <small className="text-base-content/70">{r.desc}</small>
+                        <h5 className="font-semibold leading-tight text-fg">{r.title}</h5>
+                        <small className="text-fg-muted">{r.desc}</small>
                       </div>
                     </StaggerItem>
                   ))}
                 </Stagger>
               </div>
 
-              <Card padding="lg" className="text-base-content">
-                <h3 className="font-serif text-xl font-bold text-primary mb-5">加入智商系友會的優勢</h3>
+              <Card padding="lg" className="text-fg">
+                <h3 className="font-serif text-xl font-bold text-brand mb-5">加入智商系友會的優勢</h3>
                 <ul className="space-y-3 mb-7">
                   {[
                     '豐富的職涯發展機會與資源',
@@ -299,15 +297,15 @@ const ICDepartmentLanding = () => {
                     '終身學習與進修課程資訊',
                   ].map((t) => (
                     <li key={t} className="flex gap-3">
-                      <BsCheck2Circle className="mt-0.5 shrink-0 text-success text-lg" />
-                      <span className="text-base-content/80">{t}</span>
+                      <BsCheck2Circle className="mt-0.5 shrink-0 text-ok text-lg" />
+                      <span className="text-fg-muted">{t}</span>
                     </li>
                   ))}
                 </ul>
-                <Link to="/IC/joinUs" className="btn btn-primary rounded-xl w-full sm:w-auto">
+                <Button as={Link} to="/IC/joinUs"  variant="primary" className="sm:w-auto w-full">
                   <BsPersonPlus className="mr-2" />
                   立即加入智商系友會
-                </Link>
+                </Button>
               </Card>
             </div>
           </div>
@@ -319,16 +317,16 @@ const ICDepartmentLanding = () => {
           title="智商系常見問題"
           center
           width="narrow"
-          className="bg-base-100"
+          className="bg-surface"
         >
           <div className="flex flex-col gap-3" id="icDeptFaq">
-            <div className="collapse collapse-arrow rounded-2xl border border-base-300/70 bg-base-100 shadow-sm">
-              <input type="radio" name="icDeptFaq" defaultChecked />
-              <h3 className="collapse-title text-base font-semibold m-0">
+            <div className={`${FAQ_ITEM} rounded-card border border-line bg-surface shadow-soft`}>
+              <input className={FAQ_INPUT} type="radio" name="icDeptFaq" defaultChecked />
+              <h3 className={`${FAQ_TITLE} text-base font-semibold m-0`}>
                 智商系（智慧商務系）的主要學習內容是什麼？
               </h3>
-              <div className="collapse-content">
-                <p className="text-base-content/70 leading-relaxed">
+              <div className={FAQ_BODY}>
+                <p className="text-fg-muted leading-relaxed">
                   智商系課程涵蓋電子商務、數位行銷、商業智慧分析、創新創業等領域。
                   學生將學習到電商平台經營、數據分析工具運用、社群媒體行銷策略等實務技能，
                   培養在數位經濟時代所需的核心競爭力。
@@ -336,13 +334,13 @@ const ICDepartmentLanding = () => {
               </div>
             </div>
 
-            <div className="collapse collapse-arrow rounded-2xl border border-base-300/70 bg-base-100 shadow-sm">
-              <input type="radio" name="icDeptFaq" />
-              <h3 className="collapse-title text-base font-semibold m-0">
+            <div className={`${FAQ_ITEM} rounded-card border border-line bg-surface shadow-soft`}>
+              <input className={FAQ_INPUT} type="radio" name="icDeptFaq" />
+              <h3 className={`${FAQ_TITLE} text-base font-semibold m-0`}>
                 智商系畢業生的就業前景如何？
               </h3>
-              <div className="collapse-content">
-                <p className="text-base-content/70 leading-relaxed">
+              <div className={FAQ_BODY}>
+                <p className="text-fg-muted leading-relaxed">
                   智商系畢業生就業率高達95%以上，主要從事電商經理、數位行銷專員、商業分析師、
                   產品經理等職務。隨著企業數位轉型需求增加，智商系人才在市場上供不應求，
                   薪資待遇與發展前景都相當優異。
@@ -350,13 +348,13 @@ const ICDepartmentLanding = () => {
               </div>
             </div>
 
-            <div className="collapse collapse-arrow rounded-2xl border border-base-300/70 bg-base-100 shadow-sm">
-              <input type="radio" name="icDeptFaq" />
-              <h3 className="collapse-title text-base font-semibold m-0">
+            <div className={`${FAQ_ITEM} rounded-card border border-line bg-surface shadow-soft`}>
+              <input className={FAQ_INPUT} type="radio" name="icDeptFaq" />
+              <h3 className={`${FAQ_TITLE} text-base font-semibold m-0`}>
                 高科大智商系與其他學校的商管科系有何不同？
               </h3>
-              <div className="collapse-content">
-                <p className="text-base-content/70 leading-relaxed">
+              <div className={FAQ_BODY}>
+                <p className="text-fg-muted leading-relaxed">
                   高科大智商系更專注於智慧商務與科技的結合，課程設計緊跟產業趨勢，
                   強調實務操作與產學合作。相較於傳統商管科系，智商系學生更具備數位科技素養
                   與創新思維，在數位經濟時代具有明顯的競爭優勢。
@@ -364,13 +362,13 @@ const ICDepartmentLanding = () => {
               </div>
             </div>
 
-            <div className="collapse collapse-arrow rounded-2xl border border-base-300/70 bg-base-100 shadow-sm">
-              <input type="radio" name="icDeptFaq" />
-              <h3 className="collapse-title text-base font-semibold m-0">
+            <div className={`${FAQ_ITEM} rounded-card border border-line bg-surface shadow-soft`}>
+              <input className={FAQ_INPUT} type="radio" name="icDeptFaq" />
+              <h3 className={`${FAQ_TITLE} text-base font-semibold m-0`}>
                 如何參與智商系的活動和系友會？
               </h3>
-              <div className="collapse-content">
-                <p className="text-base-content/70 leading-relaxed">
+              <div className={FAQ_BODY}>
+                <p className="text-fg-muted leading-relaxed">
                   歡迎智商系在校生、畢業系友及對智慧商務有興趣的朋友加入我們。
                   您可以透過線上申請表單加入系友會，或關注我們的社群媒體獲得最新活動資訊。
                   我們定期舉辦產業講座、職涯分享會、創業交流等活動。
@@ -381,35 +379,35 @@ const ICDepartmentLanding = () => {
         </Section>
 
         {/* 聯繫我們 Section */}
-        <Section width="wide" className="bg-base-200/40">
+        <Section width="wide" className="bg-surface-muted">
           <div className="text-center mb-10">
             <Badge variant="secondary">CONTACT</Badge>
-            <h2 className="mt-4 font-serif text-2xl sm:text-3xl font-bold text-base-content">
+            <h2 className="mt-4 font-serif text-2xl sm:text-3xl font-bold text-fg">
               開啟您的智商系之路
             </h2>
-            <div className="mt-3 mx-auto h-1 w-16 rounded-full bg-primary" />
-            <p className="mt-5 mx-auto max-w-2xl text-base sm:text-lg text-base-content/70 leading-relaxed">
+            <div className="mt-3 mx-auto h-1 w-16 rounded-chip bg-brand" />
+            <p className="mt-5 mx-auto max-w-2xl text-base sm:text-lg text-fg-muted leading-relaxed">
               無論您是準備加入智商系的高中生、在學中的智商系學生，
               或是已經畢業的智商系系友，我們都歡迎您與我們聯繫！
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Link to="/IC/contactUs" className="btn btn-primary btn-lg w-full rounded-xl">
+            <Button as={Link} to="/IC/contactUs"  variant="primary" size="lg" block>
               <BsEnvelope className="mr-2" />
               聯繫我們
-            </Link>
-            <Link to="/alumnilist" className="btn btn-outline btn-primary btn-lg w-full rounded-xl">
+            </Button>
+            <Button as={Link} to="/alumnilist"  variant="outline" size="lg" block>
               <BsPeople className="mr-2" />
               系友名單
-            </Link>
-            <Link to="/recruit" className="btn btn-primary btn-lg w-full rounded-xl">
+            </Button>
+            <Button as={Link} to="/recruit"  variant="primary" size="lg" block>
               <BsBriefcaseFill className="mr-2" />
               職涯機會
-            </Link>
-            <Link to="/IC/intro" className="btn btn-lg w-full rounded-xl bg-secondary border-secondary text-white hover:brightness-110">
+            </Button>
+            <Button as={Link} to="/IC/intro"  variant="primary" size="lg" block>
               <BsInfoCircle className="mr-2" />
               更多資訊
-            </Link>
+            </Button>
           </div>
         </Section>
       </div>

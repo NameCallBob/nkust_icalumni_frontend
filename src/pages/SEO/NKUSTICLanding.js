@@ -23,8 +23,7 @@ import {
   BsEnvelope,
   BsDiagram3
 } from 'react-icons/bs';
-import { Section, Card } from 'components/common/ui';
-import PageHero from 'components/common/PageHero';
+import { Section, Card, Button, GradientText, PageHero } from 'ui';
 import Reveal, { Stagger, StaggerItem } from 'components/common/Reveal';
 
 const NKUSTICLanding = () => {
@@ -76,42 +75,40 @@ const NKUSTICLanding = () => {
         <link rel="canonical" href="https://aaic.nkust.edu.tw/nkust-ic" />
       </Helmet>
 
-      <div className="w-full bg-base-100">
+      <div className="w-full bg-surface">
         {/* Hero Section with NKUST Branding */}
         <PageHero
           align="left"
           size="lg"
           eyebrow="National Kaohsiung University of Science and Technology"
-          title={<>NKUST智慧商務系<span className="mt-3 block text-gradient-blue">引領數位商務革命</span></>}
+          title={<>NKUST智慧商務系<GradientText className="mt-3 block">引領數位商務革命</GradientText></>}
           subtitle="國立高雄科技大學智慧商務系（NKUST智慧商務系）是台灣南部培育智慧商務人才的領航者。我們結合扎實的商業理論與前瞻的科技應用，培養具備國際競爭力的數位商務專業人才，為學生在全球化的數位經濟中創造無限可能。"
         >
           <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
-            <Link
+            <Button as={Link}
               to="/IC/joinUs"
-              className="btn-shine inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 font-semibold text-white shadow-lg shadow-primary/20 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
+               variant="primary" size="lg" shine>
               <BsStarFill aria-hidden="true" />
               加入NKUST智慧商務系友會
-            </Link>
-            <Link
+            </Button>
+            <Button as={Link}
               to="/IC/intro"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary/40 bg-white px-6 py-3 font-semibold text-primary transition hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            >
+              variant="outline" size="lg">
               <BsArrowRightCircle aria-hidden="true" />
               探索NKUST智慧商務系
-            </Link>
+            </Button>
           </div>
-          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-base-content/70">
+          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-fg-muted">
             <div className="flex items-center gap-2">
-              <BsAward className="text-primary" aria-hidden="true" />
+              <BsAward className="text-brand" aria-hidden="true" />
               <span>教育部認證優質科系</span>
             </div>
             <div className="flex items-center gap-2">
-              <BsGlobe className="text-primary" aria-hidden="true" />
+              <BsGlobe className="text-brand" aria-hidden="true" />
               <span>國際產學合作</span>
             </div>
             <div className="flex items-center gap-2">
-              <BsPeople className="text-primary" aria-hidden="true" />
+              <BsPeople className="text-brand" aria-hidden="true" />
               <span>500+ 活躍系友</span>
             </div>
           </div>
@@ -121,15 +118,15 @@ const NKUSTICLanding = () => {
         <Section width="wide">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-base-content">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-fg">
                 關於NKUST智慧商務系
               </h2>
-              <div className="mt-3 h-1 w-16 rounded-full bg-primary" />
-              <p className="mt-6 text-base sm:text-lg text-base-content/70 leading-relaxed">
+              <div className="mt-3 h-1 w-16 rounded-chip bg-brand" />
+              <p className="mt-6 text-base sm:text-lg text-fg-muted leading-relaxed">
                 國立高雄科技大學智慧商務系（NKUST智慧商務系）成立於數位轉型的關鍵時刻，
                 致力於培育具備創新思維與實務能力的智慧商務專業人才。
               </p>
-              <p className="mt-4 text-base-content/70 leading-relaxed">
+              <p className="mt-4 text-fg-muted leading-relaxed">
                 NKUST智慧商務系結合了國立高雄科技大學的深厚學術基礎與產業資源，
                 提供學生最完整的智慧商務教育體驗。我們的課程涵蓋電子商務、數位行銷、
                 商業智慧分析、創新創業等領域，讓學生具備迎接數位經濟挑戰的核心能力。
@@ -143,17 +140,17 @@ const NKUSTICLanding = () => {
                 ].map((s) => (
                   <div
                     key={s.label}
-                    className="rounded-2xl border border-base-300/70 bg-base-100 p-5 text-center shadow-sm"
+                    className="rounded-card border border-line bg-surface p-5 text-center shadow-soft"
                   >
-                    <div className="font-serif text-3xl font-bold text-primary">{s.value}</div>
-                    <div className="mt-1 text-sm text-base-content/60">{s.label}</div>
+                    <div className="font-serif text-3xl font-bold text-brand">{s.value}</div>
+                    <div className="mt-1 text-sm text-fg-muted">{s.label}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             <Card padding="lg" className="lg:mt-2">
-              <h3 className="font-serif text-xl font-bold text-primary">NKUST智慧商務系優勢</h3>
+              <h3 className="font-serif text-xl font-bold text-brand">NKUST智慧商務系優勢</h3>
               <div className="mt-6 space-y-5">
                 {[
                   { Icon: BsMortarboard, title: '頂尖教育品質', desc: 'NKUST提供世界級的教育資源與學術環境' },
@@ -162,12 +159,12 @@ const NKUSTICLanding = () => {
                   { Icon: BsLightbulb, title: '創新創業育成', desc: '提供完整的創業輔導與資源支持' },
                 ].map(({ Icon, title, desc }) => (
                   <div key={title} className="flex items-start gap-4">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand">
                       <Icon className="text-lg" aria-hidden="true" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-base-content">{title}</h4>
-                      <p className="mt-1 text-sm text-base-content/60">{desc}</p>
+                      <h4 className="font-semibold text-fg">{title}</h4>
+                      <p className="mt-1 text-sm text-fg-muted">{desc}</p>
                     </div>
                   </div>
                 ))}
@@ -177,7 +174,7 @@ const NKUSTICLanding = () => {
         </Section>
 
         {/* NKUST智慧商務系專業課程 Section */}
-        <div className="bg-base-200">
+        <div className="bg-surface-muted">
           <Section
             width="wide"
             center
@@ -229,15 +226,15 @@ const NKUSTICLanding = () => {
                 },
               ].map(({ Icon, title, items }) => (
                 <Card key={title} hover padding="none" className="overflow-hidden">
-                  <div className="flex items-center gap-3 bg-primary px-6 py-4 text-primary-content">
+                  <div className="flex items-center gap-3 bg-brand px-6 py-4 text-fg-on-brand">
                     <Icon className="text-xl" aria-hidden="true" />
                     <h3 className="font-serif text-lg font-bold">{title}</h3>
                   </div>
-                  <ul className="divide-y divide-base-300/60 px-6 py-2">
+                  <ul className="divide-y divide-line px-6 py-2">
                     {items.map((it) => (
                       <li key={it.name} className="py-3">
-                        <strong className="text-base-content">{it.name}</strong>
-                        <p className="mt-0.5 text-sm text-base-content/60">{it.desc}</p>
+                        <strong className="text-fg">{it.name}</strong>
+                        <p className="mt-0.5 text-sm text-fg-muted">{it.desc}</p>
                       </li>
                     ))}
                   </ul>
@@ -263,11 +260,11 @@ const NKUSTICLanding = () => {
               { value: '25%', title: '創業比例', desc: 'NKUST智慧商務系系友自主創業比例' },
             ].map((s) => (
               <div key={s.title} className="text-center">
-                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-primary to-secondary shadow-lg shadow-primary/20">
-                  <span className="font-serif text-2xl font-bold text-white">{s.value}</span>
+                <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-chip bg-brand shadow-lift ">
+                  <span className="font-serif text-2xl font-bold text-fg-on-brand">{s.value}</span>
                 </div>
-                <h3 className="mt-4 font-semibold text-base-content">{s.title}</h3>
-                <p className="mt-1 text-sm text-base-content/60">{s.desc}</p>
+                <h3 className="mt-4 font-semibold text-fg">{s.title}</h3>
+                <p className="mt-1 text-sm text-fg-muted">{s.desc}</p>
               </div>
             ))}
           </div>
@@ -291,25 +288,25 @@ const NKUSTICLanding = () => {
               },
             ].map(({ Icon, title, desc }) => (
               <Card key={title} hover className="text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary/10 text-secondary">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-card bg-brand-soft text-brand">
                   <Icon className="text-2xl" aria-hidden="true" />
                 </div>
-                <h3 className="mt-4 font-serif text-lg font-bold text-base-content">{title}</h3>
-                <p className="mt-2 text-sm text-base-content/65 leading-relaxed">{desc}</p>
+                <h3 className="mt-4 font-serif text-lg font-bold text-fg">{title}</h3>
+                <p className="mt-2 text-sm text-fg-muted leading-relaxed">{desc}</p>
               </Card>
             ))}
           </div>
         </Section>
 
         {/* NKUST智慧商務系友會 Section */}
-        <section className="bg-base-200">
+        <section className="bg-surface-muted">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 py-16 sm:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-2">
-                <p className="mb-2 text-sm font-medium text-primary">系友網絡</p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-base-content">NKUST智慧商務系友會</h2>
-                <div className="mt-3 h-1 w-16 rounded-full bg-primary" />
-                <p className="mt-6 text-base sm:text-lg text-base-content/70 leading-relaxed">
+                <p className="mb-2 text-sm font-medium text-brand">系友網絡</p>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-fg">NKUST智慧商務系友會</h2>
+                <div className="mt-3 h-1 w-16 rounded-chip bg-brand" />
+                <p className="mt-6 text-base sm:text-lg text-fg-muted leading-relaxed">
                   國立高雄科技大學智慧商務系系友會是連結所有NKUST智慧商務系學生與系友的重要平台。
                   我們致力於促進系友間的交流合作，提供職涯發展資源，並支持母系的持續發展。
                 </p>
@@ -320,43 +317,43 @@ const NKUSTICLanding = () => {
                     { Icon: BsLightbulbFill, title: '創業資源媒合', desc: '協助NKUST智慧商務系友創業，提供資金與技術支援' },
                     { Icon: BsCalendarEventFill, title: '定期交流活動', desc: '舉辦產業講座、聚會活動促進系友交流' },
                   ].map(({ Icon, title, desc }) => (
-                    <StaggerItem key={title} className="card-lift flex items-start gap-4 rounded-xl border border-base-300/70 bg-white p-4">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <StaggerItem key={title} className="transition-all duration-calm hover:-translate-y-0.5 hover:shadow-lift flex items-start gap-4 rounded-control border border-line bg-surface p-4">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-brand-soft text-brand">
                         <Icon className="text-lg" aria-hidden="true" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-base-content">{title}</h3>
-                        <p className="mt-1 text-sm text-base-content/70 leading-relaxed">{desc}</p>
+                        <h3 className="font-semibold text-fg">{title}</h3>
+                        <p className="mt-1 text-sm text-fg-muted leading-relaxed">{desc}</p>
                       </div>
                     </StaggerItem>
                   ))}
                 </Stagger>
               </div>
 
-              <Reveal className="rounded-2xl bg-primary p-8 text-center text-white shadow-xl">
+              <Reveal className="rounded-card bg-brand p-8 text-center text-fg-on-brand shadow-pop">
                 <h3 className="font-serif text-2xl font-bold">立即加入我們</h3>
-                <p className="mt-3 text-white/90">
+                <p className="mt-3 text-fg-on-brand/90">
                   成為NKUST智慧商務系友會的一員，與優秀系友共同成長！
                 </p>
-                <Link
+                <Button as={Link}
                   to="/IC/joinUs"
-                  className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-white px-6 py-3 font-semibold text-primary shadow-lg transition hover:bg-base-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
-                >
+                  variant="outline" size="lg" block
+                  className="mt-6">
                   加入系友會
-                </Link>
-                <Link
+                </Button>
+                <Button as={Link}
                   to="/IC/contactUs"
-                  className="mt-3 inline-flex w-full items-center justify-center rounded-xl border border-white/60 px-6 py-3 font-semibold text-white transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
+                  variant="outline" size="lg" block
+                  className="mt-3">
                   聯繫我們
-                </Link>
+                </Button>
               </Reveal>
             </div>
           </div>
         </section>
 
         {/* 聯繫與更多資訊 Section */}
-        <div className="bg-base-200">
+        <div className="bg-surface-muted">
           <Section
             width="wide"
             center
@@ -372,16 +369,17 @@ const NKUSTICLanding = () => {
                 { to: '/IC/contactUs', Icon: BsEnvelope, label: '聯繫我們' },
                 { to: '/IC/structure', Icon: BsDiagram3, label: '組織架構' },
               ].map(({ to, Icon, label }) => (
-                <Link
+                <Card as={Link}
                   key={to}
                   to={to}
-                  className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-base-300/70 bg-base-100 px-4 py-6 text-center shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  padding="none" hover
+                  className="group flex flex-col items-center justify-center gap-3 px-4 py-6 text-center"
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-content">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-control bg-brand-soft text-brand transition group-hover:bg-brand group-hover:text-fg-on-brand">
                     <Icon className="text-xl" aria-hidden="true" />
                   </span>
-                  <span className="font-semibold text-base-content">{label}</span>
-                </Link>
+                  <span className="font-semibold text-fg">{label}</span>
+                </Card>
               ))}
             </div>
           </Section>

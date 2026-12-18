@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { getErrorMessage } from "../../../utils/errorMessage";
 import { Lock } from 'lucide-react';
-import AppModal from 'components/common/AppModal';
-import { Button, Field, ModalSection } from 'components/common/ui';
+import { Button, Field, ModalSection, Alert, Progress, Modal } from 'ui';
 import Axios from 'common/Axios';
 import { toast } from 'react-toastify';
 
@@ -146,22 +145,22 @@ const PwdUpdateModal = ({ show, handleClose, onSuccess }) => {
 
   const strengthLevel = getStrengthLevel();
 
-  // 將密碼強度等級的 bootstrap variant 對應到 DaisyUI 文字 / 進度條色彩（僅供顯示）
+  // 將密碼強度等級的 bootstrap variant 對應到 語義 token 文字 / 進度條色彩（僅供顯示）
   const STRENGTH_TEXT_CLASS = {
-    secondary: 'text-base-content/60',
-    danger: 'text-error',
-    warning: 'text-warning',
-    success: 'text-success',
+    secondary: 'text-fg-muted',
+    danger: 'text-danger',
+    warning: 'text-warn',
+    success: 'text-ok',
   };
   const STRENGTH_PROGRESS_CLASS = {
-    secondary: 'progress-primary',
-    danger: 'progress-error',
-    warning: 'progress-warning',
-    success: 'progress-success',
+    secondary: '',
+    danger: '[&>div]:bg-danger',
+    warning: '[&>div]:bg-warn',
+    success: '[&>div]:bg-ok',
   };
 
   return (
-    <AppModal
+    <Modal
       show={show}
       onHide={handleModalClose}
       title="修改密碼"
@@ -190,20 +189,20 @@ const PwdUpdateModal = ({ show, handleClose, onSuccess }) => {
         </>
       }
     >
-      {error && <div className="alert alert-error mb-4">{error}</div>}
+      {error && <Alert variant="error" className="mb-4">{error}</Alert>}
 
       <ModalSection title="密碼規則" icon={<Lock size={16} />}>
-        <ul className="password-rules space-y-1">
-          <li className={validationErrors.uppercase ? "text-error" : "text-success"}>
+        <ul className="space-y-1">
+          <li className={validationErrors.uppercase ? "text-danger" : "text-ok"}>
             {validationErrors.uppercase ? "❌" : "✅"} 至少包含一個大寫英文字母
           </li>
-          <li className={validationErrors.lowercase ? "text-error" : "text-success"}>
+          <li className={validationErrors.lowercase ? "text-danger" : "text-ok"}>
             {validationErrors.lowercase ? "❌" : "✅"} 至少包含一個小寫英文字母
           </li>
-          <li className={validationErrors.number ? "text-error" : "text-success"}>
+          <li className={validationErrors.number ? "text-danger" : "text-ok"}>
             {validationErrors.number ? "❌" : "✅"} 至少包含一個數字
           </li>
-          <li className={validationErrors.length ? "text-error" : "text-success"}>
+          <li className={validationErrors.length ? "text-danger" : "text-ok"}>
             {validationErrors.length ? "❌" : "✅"} 長度至少 8 位
           </li>
         </ul>
@@ -230,7 +229,7 @@ const PwdUpdateModal = ({ show, handleClose, onSuccess }) => {
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               disabled={loading}
-              className={newPassword && !isPasswordValid() ? 'input-error' : ''}
+              className={newPassword && !isPasswordValid() ? 'border-danger' : ''}
             />
             {newPassword && (
               <div className="mt-2 mb-4">
@@ -240,8 +239,8 @@ const PwdUpdateModal = ({ show, handleClose, onSuccess }) => {
                     {strengthLevel.text}
                   </small>
                 </div>
-                <progress
-                  className={`progress ${STRENGTH_PROGRESS_CLASS[strengthLevel.variant]} password-strength-meter w-full`}
+                <Progress
+                  className={`${STRENGTH_PROGRESS_CLASS[strengthLevel.variant]} w-full`}
                   value={passwordStrength}
                   max="100"
                 />
@@ -264,13 +263,13 @@ const PwdUpdateModal = ({ show, handleClose, onSuccess }) => {
             }
             className={
               confirmNewPassword && confirmNewPassword === newPassword
-                ? 'input-success'
+                ? 'border-ok'
                 : ''
             }
           />
         </form>
       </ModalSection>
-    </AppModal>
+    </Modal>
   );
 };
 

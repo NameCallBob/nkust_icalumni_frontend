@@ -1,6 +1,7 @@
 import React from 'react';
 import RWDTable from '../../components/RWDTable';
 import useRWD from '../../hooks/useRWD';
+import { Button } from 'ui';
 
 const RWDTableDemo = () => {
   const { getContainerStyle, getFontSize } = useRWD();
@@ -24,27 +25,31 @@ const RWDTableDemo = () => {
   // Optional: Render action buttons
   const renderActions = (row) => (
     <>
-      <button
-        className="action-button"
+      <Button
+        variant="outline"
+        size="sm"
+        className="ml-[5px]"
         onClick={() => alert(`編輯 ${row.name}`)}
       >
         Edit
-      </button>
-      <button
-        className="action-button"
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        className="ml-[5px]"
         onClick={() => alert(`刪除 ${row.name}`)}
       >
         Delete
-      </button>
+      </Button>
     </>
   );
 
   return (
     <div style={getContainerStyle()}>
-      <h1 style={{ fontSize: getFontSize('h1'), marginBottom: '20px' }}>
+      <h1 className="mb-5" style={{ fontSize: getFontSize('h1') }}>
         RWD Table Demo
       </h1>
-      <p style={{ fontSize: getFontSize('body'), marginBottom: '30px' }}>
+      <p className="mb-[30px]" style={{ fontSize: getFontSize('body') }}>
         This table displays as a standard table on desktop and as a card list on mobile devices.
       </p>
       <RWDTable columns={columns} data={data} renderActions={renderActions} />

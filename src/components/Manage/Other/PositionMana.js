@@ -2,9 +2,6 @@ import Axios from 'common/Axios';
 import { getErrorMessage } from "../../../utils/errorMessage";
 import React, { useState, useEffect } from 'react';
 import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import AppModal from 'components/common/AppModal';
-import { Button, Field, PageHeader, Toolbar, DataTable, Badge, EmptyState } from 'components/common/ui';
 import {
   UserCog,
   Plus,
@@ -18,6 +15,7 @@ import {
   ShieldCheck,
   Save,
 } from 'lucide-react';
+import { Button, Field, PageHeader, Toolbar, DataTable, Badge, EmptyState, Modal, Tooltip, Input, FormField } from 'ui';
 
 const AlumniPositionCRUD = () => {
   const [positions, setPositions] = useState([]);
@@ -183,11 +181,11 @@ const AlumniPositionCRUD = () => {
     const tooltip = isAdmin ? '管理者權限' : '一般成員職稱';
 
     return (
-      <span className="tooltip" data-tip={tooltip}>
+      <Tooltip tip={tooltip}>
         <Badge variant={isAdmin ? 'error' : 'neutral'} soft={false} className="px-2.5">
           {priority}
         </Badge>
-      </span>
+      </Tooltip>
     );
   };
 
@@ -196,7 +194,7 @@ const AlumniPositionCRUD = () => {
     <button
       type="button"
       onClick={() => handleSort(column)}
-      className="inline-flex items-center gap-1 font-medium text-base-content/70 hover:text-primary transition-colors"
+      className="inline-flex items-center gap-1 font-medium text-fg-muted hover:text-brand transition-colors"
     >
       {children}
       <ArrowUpDown className="h-3.5 w-3.5 opacity-60" />
@@ -207,7 +205,7 @@ const AlumniPositionCRUD = () => {
     {
       key: 'index',
       header: '#',
-      className: 'w-12 text-base-content/50',
+      className: 'w-12 text-fg-muted',
       hideOnMobile: true,
       render: (_row, i) => i + 1,
     },
@@ -216,7 +214,7 @@ const AlumniPositionCRUD = () => {
       header: <SortableHeader column="title">職稱名稱</SortableHeader>,
       render: (position) => (
         <div className="flex items-center gap-2">
-          <span className="font-medium text-base-content">{position.title}</span>
+          <span className="font-medium text-fg">{position.title}</span>
           {position.priority <= 3 && (
             <Badge variant="error" soft={false} className="gap-1">
               <ShieldCheck className="h-3 w-3" /> 管理者
@@ -230,9 +228,9 @@ const AlumniPositionCRUD = () => {
       header: (
         <span className="inline-flex items-center gap-1.5">
           <SortableHeader column="priority">優先度</SortableHeader>
-          <span className="tooltip" data-tip="優先度影響系統權限，3以上擁有管理權限">
-            <Info className="h-3.5 w-3.5 text-error" />
-          </span>
+          <Tooltip tip="優先度影響系統權限，3以上擁有管理權限">
+            <Info className="h-3.5 w-3.5 text-danger" />
+          </Tooltip>
         </span>
       ),
       render: (position) => renderPriorityBadge(position.priority),
@@ -291,33 +289,33 @@ const AlumniPositionCRUD = () => {
       />
 
       {/* 功能說明 */}
-      <div className="mb-4 flex items-start gap-3 rounded-2xl border border-info/30 bg-info/5 p-4">
-        <Info className="mt-0.5 h-5 w-5 shrink-0 text-info" />
+      <div className="mb-4 flex items-start gap-3 rounded-card border border-notice/30 bg-notice-soft p-4">
+        <Info className="mt-0.5 h-5 w-5 shrink-0 text-notice" />
         <div className="text-sm">
-          <p className="font-semibold text-base-content">職稱管理功能說明</p>
-          <p className="mt-1 text-base-content/70">
+          <p className="font-semibold text-fg">職稱管理功能說明</p>
+          <p className="mt-1 text-fg-muted">
             此功能用於管理系友會內部職稱及設定其優先度。職稱用於區分系友會成員的角色與權限。
           </p>
         </div>
       </div>
 
       {/* 權限提醒 */}
-      <div className="mb-6 flex items-start gap-3 rounded-2xl border border-warning/40 bg-warning/5 p-4">
-        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warning" />
+      <div className="mb-6 flex items-start gap-3 rounded-card border border-warn/40 bg-warn-soft p-4">
+        <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-warn" />
         <div className="text-sm">
-          <p className="font-semibold text-base-content">權限說明重要提醒</p>
-          <p className="mt-1 text-base-content/70">系統僅設有兩種基本角色，由職稱優先度決定：</p>
+          <p className="font-semibold text-fg">權限說明重要提醒</p>
+          <p className="mt-1 text-fg-muted">系統僅設有兩種基本角色，由職稱優先度決定：</p>
           <ul className="mt-2 space-y-1.5">
             <li className="flex items-center gap-2">
               <Badge variant="error" soft={false}>1-3</Badge>
-              <span className="text-base-content/70">管理者權限 - 可使用系統管理功能</span>
+              <span className="text-fg-muted">管理者權限 - 可使用系統管理功能</span>
             </li>
             <li className="flex items-center gap-2">
               <Badge variant="neutral" soft={false}>4-10</Badge>
-              <span className="text-base-content/70">一般成員 - 僅可使用一般功能</span>
+              <span className="text-fg-muted">一般成員 - 僅可使用一般功能</span>
             </li>
           </ul>
-          <p className="mt-2 font-bold text-error">
+          <p className="mt-2 font-bold text-danger">
             請注意：優先度為 3 以上的職稱將擁有管理者權限，能夠操作管理頁面，請謹慎設定！
           </p>
         </div>
@@ -327,9 +325,9 @@ const AlumniPositionCRUD = () => {
       <Toolbar
         left={
           <div className="relative w-full sm:w-80">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-base-content/40" />
-            <input
-              className="input input-bordered w-full pl-9 pr-9"
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-subtle" />
+            <Input
+              className="w-full pl-9 pr-9"
               placeholder="搜尋職稱或優先度..."
               value={searchTerm}
               onChange={handleSearch}
@@ -341,7 +339,7 @@ const AlumniPositionCRUD = () => {
                   setSearchTerm('');
                   setFilteredPositions(positions);
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-base-content/40 hover:text-base-content"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-fg-subtle hover:text-fg"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -359,7 +357,7 @@ const AlumniPositionCRUD = () => {
       />
 
       {/* 統計列 */}
-      <div className="mt-3 flex items-center justify-between text-sm text-base-content/60">
+      <div className="mt-3 flex items-center justify-between text-sm text-fg-muted">
         <span>共 {filteredPositions.length} 筆資料{searchTerm ? `（搜尋結果）` : ''}</span>
         {searchTerm && (
           <Button
@@ -375,7 +373,7 @@ const AlumniPositionCRUD = () => {
         )}
       </div>
 
-      <AppModal
+      <Modal
         show={showModal}
         onHide={() => setShowModal(false)}
         closeOnBackdrop={false}
@@ -399,7 +397,7 @@ const AlumniPositionCRUD = () => {
           </>
         }
       >
-        <p className="mb-4 text-sm text-base-content/60">
+        <p className="mb-4 text-sm text-fg-muted">
           {isEdit ?
             '請編輯以下職稱資料，欄位標示 * 為必填項目。' :
             '請填寫職稱資料，設定系友會內部職務名稱與優先度。'
@@ -424,17 +422,18 @@ const AlumniPositionCRUD = () => {
           />
 
           {/* 優先度 */}
-          <div className="form-control w-full mb-4">
-            <label className="label pb-1">
-              <span className="label-text font-medium text-base-content">
-                優先度<span className="text-error ml-0.5">*</span>
-                <span className="tooltip ml-2" data-tip="優先度影響系統權限，3以上擁有管理權限">
-                  <Info className="inline h-3.5 w-3.5 text-error" />
-                </span>
-              </span>
-            </label>
-            <input
-              className={`input input-bordered w-full ${(!currentPosition.priority || currentPosition.priority < 1 || currentPosition.priority > 10) ? 'border-error' : ''}`}
+          <FormField
+            label={
+              <>
+                優先度<span className="text-danger ml-0.5">*</span>
+                <Tooltip className="ml-2" tip="優先度影響系統權限，3以上擁有管理權限">
+                  <Info className="inline h-3.5 w-3.5 text-danger" />
+                </Tooltip>
+              </>
+            }
+          >
+            <Input
+              invalid={!currentPosition.priority || currentPosition.priority < 1 || currentPosition.priority > 10}
               type="number"
               value={currentPosition.priority}
               onChange={(e) => {
@@ -444,26 +443,26 @@ const AlumniPositionCRUD = () => {
               min={1}
               max={10}
             />
-            <span className={`label-text-alt mt-1 ${currentPosition.priority >= 3 ? "text-error font-bold" : "text-base-content/60"}`}>
+            <span className={`text-xs ${currentPosition.priority >= 3 ? "text-danger font-bold" : "text-fg-muted"}`}>
               {currentPosition.priority >= 3
                 ? `警告：優先度${currentPosition.priority}將擁有系統管理者權限！`
                 : "範圍：1-10，優先度3以上擁有管理權限"}
             </span>
             {(!currentPosition.priority || currentPosition.priority < 1 || currentPosition.priority > 10) && (
-              <span className="label-text-alt text-error mt-1">優先度必須介於 1 至 10 之間</span>
+              <span className="text-xs text-danger">優先度必須介於 1 至 10 之間</span>
             )}
-            <div className="mt-3 rounded-xl border border-warning/40 bg-warning/5 p-3">
-              <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-base-content">
-                <AlertTriangle className="h-4 w-4 text-warning" /> 優先度權限對照表：
+            <div className="mt-3 rounded-control border border-warn/40 bg-warn-soft p-3">
+              <p className="mb-2 flex items-center gap-1.5 text-sm font-bold text-fg">
+                <AlertTriangle className="h-4 w-4 text-warn" /> 優先度權限對照表：
               </p>
               <div className="flex flex-wrap gap-2">
                 <Badge variant="error" soft={false}>4-10: 一般使用者</Badge>
                 <Badge variant="neutral" soft={false}>1-3: 管理者</Badge>
               </div>
             </div>
-          </div>
+          </FormField>
         </form>
-      </AppModal>
+      </Modal>
 
       {/* Toastify container */}
       <ToastContainer position="top-right" autoClose={3000} />

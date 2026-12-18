@@ -9,7 +9,6 @@ import logo from 'assets/logo.png';
 import Axios from 'common/Axios';
 import { clearSession, isSessionExpired, isSuperUser } from 'common/auth';
 import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 
 /**
  * 管理端專用導覽列組件
@@ -152,17 +151,17 @@ function ManagerNav() {
     return (
         <>
             <ToastContainer />
-            <nav className="fixed top-0 inset-x-0 z-[1030] w-full bg-gradient-to-r from-[#0f172a] via-[#16264a] to-[#1d4ed8] shadow-[0_4px_20px_-6px_rgba(15,23,42,0.6)] border-b border-white/10">
+            <nav className="fixed top-0 inset-x-0 z-[1030] w-full bg-surface shadow-soft border-b border-line">
                 <div className="mx-auto w-full max-w-[1400px] px-3 lg:px-6">
                     <div className="flex h-16 items-center justify-between gap-3">
                         {/* Logo 區塊：完整橫向 logo + 後台管理系統標記 */}
                         <a href="/" className="flex items-center gap-3 min-w-0 shrink group">
                             <img
                                 src={logo}
-                                className="h-9 w-auto max-w-[50vw] sm:max-w-[300px] object-contain rounded-lg bg-white px-2 py-1 shadow-sm"
+                                className="h-9 w-auto max-w-[50vw] sm:max-w-[300px] object-contain rounded-control bg-surface px-2 py-1 shadow-soft"
                                 alt="國立高雄科技大學 智慧商務系系友會"
                             />
-                            <span className="hidden lg:inline-flex items-center rounded-md bg-[#60a5fa]/15 px-2 py-0.5 text-[11px] font-medium text-[#60a5fa] whitespace-nowrap">
+                            <span className="hidden lg:inline-flex items-center rounded-chip bg-brand-soft px-2 py-0.5 text-[11px] font-medium text-brand-soft-fg whitespace-nowrap">
                                 後台管理系統
                             </span>
                         </a>
@@ -178,24 +177,24 @@ function ManagerNav() {
                                             type="button"
                                             id={group.id}
                                             onClick={() => handleDropdownToggle(group.id)}
-                                            className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 ${
+                                            className={`flex items-center gap-1.5 rounded-control px-3 py-2 text-sm font-medium transition-colors duration-fast ${
                                                 isOpen
-                                                    ? 'bg-white/15 text-white'
-                                                    : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                                                    ? 'bg-brand-soft text-brand-soft-fg'
+                                                    : 'text-fg-muted hover:bg-surface-muted hover:text-fg'
                                             }`}
                                         >
-                                            <GroupIcon className="h-4 w-4 text-[#60a5fa]" />
+                                            <GroupIcon className="h-4 w-4 text-brand" />
                                             {group.label}
-                                            <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                                            <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-calm ${isOpen ? 'rotate-180' : ''}`} />
                                         </button>
                                         {isOpen && (
-                                            <ul className="absolute right-0 top-full z-[1050] mt-2 min-w-[210px] rounded-xl border border-slate-100 bg-white p-1.5 shadow-[0_12px_30px_-8px_rgba(15,23,42,0.35)]">
+                                            <ul className="absolute right-0 top-full z-[1050] mt-2 min-w-[210px] rounded-card border border-line bg-surface p-1.5 shadow-lift">
                                                 {group.items.map((item, idx) => {
                                                     const ItemIcon = item.icon;
-                                                    const baseCls = 'flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium cursor-pointer transition-colors duration-150';
+                                                    const baseCls = 'flex items-center gap-2.5 rounded-control px-3 py-2 text-sm font-medium cursor-pointer transition-colors duration-fast';
                                                     const colorCls = item.danger
-                                                        ? 'text-red-600 hover:bg-red-50'
-                                                        : 'text-slate-700 hover:bg-[#1d4ed8]/8 hover:text-[#1d4ed8]';
+                                                        ? 'text-danger hover:bg-danger-soft'
+                                                        : 'text-fg-muted hover:bg-brand-soft hover:text-brand-soft-fg';
                                                     return (
                                                         <li key={item.href || `${group.id}-${idx}`}>
                                                             <a
@@ -203,7 +202,7 @@ function ManagerNav() {
                                                                 onClick={item.onClick || handleNavItemClick}
                                                                 className={`${baseCls} ${colorCls}`}
                                                             >
-                                                                <ItemIcon className={`h-4 w-4 ${item.danger ? 'text-red-500' : 'text-[#2563eb]'}`} />
+                                                                <ItemIcon className={`h-4 w-4 ${item.danger ? 'text-danger' : 'text-brand'}`} />
                                                                 {item.label}
                                                             </a>
                                                         </li>
@@ -222,7 +221,7 @@ function ManagerNav() {
                             aria-controls="manager-mobile-nav"
                             aria-expanded={expanded}
                             aria-label="Toggle navigation"
-                            className="min-[992px]:hidden inline-flex items-center justify-center h-10 w-10 rounded-lg text-white hover:bg-white/10 transition-colors"
+                            className="min-[992px]:hidden inline-flex items-center justify-center h-10 w-10 rounded-control text-fg hover:bg-surface-muted transition-colors"
                             onClick={() => setExpanded(!expanded)}
                         >
                             {expanded ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -233,7 +232,7 @@ function ManagerNav() {
                 {/* 手機抽屜選單 */}
                 <div
                     id="manager-mobile-nav"
-                    className={`min-[992px]:hidden overflow-hidden border-t border-white/10 transition-[max-height] duration-300 ease-in-out ${
+                    className={`min-[992px]:hidden overflow-hidden border-t border-line transition-[max-height] duration-calm ease-soft ${
                         expanded ? 'max-h-[80vh] overflow-y-auto' : 'max-h-0'
                     }`}
                 >
@@ -242,34 +241,34 @@ function ManagerNav() {
                             const GroupIcon = group.icon;
                             const isOpen = openDropdown === group.id;
                             return (
-                                <li key={group.id} className="rounded-xl bg-white/5">
+                                <li key={group.id} className="rounded-control bg-surface-muted">
                                     <button
                                         type="button"
                                         id={`mobile-${group.id}`}
                                         onClick={() => handleDropdownToggle(group.id)}
-                                        className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-3 text-sm font-medium text-white"
+                                        className="flex w-full items-center justify-between gap-2 rounded-control px-3 py-3 text-sm font-medium text-fg"
                                     >
                                         <span className="flex items-center gap-2.5">
-                                            <GroupIcon className="h-4 w-4 text-[#60a5fa]" />
+                                            <GroupIcon className="h-4 w-4 text-brand" />
                                             {group.label}
                                         </span>
-                                        <ChevronDown className={`h-4 w-4 text-slate-300 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                                        <ChevronDown className={`h-4 w-4 text-fg-subtle transition-transform duration-calm ${isOpen ? 'rotate-180' : ''}`} />
                                     </button>
                                     {isOpen && (
                                         <ul className="space-y-0.5 px-2 pb-2">
                                             {group.items.map((item, idx) => {
                                                 const ItemIcon = item.icon;
                                                 const colorCls = item.danger
-                                                    ? 'text-red-300 hover:bg-red-500/15'
-                                                    : 'text-slate-200 hover:bg-white/10';
+                                                    ? 'text-danger hover:bg-danger-soft'
+                                                    : 'text-fg-muted hover:bg-surface-sunken';
                                                 return (
                                                     <li key={item.href || `${group.id}-m-${idx}`}>
                                                         <a
                                                             href={item.href}
                                                             onClick={item.onClick || handleNavItemClick}
-                                                            className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium cursor-pointer transition-colors ${colorCls}`}
+                                                            className={`flex items-center gap-2.5 rounded-control px-3 py-2.5 text-sm font-medium cursor-pointer transition-colors ${colorCls}`}
                                                         >
-                                                            <ItemIcon className={`h-4 w-4 ${item.danger ? 'text-red-400' : 'text-[#60a5fa]'}`} />
+                                                            <ItemIcon className={`h-4 w-4 ${item.danger ? 'text-danger' : 'text-brand'}`} />
                                                             {item.label}
                                                         </a>
                                                     </li>

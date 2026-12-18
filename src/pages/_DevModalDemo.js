@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { UserPlus, Building2 } from 'lucide-react';
-import AppModal from 'components/common/AppModal';
-import { Button, Field, Spinner } from 'components/common/ui';
+import { Modal as AppModal } from 'ui';
+import { Button, Field, Spinner } from 'ui';
 
 /**
  * 開發驗收頁（非正式路由）— Node 就緒後，臨時掛到路由即可目視驗收
@@ -19,8 +19,8 @@ export default function DevModalDemo() {
   const [step, setStep] = useState(0);
 
   return (
-    <div data-theme="nkust" className="min-h-screen bg-base-200 p-10">
-      <h1 className="font-serif text-2xl font-semibold text-primary mb-6">
+    <div data-theme="nkust" className="min-h-screen bg-surface-muted p-10">
+      <h1 className="font-serif text-2xl font-semibold text-brand mb-6">
         AppModal 驗收頁
       </h1>
       <div className="flex flex-wrap gap-3">
@@ -79,7 +79,7 @@ export default function DevModalDemo() {
         size="lg"
         variant="showcase"
       >
-        <div className="flex items-center justify-center h-72 bg-gradient-to-br from-navy-600 to-navy-900 text-white">
+        <div className="flex items-center justify-center h-72 bg-gradient-to-br from-brand to-fg text-fg-on-brand">
           <Spinner size="lg" center label="（此處放展示圖／輪播）" />
         </div>
       </AppModal>
@@ -101,7 +101,7 @@ export default function DevModalDemo() {
           </>
         }
       >
-        <p className="text-base-content/80">此操作無法復原，確定要刪除嗎？</p>
+        <p className="text-fg-muted">此操作無法復原，確定要刪除嗎？</p>
       </AppModal>
     </div>
   );

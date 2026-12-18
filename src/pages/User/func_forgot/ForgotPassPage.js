@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Spinner } from 'components/common/ui';
+import { Button, Spinner, Card, Input, Alert } from 'ui';
 
 const ForgotPassword = ({ onNext }) => {
   const [email, setEmail] = useState('');
@@ -58,14 +58,14 @@ const ForgotPassword = ({ onNext }) => {
   return (
     <div className="w-full flex justify-center">
       <div className="w-full max-w-xl">
-        <div className="bg-white rounded-2xl shadow-[0_10px_40px_-12px_rgba(15,23,42,0.25)] ring-1 ring-slate-900/5 overflow-hidden">
+        <Card padding="none" className="overflow-hidden">
           {/* Header 區塊 */}
-          <div className="px-7 md:px-10 pt-9 pb-7 text-center border-b border-slate-100">
-            <h2 className="font-serif text-2xl md:text-3xl font-bold text-[#0f172a] tracking-tight">
+          <div className="px-7 md:px-10 pt-9 pb-7 text-center border-b border-line">
+            <h2 className="font-serif text-2xl md:text-3xl font-bold text-fg tracking-tight">
               忘記密碼
             </h2>
-            <span className="mt-3 mb-4 block mx-auto h-px w-12 bg-[#2563eb]/40" />
-            <p className="text-sm md:text-base text-slate-500 leading-relaxed max-w-md mx-auto">
+            <span className="mt-3 mb-4 block mx-auto h-px w-12 bg-brand/40" />
+            <p className="text-sm md:text-base text-fg-muted leading-relaxed max-w-md mx-auto">
               請輸入您的電子郵件，我們將發送重置密碼的驗證碼，確認是您本人進行密碼修正
             </p>
           </div>
@@ -73,30 +73,24 @@ const ForgotPassword = ({ onNext }) => {
           {/* 表單區塊 */}
           <div className="px-7 md:px-10 py-8">
             {error && (
-              <div className="mb-6 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <Alert variant="error" className="mb-6">
                 <span className="break-words">{error}</span>
-              </div>
+              </Alert>
             )}
 
             <form onSubmit={handleSubmit} noValidate>
               <div className="mb-7">
                 <label
-                  className="mb-2 block text-sm font-semibold text-[#0f172a]"
+                  className="mb-2 block text-sm font-semibold text-fg"
                   htmlFor="formEmail"
                 >
                   電子郵件地址
                 </label>
-                <div
-                  className={`flex items-center gap-3 rounded-xl border bg-white px-4 py-3 transition-colors focus-within:ring-2 focus-within:ring-[#1d4ed8]/30 ${
-                    showInvalid
-                      ? 'border-red-400 focus-within:border-red-400'
-                      : 'border-slate-200 focus-within:border-[#1d4ed8]'
-                  }`}
-                >
-                  <input
+                <div className="flex items-center gap-3">
+                  <Input
                     id="formEmail"
                     type="email"
-                    className="w-full bg-transparent text-sm text-[#0f172a] placeholder:text-slate-400 outline-none"
+                    invalid={!!showInvalid}
                     placeholder="example@company.com"
                     value={email}
                     onChange={handleEmailChange}
@@ -105,9 +99,9 @@ const ForgotPassword = ({ onNext }) => {
                   />
                 </div>
                 {showInvalid ? (
-                  <p className="mt-2 text-xs text-red-600">請輸入有效的電子郵件格式</p>
+                  <p className="mt-2 text-xs text-danger">請輸入有效的電子郵件格式</p>
                 ) : (
-                  <p id="emailHelpBlock" className="mt-2 text-xs text-slate-400">
+                  <p id="emailHelpBlock" className="mt-2 text-xs text-fg-subtle">
                     請輸入您註冊時使用的電子郵件地址
                   </p>
                 )}
@@ -117,7 +111,7 @@ const ForgotPassword = ({ onNext }) => {
                 variant="primary"
                 type="submit"
                 size="lg"
-                className="w-full justify-center font-semibold"
+                className="w-full font-semibold"
                 disabled={isLoading || !email || !isEmailValid}
               >
                 {isLoading ? (
@@ -133,14 +127,14 @@ const ForgotPassword = ({ onNext }) => {
               <div className="mt-7 text-center">
                 <a
                   href="/login"
-                  className="text-sm font-medium text-[#1d4ed8] hover:text-[#0f172a] transition-colors"
+                  className="text-sm font-medium text-brand hover:text-fg transition-colors"
                 >
                   返回登入頁面
                 </a>
               </div>
             </form>
           </div>
-        </div>
+        </Card>
       </div>
     </div>
   );
