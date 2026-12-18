@@ -23,16 +23,31 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
   '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
   '.woff': 'font/woff', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.webm': 'video/webm' };
 
-// 靜態伺服器 + SPA fallback（找不到實體檔就回 index.html，交給前端路由）
+// SPA fallback 一律回「乾淨的空殼」：啟動時（尚未寫入任何預渲染結果前）讀一次 build/index.html。
+// 若 fallback 回的是已預渲染的首頁，src/index.js 會走 hydrate()，其他路由內容與首頁不同 → hydration mismatch，
+// React 不會修正 mismatch 節點的 class，導致 CookieNotice 等元件被套上別的元素的 class（fixed 消失、跑到 footer 上方）。
+const SHELL_HTML = fs.readFileSync(path.join(BUILD, 'index.html'));
+if (!/<div id="root">\s*<\/div>/.test(SHELL_HTML.toString('utf8'))) {
+  console.error('build/index.html 的 #root 不是空的（已被預渲染過）。請先重新執行 vite build 再預渲染。');
+  process.exit(1);
+}
+
+// 靜態伺服器 + SPA fallback（找不到實體檔就回空殼 index.html，交給前端路由）
 const server = http.createServer((req, res) => {
   let urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   let filePath = path.join(BUILD, urlPath);
+  let isShell = false;
   try {
-    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
-      filePath = path.join(BUILD, 'index.html');
+    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile() || path.basename(filePath) === 'index.html') {
+      isShell = true;
     }
   } catch {
-    filePath = path.join(BUILD, 'index.html');
+    isShell = true;
+  }
+  if (isShell) {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    res.end(SHELL_HTML);
+    return;
   }
   const ext = path.extname(filePath).toLowerCase();
   res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
@@ -68,7 +83,9 @@ async function run() {
       ).catch(() => {});
       await sleep(400);
       rootChildren = await page.evaluate(() => document.querySelector('#root')?.children.length || 0);
-      const html = '<!DOCTYPE html>' + (await page.evaluate(() => document.documentElement.outerHTML));
+      // 預渲染用的暫時伺服器網址不可寫進正式 HTML（modulepreload / stylesheet 會被解析成 localhost:PORT），改成相對路徑。
+      const html = ('<!DOCTYPE html>' + (await page.evaluate(() => document.documentElement.outerHTML)))
+        .replaceAll(`http://localhost:${PORT}`, '');
       const outDir = route === '/' ? BUILD : path.join(BUILD, route);
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.join(outDir, 'index.html'), html);

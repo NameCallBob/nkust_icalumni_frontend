@@ -6,6 +6,7 @@
    ============================================ */
 
 :root {
+  color-scheme: light; /* 停用深色模式：原生控制項(捲軸/表單)固定淺色 */
   --color-white: #ffffff;
   /* 品牌色 (navy) */
   --color-primary: #1d4ed8;        /* navy-600 */

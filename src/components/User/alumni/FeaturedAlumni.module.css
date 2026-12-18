@@ -1,0 +1,184 @@
+/* 傑出校友／系友 輪播舞台 */
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(60% 80% at 50% 0%, rgba(96, 165, 250, 0.35) 0%, transparent 70%),
+    radial-gradient(40% 60% at 90% 100%, rgba(37, 99, 235, 0.35) 0%, transparent 70%),
+    linear-gradient(160deg, #0b1b4a 0%, #0f172a 60%, #0a1230 100%);
+  color: #fff;
+}
+
+/* 背景大字浮水印 */
+.watermark {
+  position: absolute;
+  inset: auto 0 -0.18em 0;
+  text-align: center;
+  font-family: 'Noto Serif TC', serif;
+  font-weight: 900;
+  font-size: clamp(6rem, 20vw, 15rem);
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+}
+
+/* 星點格紋 */
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(147, 197, 253, 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, #000, transparent 75%);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 75%);
+}
+
+.swiper {
+  padding: 2.5rem 0 3.5rem;
+  overflow: visible;
+}
+
+.slide {
+  width: min(78vw, 300px);
+  height: auto;
+  transition: filter 0.5s ease, opacity 0.5s ease;
+  filter: saturate(0.6) brightness(0.7);
+}
+.slide:global(.swiper-slide-active) {
+  filter: none;
+}
+
+/* 卡片 */
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4.2;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #111c3d;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.7);
+  outline: none;
+}
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  pointer-events: none;
+}
+.slide:global(.swiper-slide-active) .card {
+  box-shadow:
+    0 30px 70px -20px rgba(37, 99, 235, 0.65),
+    0 0 0 1px rgba(147, 197, 253, 0.55);
+}
+.card:focus-visible {
+  box-shadow: 0 0 0 3px #93c5fd;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: scale(1.02);
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.slide:global(.swiper-slide-active) .photo {
+  transform: scale(1.1);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 14, 38, 0.97) 0%, rgba(8, 14, 38, 0.75) 38%, rgba(8, 14, 38, 0) 70%);
+}
+
+.body {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 1.25rem 1.25rem 1.1rem;
+}
+
+/* 詳細內容：僅中心卡片展開 */
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.55s ease, opacity 0.5s ease 0.1s;
+}
+.more > div {
+  overflow: hidden;
+}
+.slide:global(.swiper-slide-active) .more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* 金線 */
+.rule {
+  width: 2.25rem;
+  height: 2px;
+  margin-bottom: 0.75rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #93c5fd, #2563eb);
+  transition: width 0.6s ease;
+}
+.slide:global(.swiper-slide-active) .rule {
+  width: 3.75rem;
+}
+
+/* 導覽按鈕 */
+.nav {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  transition: background 0.25s, transform 0.25s, border-color 0.25s;
+}
+.nav:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+  transform: scale(1.06);
+}
+.nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* 自動播放進度條 */
+.progress {
+  position: relative;
+  height: 2px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+.progressBar {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: linear-gradient(90deg, #93c5fd, #3b82f6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo, .slide, .more, .rule { transition: none; }
+}

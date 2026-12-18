@@ -20,13 +20,13 @@
 export const generateEducationalOrganizationSchema = (customData = {}) => ({
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
-  "@id": "https://nkusticalumni.org/#educational-organization",
+  "@id": "https://aaic.nkust.edu.tw/#educational-organization",
   "name": "國立高雄科技大學智慧商務系",
   "alternateName": ["NKUST智慧商務系", "智商系", "NKUST IC Department", "高科大智商系"],
-  "url": "https://nkusticalumni.org/",
+  "url": "https://aaic.nkust.edu.tw/",
   "logo": {
     "@type": "ImageObject",
-    "url": "https://nkusticalumni.org/logo.png",
+    "url": "https://aaic.nkust.edu.tw/logo.png",
     "width": 200,
     "height": 200
   },
@@ -100,19 +100,19 @@ export const generateEducationalOrganizationSchema = (customData = {}) => ({
 export const generateOrganizationSchema = (customData = {}) => ({
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "http://nkusticalumni.org/#organization",
+  "@id": "https://aaic.nkust.edu.tw/#organization",
   "name": "國立高雄科技大學智慧商務系系友會",
   "alternateName": "NKUST IC Alumni Association",
-  "url": "http://nkusticalumni.org/",
+  "url": "https://aaic.nkust.edu.tw/",
   "logo": {
     "@type": "ImageObject",
-    "@id": "http://nkusticalumni.org/#logo",
-    "url": "http://nkusticalumni.org/logo.png",
-    "contentUrl": "http://nkusticalumni.org/logo.png",
+    "@id": "https://aaic.nkust.edu.tw/#logo",
+    "url": "https://aaic.nkust.edu.tw/logo.png",
+    "contentUrl": "https://aaic.nkust.edu.tw/logo.png",
     "caption": "國立高雄科技大學智慧商務系系友會"
   },
   "image": {
-    "@id": "http://nkusticalumni.org/#logo"
+    "@id": "https://aaic.nkust.edu.tw/#logo"
   },
   "description": "國立高雄科技大學智慧商務系系友會，連結系友、分享商務資源的優質平台",
   "address": {
@@ -138,19 +138,19 @@ export const generateOrganizationSchema = (customData = {}) => ({
 export const generateWebSiteSchema = () => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "http://nkusticalumni.org/#website",
-  "url": "http://nkusticalumni.org/",
+  "@id": "https://aaic.nkust.edu.tw/#website",
+  "url": "https://aaic.nkust.edu.tw/",
   "name": "國立高雄科技大學智慧商務系系友會",
   "description": "國立高雄科技大學智慧商務系系友會官方網站",
   "publisher": {
-    "@id": "http://nkusticalumni.org/#organization"
+    "@id": "https://aaic.nkust.edu.tw/#organization"
   },
   "potentialAction": [
     {
       "@type": "SearchAction",
       "target": {
         "@type": "EntryPoint",
-        "urlTemplate": "http://nkusticalumni.org/search?q={search_term_string}"
+        "urlTemplate": "https://aaic.nkust.edu.tw/search?q={search_term_string}"
       },
       "query-input": {
         "@type": "PropertyValueSpecification",
@@ -169,12 +169,12 @@ export const generateWebSiteSchema = () => ({
 export const generateBreadcrumbSchema = (items) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "http://nkusticalumni.org/#breadcrumb",
+  "@id": "https://aaic.nkust.edu.tw/#breadcrumb",
   "itemListElement": items.map((item, index) => ({
     "@type": "ListItem",
     "position": index + 1,
     "name": item.name,
-    "item": item.url || `http://nkusticalumni.org${item.path}`
+    "item": item.url || `https://aaic.nkust.edu.tw${item.path}`
   }))
 });
 
@@ -187,7 +187,7 @@ export const generateArticleSchema = (article) => ({
   "@type": "Article",
   "headline": article.title,
   "description": article.description,
-  "image": article.image || "http://nkusticalumni.org/og-image.jpg",
+  "image": article.image || "https://aaic.nkust.edu.tw/og-image.jpg",
   "datePublished": article.publishedDate,
   "dateModified": article.modifiedDate || article.publishedDate,
   "author": {
@@ -199,7 +199,7 @@ export const generateArticleSchema = (article) => ({
     "name": "國立高雄科技大學智慧商務系系友會",
     "logo": {
       "@type": "ImageObject",
-      "url": "http://nkusticalumni.org/logo.png"
+      "url": "https://aaic.nkust.edu.tw/logo.png"
     }
   },
   "mainEntityOfPage": {
@@ -237,11 +237,11 @@ export const generateEventSchema = (event) => ({
       "addressCountry": "TW"
     }
   },
-  "image": event.image || "http://nkusticalumni.org/og-image.jpg",
+  "image": event.image || "https://aaic.nkust.edu.tw/og-image.jpg",
   "organizer": {
     "@type": "Organization",
     "name": "國立高雄科技大學智慧商務系系友會",
-    "url": "https://nkusticalumni.org/"
+    "url": "https://aaic.nkust.edu.tw/"
   }
 });
 
@@ -421,20 +421,20 @@ export const NKUST_IC_DEFAULT_FAQS = [
 export const generateLocalBusinessSchema = (customData = {}) => ({
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
-  "@id": "https://nkusticalumni.org/#local-business",
+  "@id": "https://aaic.nkust.edu.tw/#local-business",
   "name": "國立高雄科技大學智慧商務系系友會",
   "alternateName": ["NKUST IC Alumni Association", "智商系友會", "高科大智商系友會"],
   "description": "國立高雄科技大學智慧商務系系友會，提供系友聯誼、職涯發展、產學合作等專業服務的本地組織。",
-  "image": "https://nkusticalumni.org/og-image.jpg",
+  "image": "https://aaic.nkust.edu.tw/og-image.jpg",
   "logo": {
     "@type": "ImageObject",
-    "url": "https://nkusticalumni.org/logo.png",
+    "url": "https://aaic.nkust.edu.tw/logo.png",
     "width": 200,
     "height": 200
   },
   "telephone": "+886-7-381-4526",
   "email": "alumni@nkusticalumni.org",
-  "url": "https://nkusticalumni.org/",
+  "url": "https://aaic.nkust.edu.tw/",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "建工路415號",
@@ -519,7 +519,7 @@ export const generateCourseSchema = (course) => ({
   "provider": {
     "@type": "EducationalOrganization",
     "name": "國立高雄科技大學智慧商務系",
-    "url": "https://nkusticalumni.org/"
+    "url": "https://aaic.nkust.edu.tw/"
   },
   "courseCode": course.courseCode,
   "educationalLevel": course.level || "UndergraduateLevel",
@@ -588,7 +588,7 @@ export const generateAlumniPersonSchema = (person) => ({
   "memberOf": {
     "@type": "Organization",
     "name": "國立高雄科技大學智慧商務系系友會",
-    "url": "https://nkusticalumni.org/"
+    "url": "https://aaic.nkust.edu.tw/"
   },
   "knowsAbout": person.expertise ? person.expertise.map(skill => ({
     "@type": "Thing",

@@ -59,6 +59,10 @@ module.exports = {
   plugins: [require('daisyui')],
   daisyui: {
     logs: false,
+    // 本站只有亮色主題（白底為主）。DaisyUI 預設會在系統為深色模式時自動套用 dark 主題的
+    // --fallback-* 變數，導致 text-base-content 變白字、但頁面仍是 bg-white → 文字看不見。
+    // 關閉深色自動切換，確保任何裝置/瀏覽器深色模式下都維持 nkust 亮色主題。
+    darkTheme: false,
     themes: [
       {
         nkust: {

@@ -150,7 +150,7 @@ describe('generateOpenGraphTags', () => {
   it('沒有指定圖片時使用預設 og:image', () => {
     // 社群分享沒有圖等於點擊率砍半，預設圖是必要的保底。
     const tags = generateOpenGraphTags({ title: 'T', description: 'D', url: 'https://x.test' });
-    expect(tags['og:image']).toBe('https://nkusticalumni.org/og-image.jpg');
+    expect(tags['og:image']).toBe('https://aaic.nkust.edu.tw/og-image.jpg');
   });
 
   it('locale 固定為 zh_TW', () => {
@@ -204,20 +204,20 @@ describe('isAbsoluteUrl', () => {
 
 describe('generateCanonicalUrl', () => {
   it('相對路徑會被補上站台網域', () => {
-    expect(generateCanonicalUrl('/alumni')).toBe('https://nkusticalumni.org/alumni');
+    expect(generateCanonicalUrl('/alumni')).toBe('https://aaic.nkust.edu.tw/alumni');
   });
 
   it('缺少開頭斜線時自動補上', () => {
-    expect(generateCanonicalUrl('alumni')).toBe('https://nkusticalumni.org/alumni');
+    expect(generateCanonicalUrl('alumni')).toBe('https://aaic.nkust.edu.tw/alumni');
   });
 
   it('移除尾端斜線，避免同一頁產生兩個 canonical', () => {
     // /alumni 與 /alumni/ 若同時存在 canonical，搜尋引擎會判定為重複內容。
-    expect(generateCanonicalUrl('/alumni/')).toBe('https://nkusticalumni.org/alumni');
+    expect(generateCanonicalUrl('/alumni/')).toBe('https://aaic.nkust.edu.tw/alumni');
   });
 
   it('根路徑保留斜線', () => {
-    expect(generateCanonicalUrl('/')).toBe('https://nkusticalumni.org/');
+    expect(generateCanonicalUrl('/')).toBe('https://aaic.nkust.edu.tw/');
   });
 
   it('已是絕對網址時原樣回傳', () => {
@@ -229,10 +229,10 @@ describe('generateShareUrl', () => {
   it('對 URL 與標題做百分比編碼', () => {
     // 沒編碼的話，標題裡的 & 或中文會把分享連結整個打斷。
     const url = generateShareUrl('facebook', {
-      url: 'https://nkusticalumni.org/article/1',
+      url: 'https://aaic.nkust.edu.tw/article/1',
       title: '公告 & 通知',
     });
-    expect(url).toContain(encodeURIComponent('https://nkusticalumni.org/article/1'));
+    expect(url).toContain(encodeURIComponent('https://aaic.nkust.edu.tw/article/1'));
     expect(url).not.toContain(' ');
   });
 });

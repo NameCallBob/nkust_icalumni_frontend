@@ -8,6 +8,7 @@ import Footer from 'components/User/UserFooter';
 import GoogleAnalyticsWrapper from 'GA';
 import PosterModal from 'components/User/Home/PosterModal';
 import CookieNotice from 'components/common/CookieNotice';
+import ScrollManager from 'components/common/ScrollManager';
 import "./App.css"
 
 // 核心導航組件 - 立即載入
@@ -65,6 +66,7 @@ function App() {
     <ErrorBoundary>
       <PageLoader />
       <Router>
+        <ScrollManager />
         <GoogleAnalyticsWrapper>
           <PosterModal />
           <Suspense fallback={<SkeletonPage />}>

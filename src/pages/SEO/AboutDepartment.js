@@ -32,7 +32,7 @@ const AboutDepartment = () => {
         <meta property="og:type" content="website" />
         <meta property="og:title" content="系所介紹 | 國立高雄科技大學智慧商務系" />
         <meta property="og:description" content="深入了解智慧商務系的教育理念、課程特色與學習環境" />
-        <meta property="og:url" content="https://nkusticalumni.org/about-department" />
+        <meta property="og:url" content="https://aaic.nkust.edu.tw/about-department" />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
@@ -46,7 +46,7 @@ const AboutDepartment = () => {
             "@type": "EducationalOrganization",
             "name": "國立高雄科技大學智慧商務系",
             "description": "專注培育智慧商務、電子商務與數位創新專業人才的優質科系",
-            "url": "https://nkusticalumni.org/about-department",
+            "url": "https://aaic.nkust.edu.tw/about-department",
             "address": {
               "@type": "PostalAddress",
               "addressCountry": "TW",
@@ -78,7 +78,7 @@ const AboutDepartment = () => {
           })}
         </script>
 
-        <link rel="canonical" href="https://nkusticalumni.org/about-department" />
+        <link rel="canonical" href="https://aaic.nkust.edu.tw/about-department" />
       </Helmet>
 
       <div className="bg-white">

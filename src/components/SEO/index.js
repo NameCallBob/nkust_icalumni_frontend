@@ -45,7 +45,7 @@ export const createSchemaConfig = {
   homepage: (data = {}) => ({
     pageType: PAGE_TYPES.HOMEPAGE,
     pageData: {
-      breadcrumbs: [{ name: '首頁', url: 'https://nkusticalumni.org/' }],
+      breadcrumbs: [{ name: '首頁', url: 'https://aaic.nkust.edu.tw/' }],
       ...data
     }
   }),
@@ -55,7 +55,7 @@ export const createSchemaConfig = {
     pageType: PAGE_TYPES.ABOUT_DEPARTMENT,
     pageData: {
       breadcrumbs: [
-        { name: '首頁', url: 'https://nkusticalumni.org/' },
+        { name: '首頁', url: 'https://aaic.nkust.edu.tw/' },
         { name: '關於智慧商務系', path: '/about/department' }
       ],
       organizationData: {
@@ -72,7 +72,7 @@ export const createSchemaConfig = {
     pageType: PAGE_TYPES.ABOUT_ALUMNI,
     pageData: {
       breadcrumbs: [
-        { name: '首頁', url: 'https://nkusticalumni.org/' },
+        { name: '首頁', url: 'https://aaic.nkust.edu.tw/' },
         { name: '關於系友會', path: '/about/alumni' }
       ],
       businessData: {
@@ -89,7 +89,7 @@ export const createSchemaConfig = {
     pageType: PAGE_TYPES.EVENT_DETAIL,
     pageData: {
       breadcrumbs: [
-        { name: '首頁', url: 'https://nkusticalumni.org/' },
+        { name: '首頁', url: 'https://aaic.nkust.edu.tw/' },
         { name: '活動資訊', path: '/events' },
         { name: eventData.name, path: `/events/${eventData.id}` }
       ],
@@ -103,7 +103,7 @@ export const createSchemaConfig = {
     pageType: PAGE_TYPES.EVENT_LIST,
     pageData: {
       breadcrumbs: [
-        { name: '首頁', url: 'https://nkusticalumni.org/' },
+        { name: '首頁', url: 'https://aaic.nkust.edu.tw/' },
         { name: '活動資訊', path: '/events' }
       ],
       events,
@@ -116,7 +116,7 @@ export const createSchemaConfig = {
     pageType: PAGE_TYPES.COURSE_DETAIL,
     pageData: {
       breadcrumbs: [
-        { name: '首頁', url: 'https://nkusticalumni.org/' },
+        { name: '首頁', url: 'https://aaic.nkust.edu.tw/' },
         { name: '課程資訊', path: '/courses' },
         { name: courseData.name, path: `/courses/${courseData.id}` }
       ],
@@ -130,7 +130,7 @@ export const createSchemaConfig = {
     pageType: PAGE_TYPES.PERSON_PROFILE,
     pageData: {
       breadcrumbs: [
-        { name: '首頁', url: 'https://nkusticalumni.org/' },
+        { name: '首頁', url: 'https://aaic.nkust.edu.tw/' },
         { name: '系友風采', path: '/alumni' },
         { name: personData.name, path: `/alumni/${personData.id}` }
       ],
@@ -144,7 +144,7 @@ export const createSchemaConfig = {
     pageType: PAGE_TYPES.FACULTY_PROFILE,
     pageData: {
       breadcrumbs: [
-        { name: '首頁', url: 'https://nkusticalumni.org/' },
+        { name: '首頁', url: 'https://aaic.nkust.edu.tw/' },
         { name: '師資介紹', path: '/faculty' },
         { name: facultyData.name, path: `/faculty/${facultyData.id}` }
       ],
@@ -158,7 +158,7 @@ export const createSchemaConfig = {
     pageType: PAGE_TYPES.ARTICLE,
     pageData: {
       breadcrumbs: [
-        { name: '首頁', url: 'https://nkusticalumni.org/' },
+        { name: '首頁', url: 'https://aaic.nkust.edu.tw/' },
         { name: '最新消息', path: '/news' },
         { name: articleData.title, path: `/news/${articleData.id}` }
       ],
@@ -172,7 +172,7 @@ export const createSchemaConfig = {
     pageType: PAGE_TYPES.SEARCH_RESULTS,
     pageData: {
       breadcrumbs: [
-        { name: '首頁', url: 'https://nkusticalumni.org/' },
+        { name: '首頁', url: 'https://aaic.nkust.edu.tw/' },
         { name: '搜尋結果', path: '/search' }
       ],
       searchQuery,
@@ -206,7 +206,7 @@ export const SCHEMA_TEMPLATES = {
     },
     memberOf: {
       name: "國立高雄科技大學智慧商務系系友會",
-      url: "https://nkusticalumni.org/"
+      url: "https://aaic.nkust.edu.tw/"
     },
     keywords: NKUST_IC_KEYWORDS.ALUMNI
   },
@@ -215,7 +215,7 @@ export const SCHEMA_TEMPLATES = {
   NKUST_IC_COURSE: {
     provider: {
       name: "國立高雄科技大學智慧商務系",
-      url: "https://nkusticalumni.org/"
+      url: "https://aaic.nkust.edu.tw/"
     },
     inLanguage: "zh-TW",
     keywords: NKUST_IC_KEYWORDS.TECHNOLOGY
@@ -226,7 +226,7 @@ export const SCHEMA_TEMPLATES = {
     organizer: {
       type: "Organization",
       name: "國立高雄科技大學智慧商務系系友會",
-      url: "https://nkusticalumni.org/"
+      url: "https://aaic.nkust.edu.tw/"
     },
     location: {
       name: "國立高雄科技大學",

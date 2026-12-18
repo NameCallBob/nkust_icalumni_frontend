@@ -37,7 +37,7 @@ const ICDepartmentLanding = () => {
         <meta property="og:type" content="website" />
         <meta property="og:title" content="智商系 | 高科大智商系系友會 - 智慧商務與創新科技的搖籃" />
         <meta property="og:description" content="智商系專注培育智慧商務人才，系友會提供完整校友網絡與職涯發展支援" />
-        <meta property="og:url" content="https://nkusticalumni.org/ic-department" />
+        <meta property="og:url" content="https://aaic.nkust.edu.tw/ic-department" />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
@@ -51,7 +51,7 @@ const ICDepartmentLanding = () => {
             "@type": "EducationalOrganization",
             "name": "國立高雄科技大學智慧商務系",
             "alternateName": ["智商系", "智慧商務系", "高科大智商系"],
-            "url": "https://nkusticalumni.org/ic-department",
+            "url": "https://aaic.nkust.edu.tw/ic-department",
             "description": "智商系專注培育智慧商務、電子商務與數位創新人才",
             "address": {
               "@type": "PostalAddress",
@@ -66,7 +66,7 @@ const ICDepartmentLanding = () => {
           })}
         </script>
 
-        <link rel="canonical" href="https://nkusticalumni.org/ic-department" />
+        <link rel="canonical" href="https://aaic.nkust.edu.tw/ic-department" />
       </Helmet>
 
       <div className="w-full bg-white">

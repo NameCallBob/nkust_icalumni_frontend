@@ -10,7 +10,7 @@ const CourseSchema = ({
   description,
   provider = {
     name: "國立高雄科技大學智慧商務系",
-    url: "https://nkusticalumni.org/"
+    url: "https://aaic.nkust.edu.tw/"
   },
   courseCode = null,
   courseMode = "blended", // online, onsite, blended
@@ -173,7 +173,7 @@ export const EducationalProgramSchema = ({
   description,
   provider = {
     name: "國立高雄科技大學智慧商務系",
-    url: "https://nkusticalumni.org/"
+    url: "https://aaic.nkust.edu.tw/"
   },
   programType = "BachelorDegree", // BachelorDegree, MasterDegree, Certificate, Diploma
   numberOfCredits = null,

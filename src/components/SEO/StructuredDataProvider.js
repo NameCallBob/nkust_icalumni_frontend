@@ -20,19 +20,19 @@ const StructuredDataProvider = ({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": "https://nkusticalumni.org/#website",
-    "url": "https://nkusticalumni.org/",
+    "@id": "https://aaic.nkust.edu.tw/#website",
+    "url": "https://aaic.nkust.edu.tw/",
     "name": "國立高雄科技大學智慧商務系系友會",
     "description": "國立高雄科技大學智慧商務系系友會官方網站，提供系友服務、活動資訊、職涯發展與產學合作平台",
     "publisher": {
-      "@id": "https://nkusticalumni.org/#alumni-organization"
+      "@id": "https://aaic.nkust.edu.tw/#alumni-organization"
     },
     "potentialAction": [
       {
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://nkusticalumni.org/search?q={search_term_string}"
+          "urlTemplate": "https://aaic.nkust.edu.tw/search?q={search_term_string}"
         },
         "query-input": {
           "@type": "PropertyValueSpecification",
@@ -53,12 +53,12 @@ const StructuredDataProvider = ({
       "@type": "ListItem",
       "position": index + 1,
       "name": item.name,
-      "item": item.url || `https://nkusticalumni.org${item.path}`
+      "item": item.url || `https://aaic.nkust.edu.tw${item.path}`
     })) : [{
       "@type": "ListItem",
       "position": 1,
       "name": "首頁",
-      "item": "https://nkusticalumni.org/"
+      "item": "https://aaic.nkust.edu.tw/"
     }]
   };
 
@@ -235,7 +235,7 @@ const StructuredDataProvider = ({
             "@type": "Article",
             "headline": pageData.articleData.title,
             "description": pageData.articleData.description,
-            "image": pageData.articleData.image || "https://nkusticalumni.org/og-image.jpg",
+            "image": pageData.articleData.image || "https://aaic.nkust.edu.tw/og-image.jpg",
             "datePublished": pageData.articleData.publishedDate,
             "dateModified": pageData.articleData.modifiedDate || pageData.articleData.publishedDate,
             "author": {
@@ -247,7 +247,7 @@ const StructuredDataProvider = ({
               "name": "國立高雄科技大學智慧商務系系友會",
               "logo": {
                 "@type": "ImageObject",
-                "url": "https://nkusticalumni.org/logo.png"
+                "url": "https://aaic.nkust.edu.tw/logo.png"
               }
             },
             "mainEntityOfPage": {

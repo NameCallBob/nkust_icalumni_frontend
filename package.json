@@ -2,7 +2,7 @@
   "name": "nkust_icalumni",
   "version": "0.1.0",
   "private": false,
-  "homepage": "https://nkusticalumni.org/",
+  "homepage": "https://aaic.nkust.edu.tw/",
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",

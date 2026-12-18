@@ -13,6 +13,15 @@ import {
 import { handleImageError, getImageSrc } from '../../utils/imageDefaults';
 import { Badge, EmptyState, Button } from 'components/common/ui';
 
+// 後端回傳 industry 為物件、職位為 positions、日期為 created_at_formatted，
+// 這裡統一補上畫面與排序使用的欄位。
+const normalizeCompany = (c) => ({
+  ...c,
+  industry_title: c.industry_title || c.industry?.title || '',
+  position: c.position || c.positions || '',
+  created_at: c.created_at || c.created_at_formatted || '',
+});
+
 const Search = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -106,9 +115,10 @@ const Search = () => {
           setSearchResults([]);
           setFilteredResults([]);
         } else {
+          const results = res.data.results.map(normalizeCompany);
           setShowNoResults(false);
-          setSearchResults(res.data.results);
-          setFilteredResults(res.data.results);
+          setSearchResults(results);
+          setFilteredResults(results);
         }
       })
       .catch((error) => {
@@ -126,10 +136,10 @@ const Search = () => {
     let sorted = [...searchResults];
     switch (sortOption) {
       case 'newest':
-        sorted.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        sorted.sort((a, b) => (new Date(b.created_at) - new Date(a.created_at)) || (b.id - a.id));
         break;
       case 'oldest':
-        sorted.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+        sorted.sort((a, b) => (new Date(a.created_at) - new Date(b.created_at)) || (a.id - b.id));
         break;
       case 'nameAsc':
         sorted.sort((a, b) => a.name.localeCompare(b.name));

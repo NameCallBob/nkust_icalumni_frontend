@@ -320,7 +320,7 @@ const AlumniListPage = () => {
                                 <div className="mt-1 h-0.5 w-10 rounded-full bg-primary/60" />
                             </div>
                         </div>
-                        <FeaturedAlumni featuredAlumni={featuredSchool} />
+                        <FeaturedAlumni featuredAlumni={featuredSchool} watermark="校友" />
                     </motion.div>
                 )}
 
@@ -338,7 +338,7 @@ const AlumniListPage = () => {
                                 <div className="mt-1 h-0.5 w-10 rounded-full bg-primary/60" />
                             </div>
                         </div>
-                        <FeaturedAlumni featuredAlumni={featured} />
+                        <FeaturedAlumni featuredAlumni={featured} watermark="系友" />
                     </motion.div>
                 )}
 

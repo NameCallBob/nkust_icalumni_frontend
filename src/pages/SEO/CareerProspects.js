@@ -36,7 +36,7 @@ const CareerProspects = () => {
         <meta property="og:type" content="website" />
         <meta property="og:title" content="智慧商務系就業前景 | 智商系職涯發展機會" />
         <meta property="og:description" content="探索智慧商務系畢業生的豐富就業前景，高薪就業與創業機會等你來發掘" />
-        <meta property="og:url" content="https://nkusticalumni.org/career-prospects" />
+        <meta property="og:url" content="https://aaic.nkust.edu.tw/career-prospects" />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
@@ -50,7 +50,7 @@ const CareerProspects = () => {
             "@type": "WebPage",
             "name": "智慧商務系就業前景",
             "description": "智慧商務系畢業生就業前景分析，包含職業選擇、薪資水準與發展機會",
-            "url": "https://nkusticalumni.org/career-prospects",
+            "url": "https://aaic.nkust.edu.tw/career-prospects",
             "mainEntity": {
               "@type": "EducationalOccupationalProgram",
               "name": "智慧商務系職涯發展",
@@ -70,7 +70,7 @@ const CareerProspects = () => {
           })}
         </script>
 
-        <link rel="canonical" href="https://nkusticalumni.org/career-prospects" />
+        <link rel="canonical" href="https://aaic.nkust.edu.tw/career-prospects" />
       </Helmet>
 
       <div className="w-full bg-white">

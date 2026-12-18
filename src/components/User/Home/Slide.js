@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import Axios from "common/Axios";
 import AppModal from "components/common/AppModal";
-import { SkeletonImage } from "components/common/skeleton";
+import { Skeleton } from "components/common/skeleton";
 import { handleImageError, getImageSrc } from "../../../utils/imageDefaults";
 
 /**
@@ -250,7 +250,12 @@ function Slide() {
   return (
     <div className="w-full enhanced-slide-container">
       {loading ? (
-        <SkeletonImage ratio="16 / 9" className="max-h-[70vh]" />
+        // 高度必須與 .slide-image-container-v2 完全一致，資料回來時才不會跳動
+        <Skeleton
+          rounded={isMobile ? "rounded-xl" : "rounded-[20px]"}
+          className="w-full"
+          style={{ height: isMobile ? "40vh" : "650px" }}
+        />
       ) : (
         <>
           <Swiper

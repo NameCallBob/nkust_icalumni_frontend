@@ -1,60 +1,38 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useMemo, useRef, useState, useEffect } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Autoplay, EffectCoverflow, Keyboard, A11y } from 'swiper/modules';
+import { ChevronLeft, ChevronRight, ArrowUpRight, Quote } from 'lucide-react';
+import 'swiper/css';
+import 'swiper/css/effect-coverflow';
 import { handleImageError, getImageSrc } from '../../../utils/imageDefaults';
-import { EmptyState, Button } from '../../common/ui';
+import { EmptyState } from '../../common/ui';
+import styles from './FeaturedAlumni.module.css';
 
-const FeaturedAlumni = ({ featuredAlumni }) => {
-    const itemsPerPage = 6;
-    const [currentPage, setCurrentPage] = useState(1);
+const AUTOPLAY_MS = 5000;
+const pad = (n) => String(n).padStart(2, '0');
 
-    // 計算分頁的範圍
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    const currentAlumni = featuredAlumni.slice(startIndex, startIndex + itemsPerPage);
-    const totalPages = Math.ceil(featuredAlumni.length / itemsPerPage);
+const FeaturedAlumni = ({ featuredAlumni, watermark = '傑出' }) => {
+    const swiperRef = useRef(null);
+    const [active, setActive] = useState(0);
+    const [paused, setPaused] = useState(false);
+    const [reduceMotion, setReduceMotion] = useState(false);
 
-    // 處理頁面切換
-    const handleNextPage = () => {
-        if (currentPage < totalPages) {
-            setCurrentPage(currentPage + 1);
-        }
-    };
+    // 依 sort_order 排序（由小到大）
+    const alumni = useMemo(
+        () => [...(featuredAlumni || [])].sort((a, b) => (a.sort_order ?? 999) - (b.sort_order ?? 999)),
+        [featuredAlumni]
+    );
 
-    const handlePreviousPage = () => {
-        if (currentPage > 1) {
-            setCurrentPage(currentPage - 1);
-        }
-    };
+    useEffect(() => {
+        const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+        if (!mq) return undefined;
+        setReduceMotion(mq.matches);
+        const onChange = (e) => setReduceMotion(e.matches);
+        mq.addEventListener?.('change', onChange);
+        return () => mq.removeEventListener?.('change', onChange);
+    }, []);
 
-    // 動畫變體
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2
-            }
-        }
-    };
-
-    const cardVariants = {
-        hidden: {
-            opacity: 0,
-            y: 50,
-            scale: 0.9
-        },
-        visible: {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            transition: {
-                type: "spring",
-                stiffness: 100,
-                damping: 15
-            }
-        }
-    };
-
-    if (!featuredAlumni || featuredAlumni.length === 0) {
+    if (alumni.length === 0) {
         return (
             <EmptyState
                 title="目前沒有傑出系友資料"
@@ -63,121 +41,126 @@ const FeaturedAlumni = ({ featuredAlumni }) => {
         );
     }
 
+    const total = alumni.length;
+    const autoplay = total > 1 && !reduceMotion;
+    const go = (alumnus) => {
+        window.location.href = `/alumni/${alumnus.member}`;
+    };
+
     return (
-        <div className="w-full">
-            <AnimatePresence mode="wait">
-                <motion.div
-                    key={currentPage}
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                    exit="hidden"
-                >
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        {currentAlumni.map((alumni) => (
-                            <motion.div
-                                key={alumni.id}
-                                variants={cardVariants}
-                                whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                                onClick={() => (window.location.href = `/alumni/${alumni.member}`)}
-                                className="group relative cursor-pointer overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm card-lift"
-                            >
-                                {/* 金色榮耀邊條 */}
-                                <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-[#2563eb] via-[#60a5fa] to-[#2563eb]" />
+        <section
+            className={styles.stage}
+            aria-roledescription="carousel"
+            aria-label="傑出人物輪播"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+        >
+            <div className={styles.grid} aria-hidden="true" />
+            <div className={styles.watermark} aria-hidden="true">{watermark}</div>
 
-                                <div className="flex items-stretch gap-4 p-4 pl-6 sm:gap-6 sm:p-6 sm:pl-8">
-                                    {/* 圖片區域 - 左側 */}
-                                    <div className="shrink-0">
-                                        <div className="relative h-24 w-24 overflow-hidden rounded-xl ring-2 ring-[#2563eb]/30 shadow-md sm:h-28 sm:w-28">
-                                            <img
-                                                src={getImageSrc(alumni.photo, 'avatar')}
-                                                alt={alumni.name}
-                                                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                                onError={(e) => handleImageError(e, 'avatar')}
-                                            />
-                                            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f172a]/30 to-transparent" />
-                                        </div>
-                                    </div>
+            <Swiper
+                className={styles.swiper}
+                modules={[Autoplay, EffectCoverflow, Keyboard, A11y]}
+                effect="coverflow"
+                coverflowEffect={{ rotate: 0, stretch: 0, depth: 160, modifier: 1.2, slideShadows: false }}
+                centeredSlides
+                slidesPerView="auto"
+                spaceBetween={20}
+                grabCursor
+                keyboard={{ enabled: true }}
+                speed={800}
+                rewind
+                autoplay={autoplay ? { delay: AUTOPLAY_MS, disableOnInteraction: false, pauseOnMouseEnter: true } : false}
+                onSwiper={(s) => { swiperRef.current = s; }}
+                onSlideChange={(s) => setActive(s.realIndex)}
+                a11y={{ prevSlideMessage: '上一位', nextSlideMessage: '下一位' }}
+            >
+                {alumni.map((a, i) => (
+                    <SwiperSlide key={a.id ?? i} className={styles.slide}>
+                        <article
+                            className={styles.card}
+                            role="link"
+                            tabIndex={0}
+                            aria-label={`${a.name}，查看詳細資訊`}
+                            onClick={() => (i === active ? go(a) : swiperRef.current?.slideTo(i))}
+                            onKeyDown={(e) => { if (e.key === 'Enter') go(a); }}
+                        >
+                            <img
+                                src={getImageSrc(a.photo, 'avatar')}
+                                alt={a.name}
+                                className={styles.photo}
+                                loading={i < 3 ? 'eager' : 'lazy'}
+                                draggable={false}
+                                onError={(e) => handleImageError(e, 'avatar')}
+                            />
+                            <div className={styles.shade} />
 
-                                    {/* 內容區域 - 右側 */}
-                                    <div className="flex min-w-0 flex-1 flex-col">
-                                        <div className="min-w-0 flex-1 pr-8">
-                                            <h3 className="font-serif text-lg font-bold text-[#1d4ed8] sm:text-xl truncate">
-                                                {alumni.name}
-                                            </h3>
-                                            <div className="mt-1 inline-flex max-w-full items-center rounded-md bg-[#1d4ed8]/5 px-2 py-0.5 text-sm font-medium text-[#1d4ed8]/80">
-                                                <span className="truncate">{alumni?.position?.title || '職位未提供'}</span>
-                                            </div>
+                            <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-black/30 px-2.5 py-1 font-mono text-[11px] tracking-widest text-white/80 backdrop-blur">
+                                {pad(i + 1)}
+                            </span>
 
-                                            {alumni.achievements && (
-                                                <div className="mt-3 flex items-start gap-2 text-sm text-slate-600">
-                                                    <span className="break-words line-clamp-2">{alumni.achievements}</span>
-                                                </div>
-                                            )}
+                            <div className={styles.body}>
+                                <div className={styles.rule} />
+                                <h3 className="font-serif text-2xl font-bold tracking-wide text-white">{a.name}</h3>
+                                <p className="mt-1 truncate text-sm font-medium text-sky-200">
+                                    {a?.position?.title || '職位未提供'}
+                                </p>
 
-                                            {alumni.highlight && (
-                                                <div className="mt-2 flex items-start gap-2 text-sm italic text-slate-500">
-                                                    <span className="break-words line-clamp-2">{alumni.highlight}</span>
-                                                </div>
-                                            )}
-                                        </div>
-
-                                        {/* 查看詳情按鈕 */}
-                                        <button
-                                            type="button"
-                                            className="absolute bottom-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1d4ed8] text-white shadow-md transition-all duration-300 hover:bg-secondary group-hover:translate-x-0.5 sm:bottom-6 sm:right-6"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                window.location.href = `/alumni/${alumni.member}`;
-                                            }}
-                                            title="查看詳細資訊"
-                                        >
-                                            詳情
-                                        </button>
+                                <div className={styles.more}>
+                                    <div>
+                                        {a.achievements && (
+                                            <p className="mt-3 line-clamp-3 text-[13px] leading-relaxed text-white/80">{a.achievements}</p>
+                                        )}
+                                        {a.highlight && (
+                                            <p className="mt-2 flex gap-1.5 text-xs italic leading-relaxed text-sky-100/80">
+                                                <Quote size={12} className="mt-0.5 shrink-0 opacity-70" aria-hidden="true" />
+                                                <span className="line-clamp-2">{a.highlight}</span>
+                                            </p>
+                                        )}
+                                        <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold tracking-wider text-white">
+                                            了解更多 <ArrowUpRight size={14} aria-hidden="true" />
+                                        </span>
                                     </div>
                                 </div>
-                            </motion.div>
-                        ))}
-                    </div>
-                </motion.div>
-            </AnimatePresence>
+                            </div>
+                        </article>
+                    </SwiperSlide>
+                ))}
+            </Swiper>
 
-            {/* 分頁控制 */}
-            {totalPages > 1 && (
-                <motion.div
-                    className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 }}
-                >
-                    <Button
-                        variant="outline"
-                        onClick={handlePreviousPage}
-                        disabled={currentPage === 1}
-                    >
-                        上一頁
-                    </Button>
+            {/* 控制列：頁碼 · 進度 · 左右 */}
+            <div className="flex items-center gap-4 px-6 pb-6 sm:px-10 sm:pb-8">
+                <div className="font-serif tabular-nums" aria-live="polite">
+                    <span className="text-3xl font-bold text-white">{pad(active + 1)}</span>
+                    <span className="ml-1 text-sm text-white/50">/ {pad(total)}</span>
+                </div>
 
-                    <div className="text-sm font-medium text-slate-500">
-                        第 <span className="text-[#1d4ed8]">{currentPage}</span> 頁，共 {totalPages} 頁
-                    </div>
+                <div className={styles.progress} aria-hidden="true">
+                    <div
+                        key={`${active}-${autoplay}`}
+                        className={styles.progressBar}
+                        style={
+                            autoplay
+                                ? { animation: `fa-progress ${AUTOPLAY_MS}ms linear forwards`, animationPlayState: paused ? 'paused' : 'running' }
+                                : { transform: `scaleX(${(active + 1) / total})`, transition: 'transform .6s ease' }
+                        }
+                    />
+                </div>
 
-                    <Button
-                        variant="outline"
-                        onClick={handleNextPage}
-                        disabled={currentPage === totalPages}
-                    >
-                        下一頁
-                    </Button>
-                </motion.div>
-            )}
-
-            {/* 區塊分隔裝飾 - 底部 */}
-            <div className="mt-10 flex items-center justify-center gap-3">
-                <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#2563eb]/40" />
-                <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#2563eb]/40" />
+                <div className="flex gap-2">
+                    <button type="button" className={styles.nav} aria-label="上一位" onClick={() => swiperRef.current?.slidePrev()}>
+                        <ChevronLeft size={20} />
+                    </button>
+                    <button type="button" className={styles.nav} aria-label="下一位" onClick={() => swiperRef.current?.slideNext()}>
+                        <ChevronRight size={20} />
+                    </button>
+                </div>
             </div>
-        </div>
+
+            <style>{`@keyframes fa-progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }`}</style>
+        </section>
     );
 };
 

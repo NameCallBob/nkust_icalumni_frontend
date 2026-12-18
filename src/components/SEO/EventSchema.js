@@ -11,7 +11,7 @@ const EventSchema = ({
   startDate,
   endDate,
   url,
-  image = "https://nkusticalumni.org/og-image.jpg",
+  image = "https://aaic.nkust.edu.tw/og-image.jpg",
   eventStatus = "EventScheduled", // EventScheduled, EventCancelled, EventMovedOnline, EventPostponed, EventRescheduled
   eventAttendanceMode = "OfflineEventAttendanceMode", // OfflineEventAttendanceMode, OnlineEventAttendanceMode, MixedEventAttendanceMode
   location = {
@@ -28,7 +28,7 @@ const EventSchema = ({
   organizer = {
     type: "Organization",
     name: "國立高雄科技大學智慧商務系系友會",
-    url: "https://nkusticalumni.org/"
+    url: "https://aaic.nkust.edu.tw/"
   },
   performer = null,
   offers = null,

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- 首頁 -->
   <url>
-    <loc>https://nkusticalumni.org/</loc>
+    <loc>https://aaic.nkust.edu.tw/</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
@@ -10,35 +10,35 @@
 
   <!-- SEO 關鍵字優化頁面 -->
   <url>
-    <loc>https://nkusticalumni.org/smart-business-department</loc>
+    <loc>https://aaic.nkust.edu.tw/smart-business-department</loc>
     <lastmod>2025-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/ic-department</loc>
+    <loc>https://aaic.nkust.edu.tw/ic-department</loc>
     <lastmod>2025-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/nkust-ic</loc>
+    <loc>https://aaic.nkust.edu.tw/nkust-ic</loc>
     <lastmod>2025-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/about-department</loc>
+    <loc>https://aaic.nkust.edu.tw/about-department</loc>
     <lastmod>2025-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/career-prospects</loc>
+    <loc>https://aaic.nkust.edu.tw/career-prospects</loc>
     <lastmod>2025-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -46,35 +46,35 @@
 
   <!-- 關於我們相關頁面 -->
   <url>
-    <loc>https://nkusticalumni.org/about</loc>
+    <loc>https://aaic.nkust.edu.tw/about</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/intro</loc>
+    <loc>https://aaic.nkust.edu.tw/intro</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/leader</loc>
+    <loc>https://aaic.nkust.edu.tw/leader</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/structure</loc>
+    <loc>https://aaic.nkust.edu.tw/structure</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/rule</loc>
+    <loc>https://aaic.nkust.edu.tw/rule</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
@@ -82,21 +82,21 @@
 
   <!-- 系友相關頁面 -->
   <url>
-    <loc>https://nkusticalumni.org/alumni</loc>
+    <loc>https://aaic.nkust.edu.tw/alumni</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/alumni-list</loc>
+    <loc>https://aaic.nkust.edu.tw/alumni-list</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/join</loc>
+    <loc>https://aaic.nkust.edu.tw/join</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -104,14 +104,14 @@
 
   <!-- 最新消息與活動 -->
   <url>
-    <loc>https://nkusticalumni.org/news</loc>
+    <loc>https://aaic.nkust.edu.tw/news</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/activity</loc>
+    <loc>https://aaic.nkust.edu.tw/activity</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -119,7 +119,7 @@
 
   <!-- 招募資訊 -->
   <url>
-    <loc>https://nkusticalumni.org/recruit</loc>
+    <loc>https://aaic.nkust.edu.tw/recruit</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -127,7 +127,7 @@
 
   <!-- 企業/產品搜尋 -->
   <url>
-    <loc>https://nkusticalumni.org/search</loc>
+    <loc>https://aaic.nkust.edu.tw/search</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -135,7 +135,7 @@
 
   <!-- 聯絡我們 -->
   <url>
-    <loc>https://nkusticalumni.org/contact</loc>
+    <loc>https://aaic.nkust.edu.tw/contact</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -143,14 +143,14 @@
 
   <!-- 登入相關 -->
   <url>
-    <loc>https://nkusticalumni.org/login</loc>
+    <loc>https://aaic.nkust.edu.tw/login</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://nkusticalumni.org/forgot-password</loc>
+    <loc>https://aaic.nkust.edu.tw/forgot-password</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
@@ -158,7 +158,7 @@
 
   <!-- 服務條款 -->
   <url>
-    <loc>https://nkusticalumni.org/terms</loc>
+    <loc>https://aaic.nkust.edu.tw/terms</loc>
     <lastmod>2025-01-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>

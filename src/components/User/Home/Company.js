@@ -6,8 +6,49 @@ import "swiper/css";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, Building2, GraduationCap, User, Package } from "lucide-react";
 import { Section, Card, Button, EmptyState } from "components/common/ui";
-import { SkeletonCards } from "components/common/skeleton";
+import { Skeleton } from "components/common/skeleton";
 import { handleImageError, getImageSrc } from "../../../utils/imageDefaults";
+
+// 真實輪播與骨架共用同一組版面參數 → 每張卡片寬度一致，載入前後不跳動
+const SWIPER_LAYOUT = {
+  spaceBetween: 16,
+  slidesPerView: 1.15,
+  breakpoints: {
+    640: { slidesPerView: 2.1, spaceBetween: 20 },
+    1024: { slidesPerView: 4, spaceBetween: 24 },
+  },
+  className: "w-full !pb-3 !px-1",
+};
+
+/** 與真實卡片同結構：16:10 圖片 + 標題列 + 三行資訊 */
+const CompanyCardSkeleton = () => (
+  <Card padding="none" className="flex h-full flex-col overflow-hidden" aria-hidden="true">
+    <Skeleton rounded="rounded-none" className="aspect-[16/10] w-full" />
+    <div className="flex flex-1 flex-col p-4 sm:p-5">
+      <div className="mb-3 flex items-start gap-2">
+        <Skeleton rounded="rounded-lg" className="h-8 w-8 shrink-0" />
+        <Skeleton className="mt-1 h-5 w-3/4" />
+      </div>
+      <div className="space-y-2">
+        <Skeleton className="h-5 w-2/3" />
+        <Skeleton className="h-5 w-1/2" />
+        <Skeleton className="h-5 w-5/6" />
+      </div>
+    </div>
+  </Card>
+);
+
+const CompanySkeleton = () => (
+  <div role="status" aria-label="載入中" aria-busy="true">
+    <Swiper {...SWIPER_LAYOUT} allowTouchMove={false}>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <SwiperSlide key={i} className="!h-auto">
+          <CompanyCardSkeleton />
+        </SwiperSlide>
+      ))}
+    </Swiper>
+  </div>
+);
 
 function Company() {
   const navigate = useNavigate();
@@ -36,7 +77,7 @@ function Company() {
       width="wide"
     >
       {loading ? (
-        <SkeletonCards count={4} lines={3} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" />
+        <CompanySkeleton />
       ) : companies.length === 0 ? (
         <EmptyState
           title="目前尚無系友企業資料"
@@ -47,13 +88,7 @@ function Company() {
           modules={[Autoplay]}
           autoplay={{ delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
           loop={companies.length > 4}
-          spaceBetween={16}
-          slidesPerView={1.15}
-          breakpoints={{
-            640: { slidesPerView: 2.1, spaceBetween: 20 },
-            1024: { slidesPerView: 4, spaceBetween: 24 },
-          }}
-          className="w-full !pb-3 !px-1"
+          {...SWIPER_LAYOUT}
         >
           {companies.map((company, idx) => (
             <SwiperSlide key={company.member ?? idx} className="!h-auto">

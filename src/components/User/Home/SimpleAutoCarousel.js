@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import Axios from "common/Axios";
 import { handleImageError, getImageSrc, DEFAULT_IMAGES } from "../../../utils/imageDefaults";
-import { SkeletonList } from "components/common/skeleton";
+import { Skeleton } from "components/common/skeleton";
 import { Stagger, StaggerItem } from "components/common/Reveal";
 
 const API_LIST = {
@@ -37,7 +37,19 @@ const SimpleAutoCarousel = ({ title }) => {
       <h3 className="mb-4 text-xl font-bold tracking-tight text-base-content">{title}</h3>
 
       {isLoading ? (
-        <SkeletonList count={3} />
+        // 列數與每列結構（p-3 + 64px 圖）同真實項目，載入前後高度一致
+        <div className="space-y-3" role="status" aria-label="載入中" aria-busy="true">
+          {Array.from({ length: MAX_ITEMS }).map((_, i) => (
+            <div key={i} className="flex items-center gap-3 rounded-2xl border border-base-300/70 bg-white p-3" aria-hidden="true">
+              <Skeleton rounded="rounded-xl" className="h-16 w-16 shrink-0" />
+              <div className="min-w-0 flex-1 space-y-2">
+                <Skeleton className="h-5 w-1/2" />
+                <Skeleton className="h-4 w-3/4" />
+              </div>
+              <Skeleton className="h-5 w-5 shrink-0" />
+            </div>
+          ))}
+        </div>
       ) : items.length > 0 ? (
         <Stagger className="space-y-3" gap={0.07}>
           {items.map((company, idx) => {

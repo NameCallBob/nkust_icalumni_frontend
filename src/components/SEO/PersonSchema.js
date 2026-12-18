@@ -24,7 +24,7 @@ const PersonSchema = ({
   },
   memberOf = {
     name: "國立高雄科技大學智慧商務系系友會",
-    url: "https://nkusticalumni.org/"
+    url: "https://aaic.nkust.edu.tw/"
   },
   hasOccupation = null,
   knowsAbout = [],
@@ -231,7 +231,7 @@ export const FacultySchema = ({
   officeLocation = null,
   worksFor = {
     name: "國立高雄科技大學智慧商務系",
-    url: "https://nkusticalumni.org/"
+    url: "https://aaic.nkust.edu.tw/"
   },
   teachingAreas = [],
   researchInterests = [],
@@ -365,7 +365,7 @@ export const PersonPresets = {
   ALUMNI: {
     memberOf: {
       name: "國立高雄科技大學智慧商務系系友會",
-      url: "https://nkusticalumni.org/"
+      url: "https://aaic.nkust.edu.tw/"
     },
     alumniOf: {
       name: "國立高雄科技大學",

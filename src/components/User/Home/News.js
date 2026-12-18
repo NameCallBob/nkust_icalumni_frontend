@@ -3,7 +3,7 @@ import Axios from "common/Axios";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, ArrowUpRight, Newspaper } from "lucide-react";
 import { Section, EmptyState } from "components/common/ui";
-import { SkeletonList } from "components/common/skeleton";
+import { Skeleton } from "components/common/skeleton";
 
 /**
  * 單個文章項目組件，顯示完整年月日
@@ -43,6 +43,20 @@ const NewsItem = ({ time, title, onClick, index }) => {
     </button>
   );
 };
+
+/** 與 NewsItem 同結構的骨架列（日期區塊的 padding / 字級行高相同 → 列高一致） */
+const NewsItemSkeleton = () => (
+  <div className="flex w-full items-stretch overflow-hidden border-b border-base-200 last:border-b-0" aria-hidden="true">
+    <div className="flex w-20 flex-shrink-0 flex-col items-center justify-center border-r border-base-200 bg-base-200/40 px-2 py-3 sm:w-24">
+      <Skeleton className="h-[11px] w-8" />
+      <Skeleton className="my-1 h-6 w-9 sm:h-[30px]" />
+      <Skeleton className="h-3 w-7" />
+    </div>
+    <div className="flex flex-1 items-center px-4 py-4 sm:px-6">
+      <Skeleton className="h-4 w-4/5" />
+    </div>
+  </div>
+);
 
 function News() {
   const [article, setArticle] = useState([]);
@@ -86,7 +100,11 @@ function News() {
     <Section title="最新消息" eyebrow="最新動態" width="default">
       <div className="overflow-hidden rounded-2xl border border-base-300/70 bg-base-100 shadow-sm">
         {loading ? (
-          <SkeletonList count={itemsPerPage} avatar={false} className="p-3" />
+          <div role="status" aria-label="載入中" aria-busy="true">
+            {Array.from({ length: itemsPerPage }).map((_, i) => (
+              <NewsItemSkeleton key={i} />
+            ))}
+          </div>
         ) : currentData.length > 0 ? (
           currentData.map((item, index) => (
             <NewsItem
@@ -105,6 +123,8 @@ function News() {
           />
         )}
       </div>
+
+      {loading && <div className="mt-8 h-9" aria-hidden="true" />}
 
       {totalPages > 1 && (
         <nav className="mt-8 flex flex-wrap items-center justify-center gap-1.5" aria-label="最新消息分頁">

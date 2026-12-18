@@ -39,7 +39,7 @@ const NKUSTICLanding = () => {
         <meta property="og:type" content="website" />
         <meta property="og:title" content="NKUST智慧商務系 | 國立高雄科技大學智慧商務系 - 領航數位商務未來" />
         <meta property="og:description" content="NKUST智慧商務系專注培育智慧商務人才，系友會提供完整的職涯發展支援與校友網絡" />
-        <meta property="og:url" content="https://nkusticalumni.org/nkust-ic" />
+        <meta property="og:url" content="https://aaic.nkust.edu.tw/nkust-ic" />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
@@ -53,7 +53,7 @@ const NKUSTICLanding = () => {
             "@type": "EducationalOrganization",
             "name": "國立高雄科技大學智慧商務系",
             "alternateName": ["NKUST智慧商務系", "NKUST IC", "高科大智慧商務系"],
-            "url": "https://nkusticalumni.org/nkust-ic",
+            "url": "https://aaic.nkust.edu.tw/nkust-ic",
             "description": "NKUST智慧商務系致力於培育智慧商務、電子商務與數位創新專業人才",
             "address": {
               "@type": "PostalAddress",
@@ -68,12 +68,12 @@ const NKUSTICLanding = () => {
               "alternateName": "NKUST"
             },
             "sameAs": [
-              "https://nkusticalumni.org"
+              "https://aaic.nkust.edu.tw"
             ]
           })}
         </script>
 
-        <link rel="canonical" href="https://nkusticalumni.org/nkust-ic" />
+        <link rel="canonical" href="https://aaic.nkust.edu.tw/nkust-ic" />
       </Helmet>
 
       <div className="w-full bg-base-100">

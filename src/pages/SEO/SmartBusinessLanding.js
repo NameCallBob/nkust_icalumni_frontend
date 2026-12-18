@@ -26,7 +26,7 @@ const SmartBusinessLanding = () => {
         <meta property="og:type" content="website" />
         <meta property="og:title" content="智慧商務系 | 國立高雄科技大學智慧商務系系友會" />
         <meta property="og:description" content="智慧商務系培育電商與數位商務專才，提供完整的校友網絡與職涯發展資源" />
-        <meta property="og:url" content="https://nkusticalumni.org/smart-business-department" />
+        <meta property="og:url" content="https://aaic.nkust.edu.tw/smart-business-department" />
 
         {/* Twitter */}
         <meta property="twitter:card" content="summary_large_image" />
@@ -40,7 +40,7 @@ const SmartBusinessLanding = () => {
             "@type": "EducationalOrganization",
             "name": "國立高雄科技大學智慧商務系",
             "alternateName": ["智慧商務系", "智商系", "NKUST智慧商務系"],
-            "url": "https://nkusticalumni.org/smart-business-department",
+            "url": "https://aaic.nkust.edu.tw/smart-business-department",
             "description": "智慧商務系致力於培育電子商務、數位行銷、商業智慧分析專業人才",
             "address": {
               "@type": "PostalAddress",
@@ -55,7 +55,7 @@ const SmartBusinessLanding = () => {
           })}
         </script>
 
-        <link rel="canonical" href="https://nkusticalumni.org/smart-business-department" />
+        <link rel="canonical" href="https://aaic.nkust.edu.tw/smart-business-department" />
       </Helmet>
 
       <div className="w-full bg-white">

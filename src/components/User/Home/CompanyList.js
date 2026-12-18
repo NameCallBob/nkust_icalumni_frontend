@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronsLeft, ChevronLeft, ChevronRight, ChevronsRight, GraduationCap, User, Package } from 'lucide-react';
 import { handleImageError, getImageSrc } from '../../../utils/imageDefaults';
 import { Badge, EmptyState } from '../../common/ui';
+import { Skeleton } from '../../common/skeleton';
 
 // 公司卡片子組件
 const CompanyCard = ({ company, onCardClick }) => {
@@ -62,19 +63,63 @@ const CompanyCard = ({ company, onCardClick }) => {
   );
 };
 
-const CompanyListWithPagination = ({ companies }) => {
-  const navigate = useNavigate();
-  const [currentPage, setCurrentPage] = useState(1);
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+// 每頁顯示數量（真實列表與骨架共用，載入前後卡片數一致）
+const ITEMS_PER_PAGE_DESKTOP = 8;
+const ITEMS_PER_PAGE_MOBILE = 1;
 
-  // 處理視窗大小變化
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
+    const handleResize = () => setIsMobile(window.innerWidth <= 768);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+  return isMobile;
+}
+
+/** 與 CompanyCard 同結構（h-52 圖 + 標題 + 兩行資訊 + 產品標籤），格狀排列與真實列表相同 */
+export const CompanyListSkeleton = () => {
+  const isMobile = useIsMobile();
+  const count = isMobile ? ITEMS_PER_PAGE_MOBILE : ITEMS_PER_PAGE_DESKTOP;
+  return (
+    <div className="w-full" role="status" aria-label="載入中" aria-busy="true">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {Array.from({ length: count }).map((_, i) => (
+          <div
+            key={i}
+            className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+            aria-hidden="true"
+          >
+            <Skeleton rounded="rounded-none" className="h-52 w-full" />
+            <div className="flex flex-grow flex-col justify-between p-5">
+              <div>
+                <Skeleton className="mx-auto mb-3 h-7 w-2/3" />
+                <div className="space-y-2">
+                  <Skeleton className="h-5 w-1/2" />
+                  <Skeleton className="h-5 w-3/5" />
+                </div>
+              </div>
+              <div className="mt-4 border-t border-slate-100 pt-3">
+                <Skeleton className="mb-2 h-4 w-20" />
+                <div className="flex gap-1.5">
+                  <Skeleton rounded="rounded-full" className="h-6 w-16" />
+                  <Skeleton rounded="rounded-full" className="h-6 w-14" />
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      {/* 預留分頁列高度（h-10 + mt-10），資料回來後下方內容不被推動 */}
+      {!isMobile && <div className="mt-10 h-10" />}
+    </div>
+  );
+};
+
+const CompanyListWithPagination = ({ companies }) => {
+  const navigate = useNavigate();
+  const [currentPage, setCurrentPage] = useState(1);
+  const isMobile = useIsMobile();
 
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
@@ -166,9 +211,6 @@ const CompanyListWithPagination = ({ companies }) => {
     );
   };
 
-  // 設定每頁顯示數量
-  const ITEMS_PER_PAGE_DESKTOP = 8;
-  const ITEMS_PER_PAGE_MOBILE = 1;
   const itemsPerPage = isMobile ? ITEMS_PER_PAGE_MOBILE : ITEMS_PER_PAGE_DESKTOP;
   const totalItems = companies.length;
   const totalPages = Math.ceil(totalItems / itemsPerPage);

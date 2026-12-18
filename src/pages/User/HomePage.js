@@ -22,29 +22,29 @@ function Home() {
         title="首頁"
         description="國立高雄科技大學智慧商務系系友會官方網站 - 提供系友交流、產品查詢、職涯媒合、產學合作等多元服務。加入系友會，拓展人脈網絡，共創商機！"
         keywords={["國立高雄科技大學", "智慧商務系", "系友會", "NKUST", "智商系友會", "產品查詢", "職缺媒合", "產學合作", "校友網絡", "人才招募"]}
-        url="https://nkusticalumni.org/"
+        url="https://aaic.nkust.edu.tw/"
         schema={{
           "@context": "https://schema.org",
           "@type": "WebPage",
-          "@id": "https://nkusticalumni.org/#webpage",
-          "url": "https://nkusticalumni.org/",
+          "@id": "https://aaic.nkust.edu.tw/#webpage",
+          "url": "https://aaic.nkust.edu.tw/",
           "name": "國立高雄科技大學 智慧商務系系友會 | 首頁",
           "isPartOf": {
-            "@id": "https://nkusticalumni.org/#website"
+            "@id": "https://aaic.nkust.edu.tw/#website"
           },
           "about": {
-            "@id": "https://nkusticalumni.org/#organization"
+            "@id": "https://aaic.nkust.edu.tw/#organization"
           },
           "description": "國立高雄科技大學智慧商務系系友會官方網站，提供系友交流、產品查詢、職涯媒合等服務",
           "breadcrumb": {
-            "@id": "https://nkusticalumni.org/#breadcrumb"
+            "@id": "https://aaic.nkust.edu.tw/#breadcrumb"
           },
           "potentialAction": [
             {
               "@type": "SearchAction",
               "target": {
                 "@type": "EntryPoint",
-                "urlTemplate": "https://nkusticalumni.org/search?q={search_term_string}"
+                "urlTemplate": "https://aaic.nkust.edu.tw/search?q={search_term_string}"
               },
               "query-input": {
                 "@type": "PropertyValueSpecification",

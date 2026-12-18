@@ -120,7 +120,7 @@ export const generateStructuredData = (type, data) => {
           "name": "國立高雄科技大學智慧商務系系友會",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://nkusticalumni.org/logo.png"
+            "url": "https://aaic.nkust.edu.tw/logo.png"
           }
         },
         "image": data.image
@@ -182,7 +182,7 @@ export const generateOpenGraphTags = (data) => {
   return {
     'og:title': data.title,
     'og:description': data.description,
-    'og:image': data.image || 'https://nkusticalumni.org/og-image.jpg',
+    'og:image': data.image || 'https://aaic.nkust.edu.tw/og-image.jpg',
     'og:url': data.url,
     'og:type': data.type || 'website',
     'og:site_name': '國立高雄科技大學智慧商務系系友會',
@@ -228,7 +228,7 @@ export const isAbsoluteUrl = (url) => {
  * @param {string} baseUrl - 基礎 URL
  * @returns {string} 完整的規範化 URL
  */
-export const generateCanonicalUrl = (path, baseUrl = 'https://nkusticalumni.org') => {
+export const generateCanonicalUrl = (path, baseUrl = 'https://aaic.nkust.edu.tw') => {
   if (isAbsoluteUrl(path)) return path;
 
   // 確保路徑以 / 開頭

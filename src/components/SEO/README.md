@@ -19,7 +19,7 @@ import { StructuredDataProvider, PAGE_TYPES } from './components/SEO';
 <StructuredDataProvider
   pageType={PAGE_TYPES.HOMEPAGE}
   pageData={{
-    breadcrumbs: [{ name: '首頁', url: 'https://nkusticalumni.org/' }]
+    breadcrumbs: [{ name: '首頁', url: 'https://aaic.nkust.edu.tw/' }]
   }}
 >
   <YourPageComponent />

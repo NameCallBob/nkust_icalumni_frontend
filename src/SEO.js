@@ -26,8 +26,8 @@ const SEO = ({
   const metaKeywords = keywords?.length
     ? keywords.join(", ")
     : "國立高雄科技大學,智慧商務系,系友會,NKUST,智商系友會,高科大智商系,人工智慧,大數據分析,電子商務,數位轉型,產學合作,職涯發展,校友網絡";
-  const metaImage = image || `http://nkusticalumni.org${logoImage}`;
-  const metaUrl = url || "http://nkusticalumni.org/";
+  const metaImage = image || `https://aaic.nkust.edu.tw${logoImage}`;
+  const metaUrl = url || "https://aaic.nkust.edu.tw/";
   const ogType = article ? "article" : type;
 
   return (
